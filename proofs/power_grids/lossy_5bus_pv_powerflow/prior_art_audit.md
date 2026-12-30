@@ -1,0 +1,8 @@
+# Prior-Art Audit — 5-Bus Lossy Heterogeneous K_5 PV Power-Flow
+
+- **Primary Algebraic Anchor**: Chen, Korchevskaia, & Lindberg, *On the typical and atypical solutions to the Kuramoto equations*, `arXiv:2210.00784v3` (Sep 25, 2024, `https://arxiv.org/pdf/2210.00784`). Section 2.4 generalizes algebraic $\mathbb{C}^*$-root counting via adjacency-polytope volume to lossy PV power-flow equations (sine + cosine terms), but does not certify real-torus enclosures or Lyapunov stability for a concrete heterogeneous lossy instance.
+- **Numerical Homotopy Anchor**: Mehta, Daleo, Dorfler, & Hauenstein, *Algebraic Geometrization of the Kuramoto Model: Equilibria and Stability Analysis*, `arXiv:1412.0666v2` (Jan 3, 2015, `https://arxiv.org/abs/1412.0666`). Applies uncertified numerical algebraic geometry / parameter homotopy to the lossless Kuramoto model ($g = 0$).
+- **Disqualified Adjacent Work (Checked & Avoided)**: Homogeneous Kuramoto critical connectivity ($0.6929077\ldots$) formally verified in Lean 4 (`arXiv:2612.29420`, `arXiv:2612.25900`, Dec 2026) — distinct problem.
+- **Exact Scope of This Contribution**:
+  - Proves a **certified lower bound** of $\ge 10$ pairwise-disjoint real-torus equilibria on $(\mathbb{S}^1)^4$ for $N=5, n=4, b=1.0, g=0.2, P=[0.25, -0.15, 0.35, -0.20]$ (global exhaustion is **not** claimed).
+  - Proves **uniform small-signal exponential stability** $-\frac{1}{2}(J(\theta) + J(\theta)^\top) \succeq \frac{1}{10000} M \succ 0$ across the entire Krawczyk box $X^*_0$ of certified stable operating point `eq_00`, combining `mpmath.iv` Gershgorin diagonal dominance with a zero-axiom Lean 4 `v4.33.1` Sylvester minor proof.

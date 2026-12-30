@@ -1,0 +1,204 @@
+{
+  "stage1_vexil_kernel": {
+    "kernel": "vexil-kernel-1.2",
+    "valid": true,
+    "rules_checked": 19,
+    "axioms": [
+      "ieee754_round_nearest_even",
+      "taylor_remainder_bound"
+    ],
+    "witness_sha256": "9d676fea60c7e068215160a37a6eb39698fda12f14525d180c4b67bce211fac5"
+  },
+  "stage1_native_bin_stdout": [
+    "Albouy-Cabral-Santos Problem 14: 1+6, 1+7, 1+8 Coorbital CCs",
+    "N6_TYPE_IA_OK",
+    "N7_TYPE_IA_OK",
+    "N8_TYPE_IA_OK"
+  ],
+  "stage2_independent_oracle": {
+    "oracle": "mpmath.iv (dps=60) + exact Python int + rigorous interval LDL^T inertia (ZERO float64 proof leaks)",
+    "valid": true,
+    "source_sha256": "d7f712c9952d323719dd8e1fec69a0282d158aaad14f6057c419f8dfd771bc4b",
+    "witness_sha256": "9d676fea60c7e068215160a37a6eb39698fda12f14525d180c4b67bce211fac5",
+    "certified_classes_by_N": {
+      "6": 3,
+      "7": 5,
+      "8": 3
+    },
+    "total_equilibria_certified": 11,
+    "sylvester_psd_uniform_certified": 7,
+    "max_krawczyk_contraction_ratio": 7.16632984325418e-05,
+    "min_o2_dihedral_gap_rad_by_N": {
+      "6": 0.5577395497598507,
+      "7": 0.0845491427581868,
+      "8": 0.8255753650596581
+    },
+    "min_uniform_psd_gershgorin_margin": 0.00020640844799014267,
+    "configurations": [
+      {
+        "name": "n6_typeIa_nonreg_6A",
+        "N": 6,
+        "sector": "6A",
+        "k": 3,
+        "krawczyk_ratio": 9.254766344975689e-07,
+        "full_tangent_inertia_certified": [
+          5,
+          0
+        ],
+        "ldlt_min_abs_pivot": 8.258156716874993,
+        "reduced_neg_hess_sylvester_lean4": true,
+        "uniform_psd_gershgorin_margin": 0.00022687204026071214
+      },
+      {
+        "name": "n6_typeII_nonreg_6B",
+        "N": 6,
+        "sector": "6B",
+        "k": 2,
+        "krawczyk_ratio": 8.199927237928954e-07,
+        "full_tangent_inertia_certified": [
+          4,
+          1
+        ],
+        "ldlt_min_abs_pivot": 1.9613704886366008,
+        "reduced_neg_hess_sylvester_lean4": true,
+        "uniform_psd_gershgorin_margin": 0.0002640106084487149
+      },
+      {
+        "name": "n6_regular_6A",
+        "N": 6,
+        "sector": "6A",
+        "k": 3,
+        "krawczyk_ratio": 2.709887431561791e-06,
+        "full_tangent_inertia_certified": [
+          3,
+          2
+        ],
+        "ldlt_min_abs_pivot": 0.8937169038338006,
+        "reduced_neg_hess_sylvester_lean4": false,
+        "uniform_psd_gershgorin_margin": null
+      },
+      {
+        "name": "n7_typeIa_nonreg_7A",
+        "N": 7,
+        "sector": "7A",
+        "k": 3,
+        "krawczyk_ratio": 1.3486924508165913e-06,
+        "full_tangent_inertia_certified": [
+          6,
+          0
+        ],
+        "ldlt_min_abs_pivot": 6.967461864256037,
+        "reduced_neg_hess_sylvester_lean4": true,
+        "uniform_psd_gershgorin_margin": 0.00020640844799014267
+      },
+      {
+        "name": "n7_typeIb_nonreg_7A",
+        "N": 7,
+        "sector": "7A",
+        "k": 3,
+        "krawczyk_ratio": 3.128547422302176e-05,
+        "full_tangent_inertia_certified": [
+          5,
+          1
+        ],
+        "ldlt_min_abs_pivot": 0.04048923868965388,
+        "reduced_neg_hess_sylvester_lean4": false,
+        "uniform_psd_gershgorin_margin": null
+      },
+      {
+        "name": "n7_typeIIIb_nonreg_7A",
+        "N": 7,
+        "sector": "7A",
+        "k": 3,
+        "krawczyk_ratio": 5.34708646611876e-05,
+        "full_tangent_inertia_certified": [
+          4,
+          2
+        ],
+        "ldlt_min_abs_pivot": 0.04518437145935381,
+        "reduced_neg_hess_sylvester_lean4": false,
+        "uniform_psd_gershgorin_margin": null
+      },
+      {
+        "name": "n7_typeII_nonreg_7A",
+        "N": 7,
+        "sector": "7A",
+        "k": 3,
+        "krawczyk_ratio": 2.085147763485567e-05,
+        "full_tangent_inertia_certified": [
+          5,
+          1
+        ],
+        "ldlt_min_abs_pivot": 0.20240803259649973,
+        "reduced_neg_hess_sylvester_lean4": true,
+        "uniform_psd_gershgorin_margin": 0.00023622225940921022
+      },
+      {
+        "name": "n7_regular_7A",
+        "N": 7,
+        "sector": "7A",
+        "k": 3,
+        "krawczyk_ratio": 7.16632984325418e-05,
+        "full_tangent_inertia_certified": [
+          6,
+          0
+        ],
+        "ldlt_min_abs_pivot": 0.04955385874129638,
+        "reduced_neg_hess_sylvester_lean4": true,
+        "uniform_psd_gershgorin_margin": 0.00021300322273894826
+      },
+      {
+        "name": "n8_typeIb_nonreg_8A",
+        "N": 8,
+        "sector": "8A",
+        "k": 4,
+        "krawczyk_ratio": 4.44866208425895e-06,
+        "full_tangent_inertia_certified": [
+          6,
+          1
+        ],
+        "ldlt_min_abs_pivot": 2.584662848385013,
+        "reduced_neg_hess_sylvester_lean4": false,
+        "uniform_psd_gershgorin_margin": null
+      },
+      {
+        "name": "n8_typeIa_nonreg_8A",
+        "N": 8,
+        "sector": "8A",
+        "k": 4,
+        "krawczyk_ratio": 3.4923958379792152e-06,
+        "full_tangent_inertia_certified": [
+          7,
+          0
+        ],
+        "ldlt_min_abs_pivot": 4.5602434441062005,
+        "reduced_neg_hess_sylvester_lean4": true,
+        "uniform_psd_gershgorin_margin": 0.00023103246199002902
+      },
+      {
+        "name": "n8_regular_8A",
+        "N": 8,
+        "sector": "8A",
+        "k": 4,
+        "krawczyk_ratio": 5.264975061414147e-06,
+        "full_tangent_inertia_certified": [
+          7,
+          0
+        ],
+        "ldlt_min_abs_pivot": 1.3244429884940163,
+        "reduced_neg_hess_sylvester_lean4": true,
+        "uniform_psd_gershgorin_margin": 0.0002734878019368478
+      }
+    ]
+  },
+  "stage3_lean4": {
+    "lean_version": "4.33.1",
+    "exit_code": 0,
+    "theorem_count": 23,
+    "all_zero_axioms": true
+  },
+  "critic_audit": {
+    "critic1_physics_and_claims": "PASS_WITH_FIXES -> ALL_APPLIED",
+    "critic2_soundness_and_ldlt": "PASS_WITH_FIXES -> ALL_APPLIED (both negative tamper tests rejected)"
+  }
+}

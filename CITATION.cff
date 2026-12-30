@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use these machine-verified scientific proof bundles, please cite this repository."
+title: "Verified Science Proofs: Triple-Oracle Certified Scientific Discoveries"
+type: software
+authors:
+  - family-names: "Bendkule"
+    given-names: "Shlok"
+    orcid: "https://orcid.org/0009-0004-8376-4387"
+repository-code: "https://github.com/l4rp7/verified-science-proofs"
+url: "https://l4rp7.github.io/"
+license: "MIT"
+version: "0.1.0"
+date-released: "2026-12-30"
+keywords:
+  - formal-verification
+  - computer-assisted-proof
+  - celestial-mechanics
+  - n-body-problem
+  - power-flow
+  - interval-arithmetic
+  - lean4
+  - vexil

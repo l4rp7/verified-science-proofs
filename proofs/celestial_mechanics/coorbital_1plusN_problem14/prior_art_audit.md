@@ -1,0 +1,6 @@
+# Prior-Art Audit — Albouy-Cabral-Santos (2012) Problem 14 (1+6, 1+7, 1+8 Coorbital Central Configurations)
+
+- **Canonical Open Problem**: A. Albouy, H. E. Cabral, & A. A. Santos, *Some problems on the classical n-body problem*, Celestial Mech. Dyn. Astron. 113(4):369–375 (2012), `arXiv:1305.3191`, **Problem 14 (Jaume Llibre)**.
+- **Direct October 2026 Open Gap**: X. Huangfu & Z. Meng, *Reflection symmetry in the equal-mass 1+N coorbital problem for 5 <= N <= 8*, `arXiv:2610.31036` (Oct 22, 2026). Proved reflection symmetry for $5 \le N \le 8$ and classified $N = 5$, explicitly stating: *"We do not attempt to classify all reflection-symmetric configurations for N = 6, 7, 8."*
+- **Uncertified Numerical Predecessors**: H. Salo & C. F. Yoder (1988), *Astron. Astrophys.* 205:309–327; A. R. Dobrovolskis (2014), `arXiv:1404.5377` (flagged Salo–Yoder Table 1 $N=7$ spectral discrepancies and reclassified SY88 $N=7$ Type Ib as Type IIb).
+- **Checked & Avoided (Already Certified 2019–2026)**: Moczurad & Zgliczynski equal-mass planar $n=5,6,7$ (`arXiv:1812.07279`) & spatial $n=5,6$ (`arXiv:2006.06768`); Problem 10 (`arXiv:2609.35632`); Problem 11 (`arXiv:2611.06465`); Problems 15–16 (`arXiv:2612.05960`); Problem 17 (`arXiv:2308.12901`); elliptic Maxwell rings (`arXiv:2612.04226`).

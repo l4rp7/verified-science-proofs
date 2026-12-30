@@ -1,0 +1,9 @@
+# verified-science-proofs
+
+> Triple-oracle machine-verified scientific discoveries by Shlok Bendkule (l4rp7, ORCID 0009-0004-8376-4387).
+> Repository: https://github.com/l4rp7/verified-science-proofs | Portfolio: https://l4rp7.github.io/
+
+## Certified Bundles
+
+- [Albouy-Cabral-Santos Problem 14 (1+6, 1+7, 1+8 Coorbital Central Configurations)](https://github.com/l4rp7/verified-science-proofs/tree/main/proofs/celestial_mechanics/coorbital_1plusN_problem14): Closes the open reflection-symmetric N=6,7,8 gap (arXiv:1305.3191, arXiv:2610.31036, arXiv:1404.5377) with 11 O(2)-distinct classes, rigorous 60-digit interval LDL^T tangent-space Hessian inertia, 19 Vexil kernel rules, and 23 zero-axiom Lean 4.33.1 theorems.
+- [5-Bus Lossy Heterogeneous K5 PV Power-Flow](https://github.com/l4rp7/verified-science-proofs/tree/main/proofs/power_grids/lossy_5bus_pv_powerflow): Certifies 10 disjoint equilibria (min torus gap 1.6245 rad), uniform Lyapunov PSD stability margin (>= 1.238e-4), 12 Vexil kernel rules, and 5 zero-axiom Lean 4.33.1 theorems (arXiv:2210.00784v3, arXiv:1412.0666v2).

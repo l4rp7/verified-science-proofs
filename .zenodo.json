@@ -1,0 +1,34 @@
+{
+  "title": "Verified Science Proofs: Triple-Oracle Certified Scientific Discoveries",
+  "description": "Repository of triple-oracle machine-verified scientific results combining Vexil v3.2.1 (vexil-kernel-1.2) interval-AD witnesses, independent 60-digit mpmath.iv interval arithmetic and rigorous interval LDL^T inertia certification, and zero-axiom Lean 4 (v4.33.1) kernel proofs.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Bendkule, Shlok",
+      "orcid": "0009-0004-8376-4387"
+    }
+  ],
+  "keywords": [
+    "formal verification",
+    "computer-assisted proof",
+    "celestial mechanics",
+    "Albouy-Cabral-Santos Problem 14",
+    "power grids",
+    "Lean 4",
+    "Vexil",
+    "interval arithmetic"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/l4rp7/vexil",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/l4rp7/formal-conjectures-proofs",
+      "relation": "isRelatedTo",
+      "resource_type": "software"
+    }
+  ]
+}

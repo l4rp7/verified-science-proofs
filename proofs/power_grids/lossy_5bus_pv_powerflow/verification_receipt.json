@@ -1,0 +1,61 @@
+{
+  "stage1_vexil_kernel": {
+    "kernel": "vexil-kernel-1.2",
+    "valid": true,
+    "rules_checked": 12,
+    "axioms": [
+      "ieee754_round_nearest_even",
+      "taylor_remainder_bound"
+    ],
+    "witness_sha256": "cb8f69cec12d3f8b565006f5c6cd6b2b38761514e9723ee0846c31ddbdbdefa4"
+  },
+  "stage1_native_bin_stdout": [
+    "5-Bus Lossy K5 PV Power-Flow (b=1.0, g=0.2)",
+    "STABLE_ROOT_RESIDUAL_OK",
+    "OHMIC_LOSS_POSITIVE_OK"
+  ],
+  "stage2_independent_oracle": {
+    "oracle": "mpmath.iv (dps=60) + exact Python arbitrary-precision int",
+    "valid": true,
+    "source_sha256": "d2b450785dfce3364d11aca32c29cf78625b07d5a00f483b27b4a8f6a44ab509",
+    "witness_sha256": "cb8f69cec12d3f8b565006f5c6cd6b2b38761514e9723ee0846c31ddbdbdefa4",
+    "equilibria_certified": 10,
+    "morse_index_counts_advisory_f64_bauer_fike": {
+      "0": 1,
+      "1": 5,
+      "2": 4
+    },
+    "max_krawczyk_contraction_ratio": 2.336976876708633e-06,
+    "min_pairwise_torus_linf_gap_rad": 1.6245073736644378,
+    "sylvester_leading_principal_minors": [
+      "38486",
+      "1389779156",
+      "43686088410014",
+      "990066448013009307"
+    ],
+    "uniform_psd_gershgorin_margin_lower_bound": 0.00012380550608250693
+  },
+  "stage3_lean4": {
+    "lean_version": "4.33.1",
+    "exit_code": 0,
+    "theorems": [
+      "active_power_injection_balance_x100_s1",
+      "lossy_5bus_eq00_uniform_lyapunov_psd_x10000_minor1_s12",
+      "lossy_5bus_eq00_uniform_lyapunov_psd_x10000_minor2_s12",
+      "lossy_5bus_eq00_uniform_lyapunov_psd_x10000_minor3_s12",
+      "lossy_5bus_eq00_uniform_lyapunov_psd_x10000_minor4_s12"
+    ],
+    "axioms_output": [
+      "'VexilScienceProof.active_power_injection_balance_x100_s1' does not depend on any axioms",
+      "'VexilScienceProof.lossy_5bus_eq00_uniform_lyapunov_psd_x10000_minor1_s12' does not depend on any axioms",
+      "'VexilScienceProof.lossy_5bus_eq00_uniform_lyapunov_psd_x10000_minor2_s12' does not depend on any axioms",
+      "'VexilScienceProof.lossy_5bus_eq00_uniform_lyapunov_psd_x10000_minor3_s12' does not depend on any axioms",
+      "'VexilScienceProof.lossy_5bus_eq00_uniform_lyapunov_psd_x10000_minor4_s12' does not depend on any axioms"
+    ]
+  },
+  "critic_audit": {
+    "critic1_scientific_novelty": "PASS_WITH_FIXES -> ALL_APPLIED",
+    "critic2_dual_oracle_soundness": "PASS_WITH_FIXES -> ALL_APPLIED (both negative tamper tests rejected)",
+    "critic3_vexil_v321_flaws": "4 confirmed flaws (2 P1, 2 P2); vexil_v2 git status clean"
+  }
+}
