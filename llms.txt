@@ -1,10 +1,11 @@
 # verified-science-proofs
 
 > Triple-oracle machine-verified scientific discoveries by Shlok Bendkule (l4rp7, ORCID 0009-0004-8376-4387).
-> Repository: https://github.com/l4rp7/verified-science-proofs | Version: 0.4.0 | Portfolio: https://l4rp7.github.io/
+> Repository: https://github.com/l4rp7/verified-science-proofs | Version: 0.5.0 | Portfolio: https://l4rp7.github.io/
 
-## Certified Bundles (9 Domains · 102 Vexil Kernel Rules)
+## Certified Bundles (9 Domains · 114 Vexil Kernel Rules)
 
+- [Open Anisotropic Quantum Rabi Model + TRK A^2 Tricritical Point](https://github.com/l4rp7/verified-science-proofs/tree/main/proofs/quantum_optics/anisotropic_qrm_a2_tricritical): Certifies universal perfect-square tangency, exact silver-ratio tricritical point (1+sqrt(2)), 4-point separation, and Lyapunov stability (Phys. Rev. A 114, 033707 / arXiv:2601.09414v3; 12 Vexil v4.4.2 rules, 65-digit mpmath.iv/Fraction, 10 Lean 4.33.1 theorems).
 - [Continuous-Time Carrasco Conjecture Counterexample](https://github.com/l4rp7/verified-science-proofs/tree/main/proofs/nonlinear_control/carrasco_conjecture_lure): Certifies exact Table I scaling (r=1e-6), Z[i] interpolation P(i)=-2+i & P(3i)=-2-i, Eq. (23) harmonic-duality identity, Nyquist limit k_N=72000036000001/84000000 > 2, 7x7 Sylvester resultant Res(A,B)!=0, Routh-Hurwitz positivity, 6 strict LHP Krawczyk pole enclosures, and authentic 4x4 integer Lyapunov pairs P_int,Q_int > 0 (up to 265-bit minors) at k in {0,1,1+1e-5} (arXiv:2612.40107v1; 15 Vexil v4.4.2 rules, 65-digit mpmath.iv, 15 Lean 4.33.1 theorems).
 - [Cubic Psychological SIRS Codim-3 Degenerate Hopf, Bautin & Bogdanov-Takens](https://github.com/l4rp7/verified-science-proofs/tree/main/proofs/epidemiology/sirs_cubic_codim3_hopf): Certifies codimension-3 degenerate Hopf (3 concentric limit cycles, B_7 ~ 152.691 > 0, unfolding det > 0, coexisting saddle E_1), codim-2 Bautin (B_5 ~ 15668.7 > 0), codim-2 Bogdanov-Takens (a_BT ~ -0.09412 < 0, b_BT ~ -0.38356 < 0), global SOS denominator positivity, and authentic 2x2 integer Lyapunov matrices P,Q > 0 (arXiv:2508.03206v2; 11 Vexil rules, 65-digit mpmath.iv + IDual AD, 17 Lean 4.33.1 theorems).
 - [Saltzman-Maasch 3D Cubic-Feedback Paleoclimate Bautin Surface](https://github.com/l4rp7/verified-science-proofs/tree/main/proofs/climate_dynamics/saltzman_maasch_3d_bautin): First closed-form finite-q 3D Hopf-Bautin surface s_B^2(q,u)=N(q,u)/D(q,u) for q in {1,2,5,10,50} with 3D Kuznetsov l_2 < 0 (-19.9394 to -25.4945 -> -125/(2*sqrt(6))) and authentic 3x3 integer Lyapunov matrices P,Q > 0 (arXiv:2508.15206v2 / IJBC 36(15) 2630034; 10 Vexil rules, 65-digit mpmath.iv, 17 Lean 4.33.1 theorems).
@@ -14,9 +15,7 @@
 - [Albouy-Cabral-Santos Problem 14 (1+6, 1+7, 1+8 Coorbital Central Configurations)](https://github.com/l4rp7/verified-science-proofs/tree/main/proofs/celestial_mechanics/coorbital_1plusN_problem14): Closes the open reflection-symmetric N=6,7,8 gap (arXiv:1305.3191, arXiv:2610.31036, arXiv:1404.5377) with 11 O(2)-distinct classes, rigorous 60-digit interval LDL^T tangent-space Hessian inertia, 19 Vexil kernel rules, and 23 zero-axiom Lean 4.33.1 theorems.
 - [5-Bus Lossy Heterogeneous K5 PV Power-Flow](https://github.com/l4rp7/verified-science-proofs/tree/main/proofs/power_grids/lossy_5bus_pv_powerflow): Certifies 10 disjoint equilibria (min torus gap 1.6245 rad), uniform Lyapunov PSD stability margin (>= 1.238e-4), 12 Vexil kernel rules, and 5 zero-axiom Lean 4.33.1 theorems (arXiv:2210.00784v3, arXiv:1412.0666v2).
 
-## Tamper-Evident Preprints & Verification Notes (vexil v4.4.2)
+## Tamper-Evident Preprints (vexil v4.4.2)
 
-- [Generated Draft Scaffolds](https://github.com/l4rp7/verified-science-proofs/tree/main/preprints/generated_drafts): Unmodified `vexil preprint` LaTeX, Markdown, and PDF scaffolds for all 9 domains (16/16 witness_verified).
-- [Publish-Ready Preprints & Companion Verification Notes](https://github.com/l4rp7/verified-science-proofs/tree/main/preprints/publish_ready): 2 full arXiv-grade preprints (10–12 pp, 3 vector PDF figures each: `carrasco_conjecture_lure`, `coorbital_1plusN_problem14`) and 6 derivation-first companion verification notes (4–5 pp) with untouched Appendix A `VEXIL-VERIFIED` blocks (16/16 witness_verified).
-
-- Quantum Optics (`proofs/quantum_optics/anisotropic_qrm_a2_tricritical/`, `preprints/publish_ready/quantum_optics/anisotropic_qrm_a2_tricritical/preprint.pdf`, 10 pp, 3 figs): Open Anisotropic QRM + TRK A^2 Term (Phys. Rev. A 114, 033707 / arXiv:2601.09414v3) — universal perfect-square tangency, exact silver-ratio tricritical point (1+sqrt(2)), 4-point separation, 12 Vexil rules, 10 Lean 4.33.1 theorems.
+- [Generated Draft Scaffolds](https://github.com/l4rp7/verified-science-proofs/tree/main/preprints/generated_drafts): Unmodified `vexil preprint` LaTeX, Markdown, and PDF scaffolds for all 9 domains (18/18 witness_verified).
+- [Publish-Ready Full Mathematical Preprints](https://github.com/l4rp7/verified-science-proofs/tree/main/preprints/publish_ready): 9/9 full mathematical preprints (7–12 pp each, 27 vector PDF figures, complete proof chains, 15–24 references each) with untouched Appendix A `VEXIL-VERIFIED` blocks (18/18 witness_verified; 36/36 total).

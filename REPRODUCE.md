@@ -17,11 +17,11 @@ cd verified-science-proofs
 sha256sum -c SHA256SUMS.txt
 ```
 
-Every tracked file across `proofs/` and `preprints/` (127/127 files) must report `OK`.
+Every tracked file across `proofs/` and `preprints/` (154/154 files) must report `OK`.
 
 ## 2. Stage 1 — Re-Verify Vexil Kernel Witnesses (`vexil-kernel-1.2`)
 
-Re-run the zero-dependency Rust kernel checker against each bundle's `.witness.v1.json` and bound `.vxl` source file (102 kernel rules total):
+Re-run the zero-dependency Rust kernel checker against each bundle's `.witness.v1.json` and bound `.vxl` source file (114 kernel rules total):
 
 ```bash
 for w in proofs/*/*/*.witness.v1.json; do
@@ -80,7 +80,7 @@ rm -f /tmp/tampered.witness.v1.json
 
 ## 6. Re-Verify Tamper-Evident Preprints (`generated_drafts` & `publish_ready`)
 
-Verify all 32 LaTeX and Markdown preprints against their underlying witnesses and `vexil-kernel-1.2`:
+Verify all 36 LaTeX and Markdown preprints against their underlying witnesses and `vexil-kernel-1.2`:
 
 ```bash
 for tier in generated_drafts publish_ready; do
