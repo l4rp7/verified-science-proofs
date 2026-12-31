@@ -17,7 +17,7 @@ cd verified-science-proofs
 sha256sum -c SHA256SUMS.txt
 ```
 
-Every tracked file across all 8 bundles must report `OK`.
+Every tracked file across `proofs/` and `preprints/` (127/127 files) must report `OK`.
 
 ## 2. Stage 1 — Re-Verify Vexil Kernel Witnesses (`vexil-kernel-1.2`)
 
