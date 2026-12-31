@@ -1,4 +1,5 @@
 {
+  "version": "0.3.0",
   "title": "Verified Science Proofs: Triple-Oracle Certified Scientific Discoveries",
   "description": "Repository of triple-oracle machine-verified scientific results combining Vexil (vexil-kernel-1.2) interval-AD witnesses, independent 60\u201365-digit mpmath.iv interval arithmetic and spectral/normal-form certification, and standalone Lean 4 (v4.33.1) kernel proofs across Epidemiology, Paleoclimate Dynamics, Quantum Information Theory, Non-Hermitian Photonics, Chemical Reaction Network Theory, Celestial Mechanics, and Power Grids.",
   "upload_type": "software",
