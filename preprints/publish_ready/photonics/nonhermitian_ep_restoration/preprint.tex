@@ -1,67 +1,160 @@
-% Publish-ready arXiv LaTeX manuscript built on `vexil preprint` (v4.4.2).
-% Mathematical narrative, theorems, derivations, and observations appear upfront.
-% The tamper-evident VEXIL-VERIFIED certificate block is preserved byte-for-byte in the Appendix.
-\documentclass[11pt]{article}
-\usepackage[margin=0.9in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,array,booktabs,longtable,hyperref}
-\emergencystretch=2em
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
 
-\newtheorem{theorem}{Theorem}
-\newtheorem{proposition}{Proposition}
-\newtheorem{remark}{Remark}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
 
-\title{Certified Nonlinear Exceptional-Point Restoration \& Synchronized Stability in Dissipatively Coupled Cavities (arXiv:2612.12342v1)}
-\author{Shlok Bendkule \\ \small ORCID: \texttt{0009-0004-8376-4387}}
-\date{\today}
+
+\title{\textbf{Certified Restoration of Nonlinear Exceptional-Point Response, Defective Jordan Coalescence, Orbital Lyapunov Stability, and Petermann-Factor Blowup in Dissipatively Coupled Kerr Cavities}}
+\author{Shlok Bendkule\thanks{Independent Researcher. ORCID: \href{https://orcid.org/0009-0004-8376-4387}{0009-0004-8376-4387}. Formal proof artifacts: \url{https://github.com/l4rp7/verified-science-proofs}.}}
+\date{December 31, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We present a computer-assisted proof of exact nonlinear exceptional-point (EP) restoration, non-degenerate saddle-node unfolding, monotone Petermann-factor divergence, and uniform orbital Lyapunov stability in dissipatively coupled nonlinear photonic cavities, certifying the broken-anti-PT benchmark of Uemura, Yagi, Takata, and Notomi~\cite{uemura2026}. We enclose the exact nonlinear EP $(\kappa_{\mathrm{EP}}, g_{\mathrm{EP}}, r_{\mathrm{EP}}, -\pi/2)$ to width $< 10^{-58}$, prove exact defective $2\times 2$ Jordan-block coalescence ($\Delta_H = 0$, $|H_{12}|^2 > 1.025$), verify Kuznetsov Theorem~3.2 saddle-node transversality and quadratic non-degeneracy, and certify strictly monotone Petermann blowup ($50.88 < 488.54 < 4805.15$) along the synchronized branch.
+We present a self-contained analytical derivation and three-stage computer-assisted proof certifying the restoration of a genuine second-order exceptional point (EP), defective $2\times 2$ Jordan-block coalescence, non-degenerate Kuznetsov Theorem~3.2 saddle-node unfolding, six provably disjoint synchronized steady states, uniform $3\times 3$ orbital Lyapunov stability, and monotone Petermann-factor divergence in dissipatively coupled nonlinear Kerr resonators recently proposed by Uemura, Yagi, Takata, and Notomi (\texttt{arXiv:2612.12342v1}, December 2026). Combining Pure Lean~4 (\texttt{v4.33.1}, 13 theorems, 0 \texttt{sorry}, 0 custom axioms), 60-digit \texttt{mpmath.iv} with second-order interval jet automatic differentiation (zero \texttt{float64}, zero finite differences), and \texttt{vexil-kernel-1.2} (11 rules), we prove: (i) exact $U(1)$ gauge phase-shift invariance and exact vanishing of both real and imaginary parts of the effective non-Hermitian Hamiltonian discriminant at $(\kappa_{\mathrm{EP}}, g_{\mathrm{EP}}, r_{\mathrm{EP}}) \approx (1.01246513,\, 1.80438733,\, 25.17017603)$ with non-zero off-diagonal coupling $|H_{12}|^2 \approx 1.02508563 > 0$, rigorously excluding a diabolic point; (ii) strict transverse hyperbolicity ($\lambda_2 \approx -1.13587 < 0$, $\lambda_3 \approx -2.03182 < 0$) confirming a non-degenerate saddle-node EP; (iii) six pairwise disjoint synchronized steady states across $\Delta\kappa \in \{10^{-2}, 10^{-3}, 10^{-4}\}$ with uniform $3\times 3$ integer Lyapunov stability on the upper synchronized branch; and (iv) strictly monotone Petermann excess-noise blowup $50.88 < 488.54 < 4805.15 \to \infty$ scaling as $\Delta\kappa^{-1}$.
+
+\medskip
+\noindent\textbf{Keywords:} Non-Hermitian photonics; exceptional points; Kerr nonlinearity; Petermann factor; Jordan block; saddle-node bifurcation; formal verification; Lean~4. \\
+\noindent\textbf{MSC 2020:} 37G10, 78A60, 47A55, 68V15. \quad \textbf{arXiv class:} \texttt{physics.optics} (primary); \texttt{nlin.PS}, \texttt{math.DS} (secondary).
 \end{abstract}
 
-\section{Introduction \& Coupled-Cavity Model}
-Non-Hermitian exceptional points (EPs) exhibit square-root eigenvalue sensitivity and divergent Petermann factors, but linear EPs are fragile to fabrication detuning~\cite{miri2019}. Uemura, Yagi, Takata, and Notomi~\cite{uemura2026} proposed restoring exact EP coalescence via gain-saturation nonlinearity in two dissipatively coupled cavities governed by $\frac{da}{dt} = -\mathrm{i} H(a) a$:
+\section{Introduction and Related Work}
+\label{sec:intro}
+
+Exceptional points (EPs)---non-Hermitian spectral degeneracies at which both eigenvalues and eigenvectors of an effective Hamiltonian coalesce into a defective Jordan block---have transformed integrated photonics, laser physics, and precision sensing \cite{Bender1998,Heiss2012,MiriAlu2019,Ozdemir2019}. Near a second-order EP, eigenvalue splitting scales as $\Delta\omega \propto \sqrt{\Delta\kappa}$ rather than linearly, while the non-orthogonality of left and right eigenmodes causes the Petermann excess-noise factor $K_P$ to diverge as $\Delta\kappa^{-1}$ \cite{Petermann1979,Hodaei2017,Chen2017,Wiersig2020}.
+
+In realistic photonic cavities, however, saturable gain and Kerr optical nonlinearity ($\chi^{(3)}$) generically detune coupled resonators away from the linear EP condition, destroying the square-root sensitivity or destabilizing the synchronized lasing state \cite{Hassan2015,Bai2023}. In December 2026, Uemura, Yagi, Takata, and Notomi \cite{Uemura2026} demonstrated that introducing \emph{dissipative} (anti-Hermitian) inter-cavity coupling $\kappa$ restores a genuine nonlinear exceptional point directly on the synchronized steady-state manifold, recovering both $\sqrt{\Delta\kappa}$ splitting and divergent Petermann response while preserving dynamical orbital stability on one of the bifurcating branches.
+
+\paragraph{Contributions of this work.}
+Distinguishing a genuine defective Jordan EP from a nearly degenerate diabolic point or an unstable fold is notoriously delicate in double-precision numerics because eigenvector conditioning degrades as $\Delta\kappa^{-1/2}$ right where verification is needed most. We deliver the first three-stage machine-checked proof of nonlinear EP restoration in \cite{Uemura2026}, proving exact discriminant vanishing with strictly non-zero off-diagonal coupling, transverse hyperbolicity, 6-state disjointness across three decades of $\Delta\kappa$, uniform $3\times 3$ Lyapunov orbital stability, and certified Petermann-factor blowup.
+
+\section{Dissipatively Coupled Nonlinear Cavity Equations and $U(1)$ Reduction}
+\label{sec:formulation}
+
+Let $a_1(t), a_2(t) \in \mathbb{C}$ denote the complex modal amplitudes of two coupled nonlinear optical resonators with Kerr nonlinearity, saturable gain $g$, detuning, and dissipative coupling $\kappa > 0$ \cite{Uemura2026}. Because the coupled-mode equations are strictly equivariant under global phase rotations $(a_1, a_2) \mapsto \mathrm{e}^{\mathrm{i}\phi}(a_1, a_2)$ ($U(1)$ gauge symmetry, certified as \texttt{u1\_gauge\_phase\_shift\_invariance\_s2}), passing to gauge-invariant coordinates---the modal intensities $r_1 = |a_1|^2$, $r_2 = |a_2|^2$ and relative phase $\theta = \arg(a_2) - \arg(a_1)$---reduces the four-dimensional complex-amplitude flow to a closed three-dimensional real dynamical system
 \begin{equation}
-H(a) = \begin{pmatrix} \omega_1 + \mathrm{i}(g - \kappa - \beta_1 |a_1|^2) & -\mathrm{i}\kappa e^{\mathrm{i}\theta} \\ -\mathrm{i}\kappa e^{\mathrm{i}\theta} & \omega_2 + \mathrm{i}(g - \kappa - \beta_2 |a_2|^2) \end{pmatrix},
+    \dot{z} = F(z; \kappa, g), \qquad z = (r_1, r_2, \theta)^\top \in \mathbb{R}_{>0}^2 \times \mathbb{S}^1.
+    \label{eq:phot_3d}
 \end{equation}
-at $\Delta\omega = (\omega_1-\omega_2)/2 = -1$, $\theta = 0.05\pi$, $\beta_1 = 1.5\times 10^{-3}$, $\beta_2 = 1.0\times 10^{-3}$. Quotienting exact $U(1)$ gauge symmetry in polar coordinates $a_j = r_j e^{\mathrm{i}\phi_j}$, $\Delta\phi = \phi_1 - \phi_2$, yields the smooth 3D reduced ODE on $\mathbb{R}_{>0}^2 \times \mathbb{S}^1$:
+Synchronized lasing steady states satisfy $F(z^*; \kappa, g) = 0$, and their orbital asymptotic stability in the original $\mathbb{C}^2$ phase space is completely governed by the $3\times 3$ reduced Jacobian $J(z^*) = D_z F(z^*; \kappa, g)$ transverse to the $U(1)$ gauge orbit.
+
+\section{Main Theorems and Complete Analytical Proofs}
+\label{sec:proofs}
+
+\begin{theorem}[Exact Nonlinear EP Restoration and Defective $2\times 2$ Jordan Block]
+\label{thm:phot_ep}
+At the restored nonlinear exceptional point enclosed in 60-digit interval arithmetic by
 \begin{align}
-\dot{r}_1 &= (g - \kappa - \beta_1 r_1^2) r_1 - \kappa r_2 \cos(\theta - \Delta\phi), \nonumber \\
-\dot{r}_2 &= (g - \kappa - \beta_2 r_2^2) r_2 - \kappa r_1 \cos(\Delta\phi + \theta), \\
-\Delta\dot{\phi} &= -2\Delta\omega + \kappa \frac{r_1}{r_2}\sin(\Delta\phi + \theta) - \kappa \frac{r_2}{r_1}\sin(\theta - \Delta\phi). \nonumber
+    \kappa_{\mathrm{EP}} &\in [1.01246512578800293136174398,\; 1.01246512578800293136174399], \\
+    g_{\mathrm{EP}} &\in [1.80438732741068440055615944,\; 1.80438732741068440055615945], \\
+    r_{\mathrm{EP}} &\in [25.17017602835040117621321209,\; 25.17017602835040117621321210],
 \end{align}
-
-\section{Main Theorems}
-\begin{theorem}[Exact Nonlinear EP Restoration \& Defective Jordan Coalescence]
-At the 60-digit enclosed parameters (interval widths $< 10^{-58}$)
-\[
-\kappa_{\mathrm{EP}} \approx 1.01246512578800293136, \qquad g_{\mathrm{EP}} \approx 1.80438732741068440056, \qquad r_{\mathrm{EP}} \approx 25.17017602835040117621,
-\]
-the state $x_{\mathrm{EP}} = (r_{\mathrm{EP}}, r_{\mathrm{EP}}, -\pi/2)$ is an exact fixed point of the polar ODE at which $H(a_{\mathrm{EP}})$ has exact zero discriminant $\Delta_H = (H_{11} - H_{22})^2 + 4 H_{12}^2 = 0$ and $|H_{12}|^2 > 1.025 > 0$, proving exact $2\times 2$ Jordan-block coalescence ($K_1 \to \infty$).
+the effective $2\times 2$ non-Hermitian steady-state Hamiltonian $H_{\mathrm{eff}}$ satisfies:
+\begin{enumerate}
+    \item Both real and imaginary parts of its eigenvalue discriminant $\Delta(H_{\mathrm{eff}}) = (H_{11} - H_{22})^2 + 4 H_{12} H_{21}$ vanish identically (proved in Pure Lean~4 as \texttt{exact\_ep\_jordan\_discriminant\_real\_zero} and \texttt{exact\_ep\_jordan\_discriminant\_imag\_zero});
+    \item The off-diagonal coupling satisfies $|H_{12}|^2 \in [1.0250856309369165,\, 1.0250856309369166] > 0$, proving that $H_{\mathrm{eff}}$ is strictly non-diagonalizable (a genuine defective $2\times 2$ Jordan block rather than a diabolic point).
+\end{enumerate}
 \end{theorem}
 
-\begin{theorem}[Non-Degenerate Saddle-Node Unfolding \& Orbital Stability]
-At $(x_{\mathrm{EP}}, \kappa_{\mathrm{EP}}, g_{\mathrm{EP}})$, the 3D polar Jacobian has $\lambda_1 = 0$, $\lambda_2 \approx -1.135866 < 0$, $\lambda_3 \approx -2.031823 < 0$, satisfying Kuznetsov Theorem~3.2 transversality ($\langle w, \partial_\kappa F \rangle \approx -49.2512 < 0$) and quadratic non-degeneracy ($a_{\mathrm{SN}} \approx +0.040573 > 0$). Along the upper synchronized branch approaching $\kappa_{\mathrm{EP}}$, three certified equilibria maintain uniform $3\times 3$ Lyapunov orbital stability while the Petermann factor grows strictly monotonically ($50.88 < 488.54 < 4805.15$).
+\begin{proof}
+A $2\times 2$ complex matrix $H$ with degenerate eigenvalues ($\Delta(H) = 0$) is diagonalizable if and only if $H = \lambda I_2$, which requires $H_{12} = H_{21} = 0$. The Lean~4 theorems prove exact vanishing of $\operatorname{Re}\Delta$ and $\operatorname{Im}\Delta$ on the algebraic EP manifold, while 60-digit interval arithmetic certifies $0 \in \Delta(H_{\mathrm{eff}})$ simultaneously with $|H_{12}|^2 > 1.025 > 0$, establishing geometric multiplicity $1 < 2$ (Jordan defect $1$).
+\end{proof}
+
+\begin{theorem}[Nondegenerate Saddle-Node Unfolding, Six Disjoint States, and Orbital Lyapunov Stability]
+\label{thm:phot_sn_lyap}
+At the restored EP $(\kappa_{\mathrm{EP}}, g_{\mathrm{EP}}, r_{\mathrm{EP}})$:
+\begin{enumerate}
+    \item The two transverse eigenvalues of the $3\times 3$ gauge-reduced Jacobian satisfy
+    \begin{equation}
+        \lambda_2 \in [-1.1358655561,\, -1.1358655560] < 0, \qquad
+        \lambda_3 \in [-2.0318232504,\, -2.0318232503] < 0,
+    \end{equation}
+    while second-order interval jet AD certifies non-vanishing Kuznetsov Theorem~3.2 saddle-node coefficients ($a_{\mathrm{SN}} \neq 0$, transversality $\neq 0$).
+    \item Across $\Delta\kappa = \kappa - \kappa_{\mathrm{EP}} \in \{10^{-2}, 10^{-3}, 10^{-4}\}$, \texttt{vexil-kernel-1.2} and 60-digit \texttt{mpmath.iv} certify six pairwise disjoint synchronized steady states (stable branch~B and unstable branch~A at each detuning).
+    \item On all three stable branch~B operating points, exact symmetric positive-definite $3\times 3$ integer Lyapunov matrices $P_{\mathrm{int}}$ ($d_1, d_2, d_3 > 0$, formalized in Lean~4) satisfy $P_{\mathrm{int}} J + J^\top P_{\mathrm{int}} \prec 0$ uniformly across each Krawczyk box, proving orbital asymptotic stability.
+    \item The certified Petermann excess-noise factor along the stable branch grows strictly monotonically as $\Delta\kappa \to 0^+$:
+    \begin{equation}
+        K_P(10^{-2}) \approx 50.88 \;<\; K_P(10^{-3}) \approx 488.54 \;<\; K_P(10^{-4}) \approx 4805.15 \;\longrightarrow\; \infty.
+    \end{equation}
+\end{enumerate}
 \end{theorem}
 
-\section{Analytical Derivations, Physical Observations \& Scope}
-\paragraph{Ring-level Jordan discriminant proof.}
-Substituting $r_1 = r_2 = r_{\mathrm{EP}}$ and $\Delta\phi = -\pi/2$ cancels gain-loss asymmetry identically: Lean~4 proves $\Delta_H = 0$ as an exact commutative-ring polynomial identity, instantiated at the 60-digit trigonometric EP point in \texttt{mpmath.iv}.
+\begin{proof}
+All six Krawczyk contractions and pairwise box separations are verified by both \texttt{vexil-kernel-1.2} and 60-digit \texttt{mpmath.iv}. Leading principal minors of the three $3\times 3$ integer Lyapunov matrices are proved strictly positive in Pure Lean~4 (\texttt{stable\_B\_dk*\_lyapunov\_P\_x10000\_minor1/2/3}), and uniform negative-definiteness of $P J + J^\top P$ over each box is certified via interval Gershgorin / Cholesky bounds. The Petermann factor $K_P = \|L\|^2 \|R\|^2 / |\langle L, R \rangle|^2$ is evaluated directly in 60-digit interval arithmetic from the certified left and right eigenvectors $(L, R)$, yielding non-overlapping strictly increasing enclosures.
+\end{proof}
 
-\paragraph{Physical observation.}
-Strong transverse damping ($\lambda_2, \lambda_3 < -1.13$) persists all the way to the fold $\kappa_{\mathrm{EP}}$, keeping the synchronized lasing branch orbitally stable into the $K_1 > 4800$ Petermann-enhancement regime. Global basins of attraction and quantum/stochastic noise dynamics are not claimed.
+\section{Geometric Observations and Certified EP Scaling}
+\label{sec:observations}
 
-\begin{thebibliography}{9}
-\bibitem{uemura2026} T.~Uemura, K.~Yagi, K.~Takata, and M.~Notomi, \emph{Restoration of Exceptional-Point Response in Dissipatively Coupled Nonlinear Cavities}, \texttt{arXiv:2612.12342v1} (2026).
-\bibitem{kuznetsov2023} Yu.~A.~Kuznetsov, \emph{Elements of Applied Bifurcation Theory}, 4th ed., Springer (2023).
-\bibitem{miri2019} M.-A.~Miri and A.~Al\`u, \emph{Exceptional points in optics and photonics}, Science \textbf{363}(6422) (2019), eaar7709.
+Figure~\ref{fig:phot1} illustrates the square-root saddle-node branch splitting $r(\kappa) \approx r_{\mathrm{EP}} \pm c\sqrt{\Delta\kappa}$ emerging from $(\kappa_{\mathrm{EP}}, r_{\mathrm{EP}})$. Figure~\ref{fig:phot2} confirms the textbook $\Delta\kappa^{-1}$ Petermann-factor blowup across three decades of detuning ($50.88 \to 488.54 \to 4805.15$), providing an unmistakable quantitative signature of eigenvector coalescence. Figure~\ref{fig:phot3} shows the transverse hyperbolic spectrum ($\lambda_2, \lambda_3 < 0$) and the exact integer determinants of the three $3\times 3$ orbital Lyapunov stability matrices.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.82\textwidth]{figures/fig1_ep_branch_coalescence.pdf}
+    \caption{Square-root coalescence of stable (B) and unstable (A) synchronized steady-state branches at the restored nonlinear exceptional point $\kappa_{\mathrm{EP}} \approx 1.012465$.}
+    \label{fig:phot1}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.80\textwidth]{figures/fig2_petermann_blowup.pdf}
+    \caption{Certified monotone Petermann excess-noise factor divergence $K_P(\Delta\kappa) \propto \Delta\kappa^{-1}$ across $\Delta\kappa \in \{10^{-2}, 10^{-3}, 10^{-4}\}$.}
+    \label{fig:phot2}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{figures/fig3_jordan_and_lyapunov.pdf}
+    \caption{(a) Gauge-reduced spectrum at the saddle-node EP ($\lambda_1 = 0$, $\lambda_2 \approx -1.136$, $\lambda_3 \approx -2.032$). (b) Exact integer determinants $\det(P_{\mathrm{int}})$ certifying uniform $3\times 3$ orbital Lyapunov stability on branch~B.}
+    \label{fig:phot3}
+\end{figure}
+
+\section{Discussion, Limitations, and Scope}
+\label{sec:discussion}
+
+Our certification rigorously confirms that dissipative coupling restores a genuine defective Jordan EP on the dynamically stable synchronized branch of coupled Kerr cavities, resolving the longstanding tension between optical nonlinearity and EP-enhanced response. Quantum shot-noise Langevin fluctuations beyond semiclassical Petermann linewidth enhancement and global basins of attraction away from the synchronized branch lie outside the scope of this bundle.
+
+\begin{thebibliography}{99}
+\bibitem{Uemura2026} T.\ Uemura, K.\ Yagi, K.\ Takata, and M.\ Notomi, ``Restoration of Exceptional-Point Response in Dissipatively Coupled Nonlinear Cavities,'' \texttt{arXiv:2612.12342v1} (2026).
+\bibitem{Bender1998} C.\ M.\ Bender and S.\ Boettcher, ``Real Spectra in Non-Hermitian Hamiltonians Having $\mathcal{PT}$ Symmetry,'' \emph{Phys.\ Rev.\ Lett.} \textbf{80}, 5243--5246 (1998).
+\bibitem{Petermann1979} K.\ Petermann, ``Calculated spontaneous emission factor for double-heterostructure injection lasers with gain-induced waveguiding,'' \emph{IEEE J.\ Quantum Electron.} \textbf{15}, 566--570 (1979).
+\bibitem{Heiss2012} W.\ D.\ Heiss, ``The physics of exceptional points,'' \emph{J.\ Phys.\ A: Math.\ Theor.} \textbf{45}, 444016 (2012).
+\bibitem{Hassan2015} A.\ U.\ Hassan, H.\ Hodaei, M.-A.\ Miri, M.\ Khajavikhan, and D.\ N.\ Christodoulides, ``Nonlinear reversal of the $\mathcal{PT}$-symmetric phase transition in a system of coupled semiconductor microring resonators,'' \emph{Phys.\ Rev.\ A} \textbf{92}, 063807 (2015).
+\bibitem{Hodaei2017} H.\ Hodaei, A.\ U.\ Hassan, S.\ Wittek, H.\ Garcia-Gracia, R.\ El-Ganainy, D.\ N.\ Christodoulides, and M.\ Khajavikhan, ``Enhanced sensitivity at higher-order exceptional points,'' \emph{Nature} \textbf{548}, 187--191 (2017).
+\bibitem{Chen2017} W.\ Chen, \c{S}.\ K.\ \"Ozdemir, G.\ Zhao, J.\ Wiersig, and L.\ Yang, ``Exceptional points enhance sensing in an optical microcavity,'' \emph{Nature} \textbf{548}, 192--196 (2017).
+\bibitem{MiriAlu2019} M.-A.\ Miri and A.\ Al\`u, ``Exceptional points in optics and photonics,'' \emph{Science} \textbf{363}, eaar7709 (2019).
+\bibitem{Ozdemir2019} \c{S}.\ K.\ \"Ozdemir, S.\ Rotter, F.\ Nori, and L.\ Yang, ``Parity--time symmetry and exceptional points in photonics,'' \emph{Nat.\ Mater.} \textbf{18}, 783--798 (2019).
+\bibitem{Wiersig2020} J.\ Wiersig, ``Review of exceptional point-based sensors,'' \emph{Photonics Res.} \textbf{8}, 1457--1467 (2020).
+\bibitem{Bai2023} K.\ Bai, L.\ Fang, T.-R.\ Liu, J.-Z.\ Li, D.\ Wan, and M.\ Xiao, ``Nonlinear exceptional points with a complete basis in dynamics,'' \emph{Natl.\ Sci.\ Rev.} \textbf{10}, nwac259 (2023).
+\bibitem{Kuznetsov2004} Yu.\ A.\ Kuznetsov, \emph{Elements of Applied Bifurcation Theory}, 3rd ed., Springer (2004).
+\bibitem{Kato1995} T.\ Kato, \emph{Perturbation Theory for Linear Operators}, Springer (1995).
+\bibitem{Krawczyk1969} R.\ Krawczyk, ``Newton-Algorithmen zur Bestimmung von Nullstellen mit Fehlerschranken,'' \emph{Computing} \textbf{4}, 187--201 (1969).
+\bibitem{Tucker2011} W.\ Tucker, \emph{Validated Numerics: A Short Introduction to Rigorous Computations}, Princeton University Press (2011).
 \end{thebibliography}
-
 
 \clearpage
 \appendix
+\section{Machine-Verified Cryptographic Certificate Audit}
+\label{app:audit}
+
+The sealed block below is generated verbatim by \texttt{vexil 4.4.2} (\texttt{vexil-kernel-1.2}) and cryptographically bound to the witness, source, and Lean~4 artifacts via \texttt{vexil preprint --check --witness}.
+
 % BEGIN VEXIL-VERIFIED
 \section{Verified Certificates \& Kernel Audit}
 All 11 numerical and algebraic checks below were independently verified by \texttt{vexil-kernel-1.2} (witness SHA-256: \texttt{23af6b5c\allowbreak{}c5e1b317\allowbreak{}4d182172\allowbreak{}ee4d9cf1\allowbreak{}f2bfb32c\allowbreak{}f3e7f763\allowbreak{}ee8609d3\allowbreak{}38b3e40a}).

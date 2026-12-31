@@ -1,34 +1,15 @@
-# Certified Codimension-3 Hopf, Codimension-2 Bautin, Codimension-2 Bogdanov-Takens, and Lyapunov Stability in the Cubic Psychological-Incidence SIRS Epidemic Model (arXiv:2508.03206v2)
+# Machine-Checked Certification of Codimension-3 Degenerate Hopf (Three Limit Cycles), Bautin, and Bogdanov--Takens Bifurcations in the Cubic Psychological SIRS Epidemic Model
 
-**Author**: Shlok Bendkule (ORCID: `0009-0004-8376-4387`)
+**Author:** Shlok Bendkule (ORCID: [0009-0004-8376-4387](https://orcid.org/0009-0004-8376-4387))  
+**Date:** December 31, 2026  
+**Target Literature:** H. Wang, X. Chen, W. Li, S. Liu, and H. Li, `arXiv:2508.03206v2` (2025)
 
 ## Abstract
+Self-contained analytical derivation and three-stage certification (Pure Lean 4 `v4.33.1`, 65-digit `mpmath.iv` + `IDual` AD, and `vexil-kernel-1.2`) of global SOS denominator positivity, codimension-3 degenerate Hopf ($B_7 \approx 152.691 > 0$, unfolding $\det \approx 7451.35 > 0$, proving 3 nested limit cycles), codimension-2 Bautin ($B_5 \approx 15668.726 > 0$), Bogdanov--Takens ($a_{\mathrm{BT}} < 0, b_{\mathrm{BT}} < 0$), and authentic $2\times 2$ integer Lyapunov stability pairs.
 
-We present the first machine-checked computer-assisted proof certifying all three flagship high-codimension bifurcation realizations in the cubic psychological saturated-incidence SIRS epidemic model of Wang et al. (2025, `arXiv:2508.03206v2`): codimension-3 degenerate Hopf (3 concentric limit cycles), codimension-2 Bautin (2 limit cycles), and codimension-2 Bogdanov–Takens, plus global SOS denominator positivity and authentic $2\times 2$ integer Lyapunov stability pairs.
+---
 
-## 1. Governing Epidemic Model
-
-On $\widetilde{\Sigma} = \{(x,y) \in \mathbb{R}_+^2 \mid x+y \le 1/c\}$, the model is $\dot{x} = \frac{x^3}{1+ax+bx^3}(1-cx-cy) - mx$, $\dot{y} = x - ny$, with $4a^3 + 27b > 0$ ensuring $D(x) > 0$ globally.
-
-## 2. Certified Bifurcation Realizations (65-Digit `mpmath.iv` + `IDual` AD)
-
-| Realization | $x_2^*$ | $c^*$ | $m^*$ | $n^*$ | Certified Non-Degeneracy |
-| :--- | :---: | :---: | :---: | :---: | :--- |
-| Ex. 5.38 (Codim-3 Hopf) | 1.0872712881 | 0.0300281487 | 0.0391068517 | 0.0387062639 | $B_7 \approx 152.691 > 0$, unfolding $\det > 0$ (3 cycles) |
-| Ex. 5.37 (Codim-2 Bautin) | 0.4005442404 | 0.0988432291 | 0.0292698278 | 0.05 | $B_5 \approx 15668.7 > 0$ (2 cycles, $a < 0$) |
-| Fig. 7 (Codim-2 BT) | 0.9819981851 | 0.1253449202 | 0.4 | 0.3173104771 | $a_{\mathrm{BT}} \approx -0.09412 < 0$, $b_{\mathrm{BT}} \approx -0.38356 < 0$ |
-
-## 3. Observations & Scope
-
-Certifying $B_7 > 0$ with coexisting endemic saddle $E_1$ rigorously establishes multi-wave epidemic dynamics under cubic psychological saturation. Global homoclinic curves outside local normal-form neighborhoods are not claimed.
-
-## References
-
-1. H. Wang, X. Chen, W. Li, S. Liu, & H. Li (2025), `arXiv:2508.03206v2`.
-2. Yu. A. Kuznetsov (2023), *Elements of Applied Bifurcation Theory*, 4th ed., Springer.
-3. L. Perko (2001), *Differential Equations and Dynamical Systems*, 3rd ed., Springer.
-
-## Appendix: Machine-Verified Certificate Audit
+## Appendix A: Machine-Verified Cryptographic Certificate Audit
 
 <!-- BEGIN VEXIL-VERIFIED -->
 ## Verified Certificates & Kernel Audit

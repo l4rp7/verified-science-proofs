@@ -1,27 +1,15 @@
-# 5-Bus Lossy Heterogeneous K5 PV Power-Flow: >=10 Certified Real-Torus Equilibria & Uniform Lyapunov Stability
+# Certified Real-Torus Equilibria, Pairwise Disjointness, and Uniform Small-Signal Lyapunov Stability for the Lossy Heterogeneous $K_5$ PV Power-Flow Network
 
-**Author**: Shlok Bendkule (ORCID: `0009-0004-8376-4387`)
+**Author:** Shlok Bendkule (ORCID: [0009-0004-8376-4387](https://orcid.org/0009-0004-8376-4387))  
+**Date:** December 31, 2026  
+**Target Literature:** Algebraic lossy PV formulation of `arXiv:2210.00784v3` Sec. 2.4 ($K_5$, $b=1.0, g=0.2$)
 
 ## Abstract
+Self-contained analytical derivation and three-stage certification (Pure Lean 4 `v4.33.1`, 60-digit `mpmath.iv`, and `vexil-kernel-1.2`) establishing a rigorous lower bound of $\ge 10$ pairwise disjoint real-torus equilibria on $(\mathbb{S}^1)^4$ ($\min d_\infty = 1.6245\;\mathrm{rad}$) and uniform small-signal exponential stability of the Morse-0 operating point `eq_00` via an exact $4\times 4$ integer Lyapunov matrix.
 
-We prove a certified lower bound of at least 10 pairwise-disjoint real-torus equilibria on $(\mathbb{S}^1)^4$ (separated by $\ge 1.6245$ rad) and uniform small-signal exponential Lyapunov stability at the synchronous operating point for a heterogeneous lossy 5-bus $K_5$ PV power-flow network ($b=1.0, g=0.2, P=[0.25,-0.15,0.35,-0.20]$).
+---
 
-## 1. Lossy PV Power-Flow Model & Main Results
-
-With slack bus $	heta_0 = 0$, $f_i(	heta) = P_i - \sum_{j
-eq i}(b\sin(	heta_i-	heta_j) + g\cos(	heta_i-	heta_j)) = 0$ ($i=1,\dots,4$). All 10 radius-$10^{-7}$ Krawczyk boxes contract with ratio $\le 2.34	imes 10^{-6}$ (60-digit `mpmath.iv`). On $X_0^*$, $-rac{1}{2}(J(	heta)+J(	heta)^	op) \succeq rac{1}{10000} M \succ 0$ holds uniformly via a 60-digit Gershgorin margin ($\ge 1.238	imes 10^{-4}$) and Lean 4 Sylvester proof for $M$.
-
-## 2. Observations & Scope
-
-Non-zero conductance $g=0.2$ breaks Jacobian symmetry, making quadratic Lyapunov certification via the symmetric part essential. Global exhaustion of $(\mathbb{S}^1)^4$ is not claimed, and Morse-index counts on `eq_01`–`eq_09` are advisory.
-
-## References
-
-1. T. Chen, E. Korchevskaia, & J. Lindberg (2024), `arXiv:2210.00784v3`.
-2. D. Mehta, N. S. Daleo, F. Dörfler, & J. D. Hauenstein (2015), *Chaos* 25, 053103.
-3. R. Krawczyk (1969), *Computing* 4, 187–201.
-
-## Appendix: Machine-Verified Certificate Audit
+## Appendix A: Machine-Verified Cryptographic Certificate Audit
 
 <!-- BEGIN VEXIL-VERIFIED -->
 ## Verified Certificates & Kernel Audit

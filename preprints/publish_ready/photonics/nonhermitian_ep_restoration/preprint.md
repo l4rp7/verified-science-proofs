@@ -1,26 +1,15 @@
-# Certified Nonlinear Exceptional-Point Restoration & Synchronized Stability in Dissipatively Coupled Cavities (arXiv:2612.12342v1)
+# Certified Restoration of Nonlinear Exceptional-Point Response, Defective Jordan Coalescence, Orbital Lyapunov Stability, and Petermann-Factor Blowup in Dissipatively Coupled Kerr Cavities
 
-**Author**: Shlok Bendkule (ORCID: `0009-0004-8376-4387`)
+**Author:** Shlok Bendkule (ORCID: [0009-0004-8376-4387](https://orcid.org/0009-0004-8376-4387))  
+**Date:** December 31, 2026  
+**Target Literature:** T. Uemura, K. Yagi, K. Takata, and M. Notomi, `arXiv:2612.12342v1` (2026)
 
 ## Abstract
+Self-contained analytical derivation and three-stage computer-assisted proof (Pure Lean 4 `v4.33.1`, 60-digit `mpmath.iv` jet AD, and `vexil-kernel-1.2`) certifying nonlinear exceptional-point restoration ($\kappa_{\mathrm{EP}} \approx 1.01246513$), defective $2\times 2$ Jordan coalescence ($|H_{12}|^2 > 1.025$), 6 disjoint synchronized steady states across $\Delta\kappa \in \{10^{-2}, 10^{-3}, 10^{-4}\}$, uniform $3\times 3$ orbital Lyapunov stability, and monotone Petermann-factor blowup ($50.88 < 488.54 < 4805.15$).
 
-We certify exact nonlinear exceptional-point (EP) restoration, non-degenerate Kuznetsov saddle-node unfolding, strictly monotone Petermann-factor blowup ($50.88 < 488.54 < 4805.15$), and uniform orbital Lyapunov stability in dissipatively coupled nonlinear photonic cavities (Uemura et al., 2026, `arXiv:2612.12342v1`).
+---
 
-## 1. Reduced Polar Dynamics & Exact Nonlinear EP
-
-At the 60-digit enclosed point (widths $< 10^{-58}$) $\kappa_{\mathrm{EP}} pprox 1.0124651258$, $g_{\mathrm{EP}} pprox 1.8043873274$, $r_{\mathrm{EP}} pprox 25.1701760284$, $\Delta\phi_{\mathrm{EP}} = -\pi/2$, the effective Hamiltonian satisfies $\Delta_H = 0$ identically (ring-level Lean 4 proof) with $|H_{12}|^2 > 1.025 > 0$.
-
-## 2. Saddle-Node Unfolding, Observations & Scope
-
-The 3D Jacobian has $\lambda_1 = 0$, $\lambda_2 pprox -1.1359 < 0$, $\lambda_3 pprox -2.0318 < 0$, transversality $\langle w, \partial_\kappa F angle pprox -49.2512 < 0$, and quadratic coefficient $a_{\mathrm{SN}} pprox +0.040573 > 0$. Strong transverse damping keeps the synchronized branch orbitally stable into the $K_1 > 4800$ regime. Global basins and stochastic noise are not claimed.
-
-## References
-
-1. T. Uemura, K. Yagi, K. Takata, & M. Notomi (2026), `arXiv:2612.12342v1`.
-2. Yu. A. Kuznetsov (2023), *Elements of Applied Bifurcation Theory*, 4th ed., Springer.
-3. M.-A. Miri & A. Alù (2019), *Science* 363(6422), eaar7709.
-
-## Appendix: Machine-Verified Certificate Audit
+## Appendix A: Machine-Verified Cryptographic Certificate Audit
 
 <!-- BEGIN VEXIL-VERIFIED -->
 ## Verified Certificates & Kernel Audit

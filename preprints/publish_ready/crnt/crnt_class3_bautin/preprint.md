@@ -1,33 +1,15 @@
-# Class 3 Minimal Zero-One Mass-Action CRN: Codimension-2 Bautin Bifurcation (arXiv:2612.45461v1)
+# Certified Codimension-2 Bautin Bifurcation and Local Coexistence of Two Positive Limit Cycles in the Class 3 Minimal Zero-One Mass-Action Chemical Reaction Network
 
-**Author**: Shlok Bendkule (ORCID: `0009-0004-8376-4387`)
+**Author:** Shlok Bendkule (ORCID: [0009-0004-8376-4387](https://orcid.org/0009-0004-8376-4387))  
+**Date:** December 31, 2026  
+**Target Literature:** Kaizhang Wang and Bican Xia, *Classification of minimal zero-one reaction networks admitting nondegenerate Hopf bifurcations*, `arXiv:2612.45461` (2026)
 
 ## Abstract
+Self-contained analytical derivation and three-stage computer-assisted proof (Pure Lean 4 `v4.33.1`, 60-digit `mpmath.iv` dual-number AD, and `vexil-kernel-1.2`) certifying a non-degenerate supercritical codimension-2 Bautin bifurcation ($h_1^* \approx 1.22630642$, $l_1 = 0$, $\mathrm{d}l_1/\mathrm{d}h_1 > 0$, $l_2^* < 0$) and uniform $2\times 2$ non-center Lyapunov stability in the Class 3 minimal zero-one mass-action CRN, proving local coexistence of two positive limit cycles via Kuznetsov Theorem 8.2.
 
-We prove the existence of a non-degenerate supercritical codimension-2 Bautin bifurcation in the Class 3 minimal zero-one mass-action chemical reaction network (4 species, 5 reactions) of Wang and Xia (2026, `arXiv:2612.45461`), certifying a unique Bautin point to width $2\times 10^{-25}$ with $l_2 < -1.9543\times 10^{-4} < 0$.
+---
 
-## 1. Network Formulation & Exact Hurwitz Reduction
-
-Under $k_1 = h_1 h_2 h_3 h_4$, $k_2 = h_1 h_2 h_4$, $k_3 = h_1$, $k_4 = h_2$, $k_5 = 1$, the unique positive steady state is $x^* = (1/h_1, 1/h_2, 1/h_3, 1/h_4)$. At $h_3 = h_4 = 1$, exact expansion proves:
-$$H_3(h_1, h_2, 1, 1) = h_2\Big((12h_1^2 + 14h_1 + 6)h_2^2 + (12h_1^3 + 22h_1^2 + 14h_1 + 5)h_2 - 2h_1^2 - 2h_1\Big),$$
-yielding a unique smooth Hopf curve $h_2(h_1) > 0$ for all $h_1 > 0$.
-
-## 2. Main Theorem & Chemical Observations
-
-At $(h_1^*, h_2^*, \omega_0^*) \approx (1.2263064225, 0.0680927153, 0.2263470215)$ (enclosed to width $2\times 10^{-25}$):
-- Non-center modes are strictly hyperbolic: $\lambda_3 \approx -0.3880 < 0$, $\lambda_4 \approx -4.2008 < 0$.
-- $l_1$ crosses zero transversely with $dl_1/dh_1 \approx 0.0077135 > 0$ and $\det J_{\mathrm{transv}} \approx 0.006037 > 0$.
-- $l_2 \in [-1.9543757\times 10^{-4}, -1.9543756\times 10^{-4}] < 0$.
-
-The strong rate separation ($h_1^*/h_2^* \approx 18.0$) enables birhythmicity purely via mass-action kinetics without external saturation. Global classification over all $h \in \mathbb{R}_{>0}^4$ is not claimed.
-
-## References
-
-1. K. Wang & B. Xia (2026), `arXiv:2612.45461`.
-2. Yu. A. Kuznetsov (2023), *Elements of Applied Bifurcation Theory*, 4th ed., Springer.
-3. M. Feinberg (2019), *Foundations of Chemical Reaction Network Theory*, Springer.
-
-## Appendix: Machine-Verified Certificate Audit
+## Appendix A: Machine-Verified Cryptographic Certificate Audit
 
 <!-- BEGIN VEXIL-VERIFIED -->
 ## Verified Certificates & Kernel Audit

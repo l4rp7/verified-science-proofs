@@ -1,37 +1,15 @@
-# Certified Finite-q 3D Hopf-Bautin Bifurcation Surface and Second Lyapunov Coefficient in the Cubic Saltzman-Maasch Paleoclimate Model (arXiv:2508.15206v2)
+# Closed-Form Finite-$q$ Three-Dimensional Hopf--Bautin Surface, Strictly Negative Second Lyapunov Coefficient, and Exact Integer Lyapunov Certificates in the Cubic Saltzman--Maasch Paleoclimate Model
 
-**Author**: Shlok Bendkule (ORCID: `0009-0004-8376-4387`)
+**Author:** Shlok Bendkule (ORCID: [0009-0004-8376-4387](https://orcid.org/0009-0004-8376-4387))  
+**Date:** December 31, 2026  
+**Target Literature:** M. P. Garc'ia-Rivera, M. Alvarez-Ram'irez, and H. Jard'on-Kojakhmetov, *IJBC* **36**(15), 2630034 (2026), `arXiv:2508.15206v2`
 
 ## Abstract
+Self-contained analytical derivation and three-stage machine-checked verification (Pure Lean 4 `v4.33.1`, 65-digit `mpmath.iv`, and `vexil-kernel-1.2`) of the closed-form finite-$q$ 3D Hopf--Bautin surface $s_B^2(q, u) = N(q, u)/D(q, u)$, monotone convergence $u_B(1) < u_B(2) < u_B(5) < u_B(10) < u_B(50) < 2/3$, strictly negative 3D Kuznetsov $l_2(q) < 0$ converging to $-125/(2\sqrt{6})$, and authentic $3\times 3$ integer Lyapunov stability pairs at $q=1$ and $q=10$.
 
-We derive and formally certify the first exact closed-form 3D codimension-2 Hopf–Bautin bifurcation surface $s_B^2(q,u)=N(q,u)/D(q,u)$ and strictly negative second Lyapunov coefficient ($l_2 < 0$) for the full finite-$q$ cubic Saltzman–Maasch paleoclimate model (García-Rivera et al., 2026, `arXiv:2508.15206v2`).
+---
 
-## 1. Governing 3D ODE & Exact Hopf–Bautin Surface
-
-The 3D cubic Saltzman–Maasch model is $\dot{x} = -x - y$, $\dot{y} = ry - pz - sy^2 - y^3$, $\dot{z} = -q(x + z)$. For finite $q > 0$ and $u = \omega^2 \in (0, q)$, the exact 3D Hopf manifold is $r_H = (q-u)/(q+1)$, $p_H = (q^2+u)(u+1)/(q(q+1))$, $\lambda_3 = -(q^2+q+u+1)/(q+1) < -q < 0$. Kuznetsov's 3D center-manifold projection on the rank-1 nonlinearity yields $s_B^2(q, u) = N(q, u)/D(q, u)$ with all positive integer coefficients and $\lim_{q\to\infty} s_B^2(q,u) = \frac{3}{2}u$.
-
-## 2. Certified Finite-$q$ Bautin Branch ($s = 1$)
-
-| $q$ | $u_B = \omega_B^2$ | $r_B$ | $p_B$ | $\lambda_3$ | $l_2$ (3D Kuznetsov) |
-| :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | 0.418447 | 0.290777 | 1.005995 | -1.709223 | -19.9394 |
-| 2 | 0.550193 | 0.483269 | 1.175613 | -2.516731 | -21.7262 |
-| 5 | 0.638398 | 0.726934 | 1.410688 | -5.273066 | -23.8165 |
-| 10 | 0.658458 | 0.849231 | 1.525730 | -10.150769 | -24.6424 |
-| 50 | 0.666308 | 0.967327 | 1.637371 | -50.032673 | -25.3358 |
-| $\infty$ | 2/3 | 1 | 5/3 | $-\infty$ | $-125/(2\sqrt{6}) \approx -25.5155$ |
-
-## 3. Scientific Observations & Scope
-
-Slowing deep-ocean relaxation from $q=50$ to $q=1$ shifts $r_B$ from $0.967$ down to $0.291$ while keeping $l_2 \le -19.9394 < 0$, confirming persistence of nested glacial–interglacial limit cycles at $O(1)$ timescale ratios. Global homoclinic orbits outside local normal-form neighborhoods are not mechanized here.
-
-## References
-
-1. M. P. García-Rivera, M. Alvarez-Ramírez, & H. Jardón-Kojakhmetov (2026), *Int. J. Bifurcation Chaos* 36(15), 2630034 (`arXiv:2508.15206v2`).
-2. B. Saltzman & K. A. Maasch (1991), *Climate Dynamics* 5, 201–210.
-3. Yu. A. Kuznetsov (2023), *Elements of Applied Bifurcation Theory*, 4th ed., Springer.
-
-## Appendix: Machine-Verified Certificate Audit
+## Appendix A: Machine-Verified Cryptographic Certificate Audit
 
 <!-- BEGIN VEXIL-VERIFIED -->
 ## Verified Certificates & Kernel Audit

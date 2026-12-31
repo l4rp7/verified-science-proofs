@@ -1,34 +1,15 @@
-# Certified Low-Noise Quantum Capacity Thresholds and Finite-Block Superadditivity Witnesses for the Qubit Depolarizing Channel (arXiv:2612.27233v1)
+# Certified Low-Noise Quantum Capacity Thresholds, Plastic-Number Local-Maximality Ceiling, and Five-Qubit Superadditivity Witnesses for the Qubit Depolarizing Channel
 
-**Author**: Shlok Bendkule (ORCID: `0009-0004-8376-4387`)
+**Author:** Shlok Bendkule (ORCID: [0009-0004-8376-4387](https://orcid.org/0009-0004-8376-4387))  
+**Date:** December 31, 2026  
+**Target Literature:** Hassan Khodaiemehr and Chen Feng, `arXiv:2612.27233v1` (2026)
 
 ## Abstract
+Self-contained analytical derivation and three-stage certification (Pure Lean 4 `v4.33.1`, 65-digit `mpmath.iv`, and `vexil-kernel-1.2`) of the strict low-noise threshold hierarchy $0 < q_s < q_c < q_b < q_{\mathrm{hash}} < 1/4$, plastic-number equivalence $q_b = \frac{3}{4}(2-\varrho^2)$, global monotonicity $\frac{\mathrm{d}}{\mathrm{d}q}(\beta/\lambda^2) \ge 4.35847$, sharp Theorem III.4 repetition witnesses ($w=1040, 234$), and certified five-qubit superadditivity ($\Delta I_5 > 8.76\times 10^{-4}$ bits at $q=0.1892$).
 
-We certify all algebraic, radical, and transcendental low-noise thresholds and finite-block superadditivity witnesses for the qubit depolarizing channel $\mathcal{D}_q$ (Khodaiemehr & Feng, 2026, `arXiv:2612.27233v1`), including the exact plastic-number cubic reduction $\lambda_b^3 + \lambda_b^2 - 1 = 0$, strict curvature monotonicity, sharp minimal even weights ($w=1040, 234$), and 5-qubit stabilizer superadditivity at $q=0.1892$.
+---
 
-## 1. Plastic-Number Derivation & Certified Threshold Hierarchy
-
-Setting $eta(\lambda) = \lambda^2$ and factoring $(1-\lambda)$ gives $4\lambda(\lambda^3 + \lambda^2 - 1) = 0$, linking $q_b = rac{3}{4}(1-\lambda_b)$ directly to the plastic number $arrho = 1/\lambda_b$ ($arrho^3 = arrho + 1$).
-
-| Quantity | Defining Relation | Certified Value (width $< 10^{-59}$) |
-| :--- | :--- | :--- |
-| $q_s$ | $(2-\sqrt{3})/4$ | `0.0669872981077807` |
-| $q_c$ | $rac{3}{4}(1-\sqrt{2\sqrt{2}-2})$ | `0.0673652091566590` |
-| $q_b$ | $rac{3}{4}(1-\lambda_b)$ | `0.1838417503149804` |
-| $q_5^*$ | 5-qubit crossover | `0.1891460254` |
-| $q_{\mathrm{hash}}$ | $1 - H_4(q_{\mathrm{hash}}) = 0$ | `0.1892896249152318` |
-
-## 2. Observations & Scope
-
-On $[0.01, 0.24]$, $R'(q) \ge 4.35847 > 0$. In $(q_b, q_{\mathrm{hash}})$, minimal even superadditive weight collapses from $w=1040$ ($q=0.185$) to $w=234$ ($q=0.188$) and $n=5$ ($q=0.1892$, $\Delta I_5 pprox 8.76	imes 10^{-4}$). This preprint does **not** resolve the global Low-Noise Hashing Conjecture (Conjecture I.1) or formalize Theorems III.2, V.12, or V.13 in Lean 4.
-
-## References
-
-1. H. Khodaiemehr & C. Feng (2026), `arXiv:2612.27233v1`.
-2. D. P. DiVincenzo, P. W. Shor, & J. A. Smolin (1998), *Phys. Rev. A* 57(2), 830–839.
-3. G. Smith & J. A. Smolin (2007), *Phys. Rev. Lett.* 98(3), 030501.
-
-## Appendix: Machine-Verified Certificate Audit
+## Appendix A: Machine-Verified Cryptographic Certificate Audit
 
 <!-- BEGIN VEXIL-VERIFIED -->
 ## Verified Certificates & Kernel Audit

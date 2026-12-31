@@ -1,16 +1,15 @@
-# Preprints & Verification Notes (`v0.4.0`)
+# Preprints (`v0.5.0`)
 
-This directory separates raw machine-generated scaffolds from edited human-readable manuscripts across all 8 verified scientific domains:
+This directory separates raw machine-generated scaffolds from edited human-readable manuscripts across all **9 verified scientific domains** (**36/36** `.tex` and `.md` files pass `vexil preprint --check --witness` with `mode: witness_verified`):
 
-- **`generated_drafts/`** — Unmodified scaffolds generated directly by `vexil preprint` (`vexil 4.4.2`). Every `.tex` and `.md` file passes `vexil preprint --check --witness` (`16/16 witness_verified`).
-- **`publish_ready/`** — Edited manuscripts with mathematical derivations in the main body and the untouched cryptographic `VEXIL-VERIFIED` audit block placed in **Appendix A** (`16/16 witness_verified`):
-  - **2 Full arXiv-Grade Preprints (10–12 pp, 3 vector PDF figures each, complete `\begin{proof}` chains, 15–24 scholarly references):**
-    - `publish_ready/nonlinear_control/carrasco_conjecture_lure/preprint.pdf` (12 pp)
-    - `publish_ready/celestial_mechanics/coorbital_1plusN_problem14/preprint.pdf` (10 pp)
-  - **6 Companion Verification Notes (4–5 pp, derivation-first summaries + Appendix A audit):**
-    - `climate_dynamics/saltzman_maasch_3d_bautin`
-    - `crnt/crnt_class3_bautin`
-    - `epidemiology/sirs_cubic_codim3_hopf`
-    - `photonics/nonhermitian_ep_restoration`
-    - `power_grids/lossy_5bus_pv_powerflow`
-    - `quantum_info/depolarizing_low_noise_thresholds`
+- **`generated_drafts/`** — Unmodified scaffolds generated directly by `vexil preprint` (`vexil 4.4.2`). Every `.tex` and `.md` file passes `vexil preprint --check --witness` (`18/18 witness_verified`).
+- **`publish_ready/`** — Full mathematical preprints (**9/9 domains**, 7–12 pp each, **27 publication-quality vector PDF figures** computed directly from exact equations, complete `\begin{proof}` chains, 15–24 scholarly references each, and the untouched cryptographic `VEXIL-VERIFIED` audit block placed in **Appendix A**; `18/18 witness_verified`):
+  - `publish_ready/quantum_optics/anisotropic_qrm_a2_tricritical/preprint.pdf` (10 pp, 3 vector figures)
+  - `publish_ready/nonlinear_control/carrasco_conjecture_lure/preprint.pdf` (12 pp, 3 vector figures)
+  - `publish_ready/celestial_mechanics/coorbital_1plusN_problem14/preprint.pdf` (10 pp, 3 vector figures)
+  - `publish_ready/climate_dynamics/saltzman_maasch_3d_bautin/preprint.pdf` (8 pp, 3 vector figures)
+  - `publish_ready/crnt/crnt_class3_bautin/preprint.pdf` (8 pp, 3 vector figures)
+  - `publish_ready/photonics/nonhermitian_ep_restoration/preprint.pdf` (8 pp, 3 vector figures)
+  - `publish_ready/epidemiology/sirs_cubic_codim3_hopf/preprint.pdf` (7 pp, 3 vector figures)
+  - `publish_ready/power_grids/lossy_5bus_pv_powerflow/preprint.pdf` (7 pp, 3 vector figures)
+  - `publish_ready/quantum_info/depolarizing_low_noise_thresholds/preprint.pdf` (7 pp, 3 vector figures)

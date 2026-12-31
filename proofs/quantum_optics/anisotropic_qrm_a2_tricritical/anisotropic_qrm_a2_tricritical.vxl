@@ -1,0 +1,60 @@
+// Open Anisotropic Quantum Rabi Model with TRK A^2 Term
+// Wang, Liu, & Chen, Phys. Rev. A 114, 033707 (2026), DOI: 10.1103/qscb-5mtc, arXiv:2601.09414v3
+// Certified tricritical silver-ratio point (tau_tri = 1 + sqrt(2)), branch-merger (tau_c^s, g_c0),
+// strict separation tau_c^s > tau_* > tau_tri, tau*g=3 thresholds, and authentic 2x2 Lyapunov pairs.
+
+fn q_np(tau: float, g: float, kap: float, gam: float) -> float {
+    let g2: float = g * g;
+    let a_val: float = 1.0 - (tau - 1.0) * (tau - 1.0) * g2;
+    let b_val: float = 1.0 + (4.0 * kap - (tau + 1.0) * (tau + 1.0)) * g2;
+    return gam * gam + a_val * b_val;
+}
+
+fn p_merge(tau: float) -> float {
+    let t2: float = tau * tau;
+    return t2 * t2 - 30.0 * t2 + 120.0 * tau - 155.0;
+}
+
+fn p_bistab_cut(g: float) -> float {
+    let g2: float = g * g;
+    return -12.0 * g2 * g2 + 72.0 * g2 * g - 109.0 * g2 + 12.0 * g + 9.0;
+}
+
+fn p_qnp_cut(g: float) -> float {
+    let g2: float = g * g;
+    return -44.0 * g2 * g2 + 288.0 * g2 * g - 464.0 * g2 + 257.0;
+}
+
+fn main() @[io] -> int {
+    // 1. Silver-ratio tricritical point at kap=3, gam=0.5: tau_tri = 1 + sqrt(2), g_tri = sqrt(tau_tri)/2
+    let tau_tri: float = 2.414213562373095;
+    let g_tri: float = 0.7768869870150187;
+    if (fabs(q_np(tau_tri, g_tri, 3.0, 0.5)) > 1.0e-12) { return 1; }
+
+    // 2. Branch-merging point (tau_c^s, g_c0) at kap=3, gam=0.5
+    let tau_cs: float = 2.602982328603541;
+    let g_c0: float = 0.8390591711011727;
+    if (fabs(p_merge(tau_cs)) > 1.0e-10) { return 2; }
+    if (fabs(q_np(tau_cs, g_c0, 3.0, 0.5)) > 1.0e-10) { return 3; }
+
+    // 3. Strict 4-point hierarchy: 1 < tau_tri < tau_* = 2*sqrt(3)-1 < tau_c^s < 3
+    let tau_star: float = 2.4641016151377544;
+    if (!(1.0 < tau_tri && tau_tri < tau_star && tau_star < tau_cs && tau_cs < 3.0)) { return 4; }
+
+    // 4. Three thresholds along tau*g = 3
+    let gb: float = 0.41494676753887666;
+    let gp: float = 1.173494458599597;
+    let gm: float = 1.9947618947059264;
+    if (fabs(p_bistab_cut(gb)) > 1.0e-10) { return 5; }
+    if (fabs(p_qnp_cut(gp)) > 1.0e-10) { return 6; }
+    if (fabs(p_qnp_cut(gm)) > 1.0e-10) { return 7; }
+    if (!(0.0 < gb && gb < gp && gp < gm)) { return 8; }
+
+    // 5. Three Lyapunov-certified normal-phase regimes
+    if (q_np(2.5, 0.5, 3.0, 0.5) <= 0.0) { return 9; }
+    if (q_np(2.5, 2.0, 3.0, 0.5) <= 0.0) { return 10; }
+    if (q_np(3.0, 1.0, 3.0, 0.5) <= 0.0) { return 11; }
+
+    println("ANISOTROPIC_QRM_A2_TRICRITICAL_OK");
+    return 0;
+}

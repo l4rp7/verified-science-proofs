@@ -1,0 +1,549 @@
+{
+  "schema": "vexil.proof_witness.v1",
+  "title": "Open Anisotropic Quantum Rabi Model with TRK A^2 Term: Silver-Ratio Tricritical Point, Branch-Merger Separation, and Lyapunov Stability",
+  "module_sha256": "aec31deca4cfb2132f32d7601b5bd77f632b66ccfe24a48c6aa7a2ad44cc9230",
+  "source_sha256": "c4cc4e99287c50982c500f4045453ea22d2b0409c1b58704002f9d73d85e1983",
+  "axioms": [
+    "ieee754_round_nearest_even",
+    "taylor_remainder_bound"
+  ],
+  "steps": [
+    {
+      "id": "p_merge_at_kappa3_exact_sign",
+      "rule": "ExactLinearConservation",
+      "name": "p_merge_at_kappa3_exact_sign",
+      "coeffs": [
+        "1",
+        "-30",
+        "120",
+        "-155",
+        "-16"
+      ],
+      "qty": [
+        "81",
+        "9",
+        "3",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "id": "det_jnp_reentrant_tau5_2_g2_exact",
+      "rule": "ExactLinearConservation",
+      "name": "det_jnp_reentrant_tau5_2_g2_exact",
+      "coeffs": [
+        "1",
+        "1",
+        "-1"
+      ],
+      "qty": [
+        "64",
+        "105",
+        "169"
+      ]
+    },
+    {
+      "id": "branch_merger_2d_krawczyk",
+      "rule": "KrawczykRootWitness",
+      "n": 2,
+      "X": [
+        [
+          2.6029822286035413,
+          2.602982428603541
+        ],
+        [
+          0.8390590711011727,
+          0.8390592711011726
+        ]
+      ],
+      "m": [
+        2.602982328603541,
+        0.8390591711011727
+      ],
+      "Y": [
+        [
+          0.029097457065946596,
+          0.0
+        ],
+        [
+          -0.06906267271517802,
+          0.23628587326196065
+        ]
+      ],
+      "f_m_dags": [
+        [
+          {
+            "op": "arg",
+            "i": 0
+          },
+          {
+            "op": "arg",
+            "i": 1
+          },
+          {
+            "op": "mul",
+            "a": 0,
+            "b": 0
+          },
+          {
+            "op": "mul",
+            "a": 2,
+            "b": 2
+          },
+          {
+            "op": "const",
+            "v": 30.0
+          },
+          {
+            "op": "mul",
+            "a": 4,
+            "b": 2
+          },
+          {
+            "op": "sub",
+            "a": 3,
+            "b": 5
+          },
+          {
+            "op": "const",
+            "v": 120.0
+          },
+          {
+            "op": "mul",
+            "a": 7,
+            "b": 0
+          },
+          {
+            "op": "add",
+            "a": 6,
+            "b": 8
+          },
+          {
+            "op": "const",
+            "v": 155.0
+          },
+          {
+            "op": "sub",
+            "a": 9,
+            "b": 10
+          }
+        ],
+        [
+          {
+            "op": "arg",
+            "i": 0
+          },
+          {
+            "op": "arg",
+            "i": 1
+          },
+          {
+            "op": "const",
+            "v": 1.0
+          },
+          {
+            "op": "sub",
+            "a": 0,
+            "b": 2
+          },
+          {
+            "op": "mul",
+            "a": 3,
+            "b": 3
+          },
+          {
+            "op": "const",
+            "v": 1.0
+          },
+          {
+            "op": "add",
+            "a": 0,
+            "b": 5
+          },
+          {
+            "op": "mul",
+            "a": 6,
+            "b": 6
+          },
+          {
+            "op": "const",
+            "v": 12.0
+          },
+          {
+            "op": "sub",
+            "a": 7,
+            "b": 8
+          },
+          {
+            "op": "mul",
+            "a": 4,
+            "b": 9
+          },
+          {
+            "op": "mul",
+            "a": 1,
+            "b": 1
+          },
+          {
+            "op": "mul",
+            "a": 10,
+            "b": 11
+          },
+          {
+            "op": "mul",
+            "a": 0,
+            "b": 0
+          },
+          {
+            "op": "const",
+            "v": 5.0
+          },
+          {
+            "op": "sub",
+            "a": 13,
+            "b": 14
+          },
+          {
+            "op": "sub",
+            "a": 12,
+            "b": 15
+          }
+        ]
+      ]
+    },
+    {
+      "id": "cut_bistability_g_cb_krawczyk",
+      "rule": "KrawczykRootWitness",
+      "n": 1,
+      "X": [
+        [
+          0.41494666753887666,
+          0.41494686753887666
+        ]
+      ],
+      "m": [
+        0.41494676753887666
+      ],
+      "Y": [
+        [
+          -0.022372996225249058
+        ]
+      ],
+      "f_m_dags": [
+        [
+          {
+            "op": "arg",
+            "i": 0
+          },
+          {
+            "op": "const",
+            "v": -12.0
+          },
+          {
+            "op": "mul",
+            "a": 1,
+            "b": 0
+          },
+          {
+            "op": "const",
+            "v": 72.0
+          },
+          {
+            "op": "add",
+            "a": 2,
+            "b": 3
+          },
+          {
+            "op": "mul",
+            "a": 4,
+            "b": 0
+          },
+          {
+            "op": "const",
+            "v": -109.0
+          },
+          {
+            "op": "add",
+            "a": 5,
+            "b": 6
+          },
+          {
+            "op": "mul",
+            "a": 7,
+            "b": 0
+          },
+          {
+            "op": "const",
+            "v": 12.0
+          },
+          {
+            "op": "add",
+            "a": 8,
+            "b": 9
+          },
+          {
+            "op": "mul",
+            "a": 10,
+            "b": 0
+          },
+          {
+            "op": "const",
+            "v": 9.0
+          },
+          {
+            "op": "add",
+            "a": 11,
+            "b": 12
+          }
+        ]
+      ]
+    },
+    {
+      "id": "cut_superradiant_g_cp_krawczyk",
+      "rule": "KrawczykRootWitness",
+      "n": 1,
+      "X": [
+        [
+          1.173494358599597,
+          1.173494558599597
+        ]
+      ],
+      "m": [
+        1.173494458599597
+      ],
+      "Y": [
+        [
+          -0.005446180767474742
+        ]
+      ],
+      "f_m_dags": [
+        [
+          {
+            "op": "arg",
+            "i": 0
+          },
+          {
+            "op": "const",
+            "v": -44.0
+          },
+          {
+            "op": "mul",
+            "a": 1,
+            "b": 0
+          },
+          {
+            "op": "const",
+            "v": 288.0
+          },
+          {
+            "op": "add",
+            "a": 2,
+            "b": 3
+          },
+          {
+            "op": "mul",
+            "a": 4,
+            "b": 0
+          },
+          {
+            "op": "const",
+            "v": -464.0
+          },
+          {
+            "op": "add",
+            "a": 5,
+            "b": 6
+          },
+          {
+            "op": "mul",
+            "a": 7,
+            "b": 0
+          },
+          {
+            "op": "mul",
+            "a": 8,
+            "b": 0
+          },
+          {
+            "op": "const",
+            "v": 257.0
+          },
+          {
+            "op": "add",
+            "a": 9,
+            "b": 10
+          }
+        ]
+      ]
+    },
+    {
+      "id": "cut_reentrant_g_cm_krawczyk",
+      "rule": "KrawczykRootWitness",
+      "n": 1,
+      "X": [
+        [
+          1.9947617947059262,
+          1.9947619947059263
+        ]
+      ],
+      "m": [
+        1.9947618947059262
+      ],
+      "Y": [
+        [
+          0.0052682679636767695
+        ]
+      ],
+      "f_m_dags": [
+        [
+          {
+            "op": "arg",
+            "i": 0
+          },
+          {
+            "op": "const",
+            "v": -44.0
+          },
+          {
+            "op": "mul",
+            "a": 1,
+            "b": 0
+          },
+          {
+            "op": "const",
+            "v": 288.0
+          },
+          {
+            "op": "add",
+            "a": 2,
+            "b": 3
+          },
+          {
+            "op": "mul",
+            "a": 4,
+            "b": 0
+          },
+          {
+            "op": "const",
+            "v": -464.0
+          },
+          {
+            "op": "add",
+            "a": 5,
+            "b": 6
+          },
+          {
+            "op": "mul",
+            "a": 7,
+            "b": 0
+          },
+          {
+            "op": "mul",
+            "a": 8,
+            "b": 0
+          },
+          {
+            "op": "const",
+            "v": 257.0
+          },
+          {
+            "op": "add",
+            "a": 9,
+            "b": 10
+          }
+        ]
+      ]
+    },
+    {
+      "id": "lyapunov_P_np_low_tau5_2_g1_2",
+      "rule": "ExactIntegerSylvesterPSD",
+      "name": "lyapunov_P_np_low_tau5_2_g1_2",
+      "M": [
+        [
+          "229",
+          "-32"
+        ],
+        [
+          "-32",
+          "141"
+        ]
+      ]
+    },
+    {
+      "id": "lyapunov_Q_np_low_tau5_2_g1_2",
+      "rule": "ExactIntegerSylvesterPSD",
+      "name": "lyapunov_Q_np_low_tau5_2_g1_2",
+      "M": [
+        [
+          "2704",
+          "0"
+        ],
+        [
+          "0",
+          "2704"
+        ]
+      ]
+    },
+    {
+      "id": "lyapunov_P_np_reentrant_tau5_2_g2",
+      "rule": "ExactIntegerSylvesterPSD",
+      "name": "lyapunov_P_np_reentrant_tau5_2_g2",
+      "M": [
+        [
+          "1",
+          "-8"
+        ],
+        [
+          "-8",
+          "129"
+        ]
+      ]
+    },
+    {
+      "id": "lyapunov_Q_np_reentrant_tau5_2_g2",
+      "rule": "ExactIntegerSylvesterPSD",
+      "name": "lyapunov_Q_np_reentrant_tau5_2_g2",
+      "M": [
+        [
+          "2",
+          "0"
+        ],
+        [
+          "0",
+          "2"
+        ]
+      ]
+    },
+    {
+      "id": "lyapunov_P_np_above_tcs_tau3_g1",
+      "rule": "ExactIntegerSylvesterPSD",
+      "name": "lyapunov_P_np_above_tcs_tau3_g1",
+      "M": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ]
+    },
+    {
+      "id": "lyapunov_Q_np_above_tcs_tau3_g1",
+      "rule": "ExactIntegerSylvesterPSD",
+      "name": "lyapunov_Q_np_above_tcs_tau3_g1",
+      "M": [
+        [
+          "2",
+          "0"
+        ],
+        [
+          "0",
+          "2"
+        ]
+      ]
+    }
+  ],
+  "witness_sha256": "71280adb088e3995c4f361f0a30315df7e2f3cc90dc153e9eb816f2ccdfd24d0"
+}

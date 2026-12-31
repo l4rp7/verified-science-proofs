@@ -1,0 +1,46 @@
+{
+  "schema": "verified_science_proofs.receipt.v1",
+  "bundle": "quantum_optics/anisotropic_qrm_a2_tricritical",
+  "domain": "quantum_optics",
+  "title": "Open Anisotropic Quantum Rabi Model with TRK A^2 Term: Silver-Ratio Tricritical Point, Branch-Merger Separation, and Lyapunov Stability",
+  "author": "Shlok Bendkule",
+  "author_orcid": "0009-0004-8376-4387",
+  "primary_source": {
+    "authors": "Jun-Ling Wang, Yi-Bo Liu, and Qing-Hu Chen",
+    "journal": "Phys. Rev. A 114, 033707 (2026)",
+    "doi": "10.1103/qscb-5mtc",
+    "arxiv": "2601.09414v3",
+    "url": "https://arxiv.org/abs/2601.09414"
+  },
+  "stage1_vexil": {
+    "version": "4.4.2",
+    "kernel": "vexil-kernel-1.2",
+    "valid": true,
+    "rules_checked": 12,
+    "witness_sha256": "71280adb088e3995c4f361f0a30315df7e2f3cc90dc153e9eb816f2ccdfd24d0",
+    "source_sha256": "c4cc4e99287c50982c500f4045453ea22d2b0409c1b58704002f9d73d85e1983",
+    "module_sha256": "aec31deca4cfb2132f32d7601b5bd77f632b66ccfe24a48c6aa7a2ad44cc9230",
+    "axioms": [
+      "ieee754_round_nearest_even",
+      "taylor_remainder_bound"
+    ],
+    "witness_file_sha256": "0d30dfe4544dc0313ea122ae778ffcae72d4457f7355f138c1c36337ad70f128"
+  },
+  "stage2_independent": {
+    "engine": "python3 + fractions.Fraction + mpmath.iv",
+    "precision_dps": 65,
+    "float64_used": false,
+    "finite_differences_used": false,
+    "all_checks_passed": true,
+    "script_sha256": "64b5bcd897affce3dd7ee2108706ca474985d78571726a21a4abf29bb70e84d7"
+  },
+  "stage3_lean4": {
+    "toolchain": "leanprover/lean4:v4.33.1",
+    "mathlib_used": false,
+    "theorem_count": 10,
+    "sorry_count": 0,
+    "custom_axioms": 0,
+    "exit_code": 0,
+    "file_sha256": "a10d85bb7c2a70d4f4f2f53ef13270a1a0a154a45ae58d2fef0246f2b1565141"
+  }
+}
