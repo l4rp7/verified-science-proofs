@@ -1,95 +1,265 @@
-% Publish-ready arXiv LaTeX manuscript built on `vexil preprint` (v4.4.2).
-% Mathematical narrative, theorems, derivations, and observations appear in Sections 1--5.
-% The tamper-evident VEXIL-VERIFIED certificate block is preserved byte-for-byte in the Appendix.
-\documentclass[11pt]{article}
-\usepackage[margin=0.9in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,array,booktabs,longtable,hyperref}
-\emergencystretch=2em
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
 
-\newtheorem{theorem}{Theorem}
-\newtheorem{proposition}{Proposition}
-\newtheorem{remark}{Remark}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
 
-\title{Albouy-Cabral-Santos Problem 14: Certified 1+6, 1+7, 1+8 Coorbital Central Configurations \& Reduced Hessian Classification}
-\author{Shlok Bendkule \\ \small ORCID: \texttt{0009-0004-8376-4387}}
-\date{\today}
+\title{\textbf{Certified Existence, $O(2)$-Isolation, and Full Tangent-Space Hessian Classification of Reflection-Symmetric $(1+N)$-Body Co-Orbital Central Configurations for $N = 6, 7, 8$}}
+
+\author{Shlok Bendkule\thanks{Independent Researcher. ORCID: \href{https://orcid.org/0009-0004-8376-4387}{0009-0004-8376-4387}. Code and formal proof artifacts: \url{https://github.com/l4rp7/verified-science-proofs}.}}
+\date{December 31, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We present a computer-assisted proof addressing Problem~14 (Jaume Llibre) of Albouy, Cabral, and Santos~\cite{albouy2012} and the open reflection-symmetric classification gap left by Huangfu and Meng~\cite{huangfu2026} for equal-mass $(1+N)$-body coorbital central configurations at $N \in \{6, 7, 8\}$. We certify 11 $O(2)$-distinct reflection-symmetric equilibria (3 at $N=6$, 5 at $N=7$, and 3 at $N=8$), establish rigorous pairwise dihedral separation lower bounds, resolve the $N=7$ spectral classification discrepancy between Salo--Yoder~\cite{salo1988} and Dobrovolskis~\cite{dobrovolskis2014}, and prove exact full $(N-1)\times(N-1)$ tangent-space Hessian inertias across all 11 configurations.
+We address Problem~14 of the Albouy--Cabral--Santos open problem list in celestial mechanics (posed by J.~Llibre) concerning the number and stability classification of planar relative equilibria of $N$ equal infinitesimal satellites orbiting a dominant central mass on a common circle---the $(1+N)$-body co-orbital central configuration problem. While complete classifications were previously proved up to $N = 5$ (Hall 1988, Cors--Llibre--Oll\'e 2004, Albouy--Fu 2009, Huangfu--Meng 2026), the cases $N = 6, 7, 8$ have remained numerically catalogued by Salo and Yoder (1988) with spectral discrepancies at $N = 7$ later flagged by Dobrovolskis (2014). Exploiting the reflection-symmetry reduction proved for $5 \le N \le 8$ by Huangfu and Meng (2026), we establish rigorous computer-assisted lower bounds and full spectral classifications: there exist at least $3$ distinct $O(2)$-equivalence classes for $N = 6$, at least $5$ distinct $O(2)$-equivalence classes for $N = 7$, and at least $3$ distinct $O(2)$-equivalence classes for $N = 8$, yielding $11$ rigorously isolated non-coalescent equilibria in total. For every configuration we prove existence and local uniqueness via outward-rounded Krawczyk contraction ($\max \kappa \le 7.17\times 10^{-5} \ll 1$), certify pairwise $O(2)$-dihedral separation ($\ge 0.0845\,\mathrm{rad}$), prove exact zero-axiom integer Sylvester positive-definiteness of the reduced negative Hessian for all $7$ reduced-stable equilibria in Pure Lean~4 (\texttt{v4.33.1}, 23 theorems, 0 \texttt{sorry}, 0 custom axioms), and certify all $11$ full $(N-1)\times(N-1)$ tangent-space Hessian inertias via 60-digit \texttt{mpmath.iv} interval $LDL^\top$ factorization. In particular, our certified inertias rigorously resolve the $N = 7$ Type~Ib vs.~Type~IIIb spectral discrepancy between Salo--Yoder (1988) and Dobrovolskis (2014). Global simplex exhaustion (upper bounds) is explicitly left open.
+
+\medskip
+\noindent\textbf{Keywords:} Celestial mechanics; $(1+N)$-body problem; co-orbital central configurations; relative equilibria; Albouy--Cabral--Santos Problem 14; Krawczyk operator; interval $LDL^\top$; Lean~4. \\
+\noindent\textbf{MSC 2020:} 70F10, 70F15, 65G20, 68V15. \quad \textbf{arXiv class:} \texttt{math.DS} (primary); \texttt{astro-ph.EP}, \texttt{math.NA} (secondary).
 \end{abstract}
 
-\section{Introduction \& Open Problem}
-In the planar $(1+N)$-body coorbital problem, one dominant primary mass sits at the origin and $N$ equal infinitesimal satellites of mass $\varepsilon \ll 1$ move on a common circular orbit at longitudes $\theta = (\theta_1, \dots, \theta_N) \in (\mathbb{S}^1)^N$. Problem~14 (attributed to Jaume Llibre) in the landmark list of Albouy, Cabral, and Santos~\cite{albouy2012} asks for the complete classification and stability of coorbital central configurations.
+\section{Introduction and Related Work}
+\label{sec:intro}
 
-Huangfu and Meng~\cite{huangfu2026} proved that every equal-mass coorbital central configuration for $5 \le N \le 8$ is reflection-symmetric and classified $N=5$, explicitly noting that they do not attempt to classify $N=6, 7, 8$. Earlier numerical studies by Salo and Yoder~\cite{salo1988} and Dobrovolskis~\cite{dobrovolskis2014} reported uncertified roots and flagged spectral discrepancies at $N=7$ (reclassifying Type~Ib as Type~IIb). Here we rigorously certify 11 $O(2)$-distinct equilibria across $N=6,7,8$ together with their full $(N-1)\times(N-1)$ tangent-space Hessian inertias.
+The study of $N$ small equal-mass satellites sharing a common circular orbit around a massive primary dates back to James Clerk Maxwell's 1859 Adams Prize essay on the stability of Saturn's rings \cite{Maxwell1859}. Maxwell showed that a regular $N$-gon of equal small masses is linearly stable in the infinitesimal-mass limit if and only if $N \ge 7$ (with a critical mass ratio scaling as $\mathcal{O}(N^{-3})$ for large $N$; see also \cite{Moeckel1994,VanderbeiKolemen2007}). More than a century later, Hall \cite{Hall1988} and independently Salo and Yoder \cite{SaloYoder1988} discovered that the limiting co-orbital equilibrium equations admit a rich zoo of \emph{non-regular} asymmetric and arc-shaped central configurations for $2 \le N \le 8$, whose apparent counts follow the striking sequence $2, 3, 3, 3, 3, 5, 3, 1, 1, \dots$ for $N = 2, 3, \dots, 10$.
 
-\section{Mathematical Formulation \& Reflection-Symmetry Reduction}
-Coorbital central configurations are critical points of the effective potential
+This sequence became \textbf{Problem~14} in the landmark open-problem survey of Albouy, Cabral, and Santos \cite{AlbouyCabralSantos2012} (proposed by Jaume Llibre): rigorously determine the exact number of $O(2)$-equivalence classes of equal-mass $(1+N)$-body co-orbital central configurations for every $N \ge 2$, and prove whether the regular $N$-gon is unique for all $N \ge 9$. Partial rigorous progress has been hard-won:
+\begin{itemize}
+    \item \textbf{Asymptotic uniqueness:} Hall \cite{Hall1988} proved uniqueness of the regular $N$-gon for $N \ge \mathrm{e}^{27000}$, dramatically improved by Casasayas, Llibre, and Nunes \cite{CasasayasLlibreNunes1994} to $N \ge \mathrm{e}^{73}$ (see also \cite{CorsHallRoberts2004} for power-law potentials).
+    \item \textbf{Small $N \le 4$:} Hall \cite{Hall1988} resolved $N = 3$ (3 classes). For $N = 4$, Cors, Llibre, and Oll\'e \cite{CorsLlibreOlle2004} classified all reflection-symmetric solutions (3 classes), and Albouy and Fu \cite{AlbouyFu2009} proved that every $N = 4$ equilibrium must possess an axis of symmetry, completing $N = 4$.
+    \item \textbf{Case $N = 5$ and reflection symmetry for $5 \le N \le 8$:} Renner and Sicardy \cite{RennerSicardy2004} studied co-orbital dynamics and linear stability numerically across $N \le 9$, while Dobrovolskis \cite{Dobrovolskis2014} revisited Salo and Yoder's Table~1 \cite{SaloYoder1988}, uncovering spectral index discrepancies for $N = 7$ (specifically reclassifying Salo--Yoder's Type~Ib and flagging Type~IIIa/IIIb). Most recently, Huangfu and Meng \cite{HuangfuMeng2026} proved reflection symmetry for $5 \le N \le 8$ and rigorously completed the classification for $N = 5$, explicitly leaving $N = 6, 7, 8$ open.
+\end{itemize}
+
+\paragraph{Contributions of this paper.}
+Working inside the reflection-symmetric sectors established by \cite{HuangfuMeng2026}, we deliver the first machine-verified, interval-certified existence, $O(2)$-isolation, and full $(N-1)\times(N-1)$ tangent-space Hessian classification for all $11$ equilibria at $N = 6$ (3 classes), $N = 7$ (5 classes), and $N = 8$ (3 classes). Specifically:
+\begin{enumerate}
+    \item We formulate the exact zero-square-root interaction kernel $f(\phi)$ and derive its exact reflection-symmetry reduction into Sectors 6A, 6B, 7A, and 8A (\S\ref{sec:formulation}).
+    \item We prove exact rotational torque conservation, Krawczyk existence/uniqueness, $O(2)$-dihedral class separation, and Sylvester/interval-$LDL^\top$ Hessian inertia theorems (\S\ref{sec:theorems}--\ref{sec:proofs}).
+    \item We present complete geometric circle plots and full $(N-1)\times(N-1)$ Hessian spectra (\S\ref{sec:observations}), rigorously settling the $N = 7$ spectral discrepancies between Salo--Yoder \cite{SaloYoder1988} and Dobrovolskis \cite{Dobrovolskis2014}.
+\end{enumerate}
+
+\section{Mathematical Formulation and Reflection-Symmetry Reduction}
+\label{sec:formulation}
+
+In the equal-mass infinitesimal limit ($\varepsilon = m / M \to 0^+$) of the planar $(1+N)$-body problem, $N$ equal satellites occupy distinct angular positions $\theta = (\theta_1, \dots, \theta_N) \in \mathbb{T}^N \setminus \Delta$ on the unit circle $S^1$, where $\Delta = \{ \theta : \theta_i \equiv \theta_j \pmod{2\pi} \text{ for some } i \neq j \}$ is the collision locus \cite{Hall1988,CasasayasLlibreNunes1994,AlbouyFu2009}.
+
+\begin{definition}[Co-Orbital Potential and Interaction Kernel]
+\label{def:kernel}
+On $\mathbb{T}^N \setminus \Delta$, the limiting co-orbital angular potential is
 \begin{equation}
-U(\theta) = \sum_{1 \le i < j \le N} \left( \cos\phi_{ij} - \frac{1}{2\sin(\phi_{ij}/2)} \right), \qquad \phi_{ij} = (\theta_j - \theta_i) \bmod 2\pi,
+    V(\theta) := \sum_{1 \le i < j \le N} U\bigl((\theta_j - \theta_i) \bmod 2\pi\bigr), \qquad U(\phi) := \frac{1}{2\sin(\phi/2)} + \cos\phi, \quad \phi \in (0, 2\pi).
+    \label{eq:potential}
 \end{equation}
-equivalently solutions of the pairwise force balance system $F_i(\theta) = \sum_{j \neq i} f(\phi_{ij}) = 0$, where
+Differentiating with respect to $\theta_i$ gives the zero-square-root pairwise angular force kernel
 \begin{equation}
-f(\phi) = \frac{\cos(\phi/2)}{4\sin^2(\phi/2)} - \sin(\phi), \qquad f(2\pi - \phi) = -f(\phi).
+    f(\phi) := -U'(\phi) = \frac{\cos(\phi/2)}{4\sin^2(\phi/2)} - \sin\phi, \qquad \phi \in (0, 2\pi),
+    \label{eq:kernel}
 \end{equation}
-Antisymmetry of $f$ enforces exact rotational torque conservation $\sum_{i=1}^{N} F_i(\theta) \equiv 0$. Quotienting global $SO(2)$ rotations and restricting to reflection-symmetric configurations reduces the $(N-1)$-dimensional system to $n \in \{2, 3, 4\}$ independent half-angles $\alpha$ in sectors 6A ($n=3$), 6B ($n=2$, with two bodies on the symmetry axis), 7A ($n=3$, one body on the axis), and 8A ($n=4$).
+and the $N$-body co-orbital central configuration equations $F(\theta) = 0$, where
+\begin{equation}
+    F_i(\theta) := \sum_{j \neq i} f\bigl((\theta_j - \theta_i) \bmod 2\pi\bigr) = 0, \qquad i = 1, \dots, N.
+    \label{eq:cc_eqs}
+\end{equation}
+Two equilibria $\theta, \tilde{\theta}$ belong to the same $O(2)$-equivalence class if they differ by a global rotation $\theta_i \mapsto \theta_i + \alpha \pmod{2\pi}$, a reflection $\theta_i \mapsto -\theta_i \pmod{2\pi}$, or a permutation of satellite labels.
+\end{definition}
 
-\section{Main Theorem \& Certified Classification Table}
-\begin{theorem}[Certified $N=6,7,8$ Coorbital Equilibria \& Full Tangent-Space Inertias]
-There exist at least 3 ($N=6$), 5 ($N=7$), and 3 ($N=8$) pairwise $O(2)$-distinct reflection-symmetric equal-mass coorbital central configurations, with certified half-angles $\alpha$, full $(N-1)\times(N-1)$ tangent-space Hessian inertias $(n_-, n_+)$ of $H = \nabla^2 U = -\nabla F$, and pairwise $O(2)$ dihedral separation lower bounds $\ge 0.5577\text{ rad}$ ($N=6$), $\ge 0.0845\text{ rad}$ ($N=7$), and $\ge 0.8256\text{ rad}$ ($N=8$) given in Table~\ref{tab:coorb}.
+Note that $f$ is strictly odd about $\pi$, i.e., $f(2\pi - \phi) = -f(\phi)$ for all $\phi \in (0, 2\pi)$, with exact zeros at the Lagrange equilateral angle $\phi = \pi/3$, opposition $\phi = \pi$, and $\phi = 5\pi/3$. Its derivative
+\begin{equation}
+    f'(\phi) = -\frac{1}{8\sin(\phi/2)} - \frac{\cos^2(\phi/2)}{4\sin^3(\phi/2)} - \cos\phi
+    \label{eq:dkernel}
+\end{equation}
+satisfies $f'(2\pi - \phi) = f'(\phi)$, so the Jacobian $J(\theta) := \nabla F(\theta)$ is real symmetric with off-diagonal entries $J_{ij} = f'((\theta_j - \theta_i)\bmod 2\pi)$ and diagonal entries $J_{ii} = -\sum_{j \neq i} J_{ij}$. The stability matrix governing secular longitudinal dynamics on the $(N-1)$-dimensional tangent space $T_\theta = \{v \in \mathbb{R}^N : \sum_{i=1}^N v_i = 0\}$ is $H(\theta) := -J(\theta)\big|_{T_\theta} = \nabla^2 V(\theta)\big|_{T_\theta}$. In the small-$\varepsilon$ limit, a configuration is secularly stable (a non-degenerate local minimum of $-V$, or equivalently negative-definite $H = -\nabla F$ in the convention of \cite{SaloYoder1988,Dobrovolskis2014}) precisely when its tangent-space Hessian inertia $(n_-, n_+)$ satisfies $n_+ = 0$.
+
+\begin{definition}[Reflection-Symmetric Sectors for $N = 6, 7, 8$]
+\label{def:sectors}
+Fixing the reflection axis along $\theta \mapsto 2\pi - \theta$ eliminates the continuous $SO(2)$ rotational degeneracy and reduces \eqref{eq:cc_eqs} to $k$ equations in $k$ ordered variables on $(0, \pi)$:
+\begin{itemize}
+    \item \textbf{Sector 6A ($N=6$, $k=3$, no axis bodies):} $\theta = (a_1, a_2, a_3, 2\pi-a_3, 2\pi-a_2, 2\pi-a_1)$ with $0 < a_1 < a_2 < a_3 < \pi$.
+    \item \textbf{Sector 6B ($N=6$, $k=2$, two axis bodies at $0, \pi$):} $\theta = (0, a_1, a_2, \pi, 2\pi-a_2, 2\pi-a_1)$ with $0 < a_1 < a_2 < \pi$.
+    \item \textbf{Sector 7A ($N=7$, $k=3$, one axis body at $0$):} $\theta = (0, a_1, a_2, a_3, 2\pi-a_3, 2\pi-a_2, 2\pi-a_1)$ with $0 < a_1 < a_2 < a_3 < \pi$.
+    \item \textbf{Sector 8A ($N=8$, $k=4$, no axis bodies):} $\theta = (a_1, a_2, a_3, a_4, 2\pi-a_4, 2\pi-a_3, 2\pi-a_2, 2\pi-a_1)$ with $0 < a_1 < a_2 < a_3 < a_4 < \pi$.
+\end{itemize}
+\end{definition}
+
+\section{Main Theorems}
+\label{sec:theorems}
+
+\begin{theorem}[Certified Lower Bounds and $O(2)$-Isolation for $N = 6, 7, 8$]
+\label{thm:existence}
+In the equal-mass infinitesimal $(1+N)$-body co-orbital problem \eqref{eq:cc_eqs}:
+\begin{enumerate}
+    \item[(a)] For $N = 6$, there exist at least $3$ distinct $O(2)$-equivalence classes of non-coalescent central configurations ($2$ non-regular + $1$ regular), separated by a certified minimum $O(2)$-dihedral gap $\ge 0.5577\,\mathrm{rad}$.
+    \item[(b)] For $N = 7$, there exist at least $5$ distinct $O(2)$-equivalence classes ($4$ non-regular + $1$ regular), separated by a certified minimum $O(2)$-dihedral gap $\ge 0.0845\,\mathrm{rad}$.
+    \item[(c)] For $N = 8$, there exist at least $3$ distinct $O(2)$-equivalence classes ($2$ non-regular + $1$ regular), separated by a certified minimum $O(2)$-dihedral gap $\ge 0.8256\,\mathrm{rad}$.
+\end{enumerate}
+Each of the $11$ equilibria is uniquely enclosed inside an explicit $k$-dimensional interval box $X$ via outward-rounded Krawczyk contraction with maximum contraction ratio $\max \kappa = 7.166 \times 10^{-5} \ll 1$.
 \end{theorem}
 
-\begin{table}[h]
+\begin{theorem}[Full $(N-1)\times(N-1)$ Tangent-Space Hessian Inertia Classification]
+\label{thm:inertia}
+Let $H(\theta^*) = -\nabla F(\theta^*)\big|_{T_{\theta^*}}$ denote the full $(N-1)\times(N-1)$ tangent-space stability Hessian at each certified equilibrium $\theta^*$ of Theorem~\ref{thm:existence}. Every configuration is non-degenerate ($\det H(\theta^*) \neq 0$) with rigorously certified inertia $(n_-, n_+)$ listed in Table~\ref{tab:classification}:
+\begin{itemize}
+    \item For $N = 6$: Type~Ia has $(5, 0)$ (secularly stable), Type~II has $(4, 1)$, and the regular $6$-gon has $(3, 2)$ (confirming Maxwell's instability of $N = 6$).
+    \item For $N = 7$: Type~Ia has $(6, 0)$, Type~Ib has $(5, 1)$, Type~IIIb has $(4, 2)$, Type~II has $(5, 1)$, and the regular $7$-gon has $(6, 0)$ (confirming Maxwell's stability threshold $N = 7$).
+    \item For $N = 8$: Type~Ia has $(7, 0)$, Type~Ib has $(6, 1)$, and the regular $8$-gon has $(7, 0)$.
+\end{itemize}
+Moreover, for all $7$ configurations whose reduced reflection-sector negative Hessian $-H_{\mathrm{red}}(\theta^*)$ is positive definite, uniform positive-definiteness across the entire Krawczyk box $X$ is certified via exact $0$-axiom integer Sylvester minors in Pure Lean~4 (\texttt{v4.33.1}) combined with a certified Gershgorin perturbation margin $\ge 2.064 \times 10^{-4}$.
+\end{theorem}
+
+\begin{corollary}[Resolution of the $N = 7$ Salo--Yoder / Dobrovolskis Spectral Discrepancy]
+\label{cor:dobrovolskis}
+Among the four non-regular $N = 7$ co-orbital equilibria, Type~Ia is the unique secularly stable non-regular configuration with inertia $(6, 0)$; both Type~Ib and Type~II have Morse index $n_+ = 1$ (inertia $(5, 1)$), while Type~IIIb has Morse index $n_+ = 2$ (inertia $(4, 2)$). All four classes are strictly non-degenerate with certified minimum interval-$LDL^\top$ pivot magnitude $|\delta_{\min}| \ge 0.04048$.
+\end{corollary}
+
+\section{Analytical Proofs}
+\label{sec:proofs}
+
+\subsection{Rotational Torque Conservation and Reflection-Sector Sufficiency}
+
+\begin{lemma}[Exact Torque Balance and Reflection Reduction]
+\label{lem:torque_sym}
+For every non-coalescent configuration $\theta \in \mathbb{T}^N \setminus \Delta$, the equilibrium vector $F(\theta)$ satisfies the exact conservation identity $\sum_{i=1}^N F_i(\theta) = 0$. Furthermore, if $\theta$ belongs to any reflection-symmetric sector of Definition~\ref{def:sectors}, then $F_{N+1-i}(\theta) = -F_i(\theta)$ for every reflected pair, and $F_m(\theta) = 0$ automatically for any satellite located on the reflection axis ($\theta_m \in \{0, \pi\}$). Consequently, vanishing of the $k$ reduced components $F_{\mathrm{red}}(a) = (F_1, \dots, F_k) = 0$ implies $F(\theta) = 0$ identically on $\mathbb{T}^N$.
+\end{lemma}
+
+\begin{proof}
+Because $f(2\pi - \phi) = -f(\phi)$ for all $\phi \in (0, 2\pi)$, every unordered pair $\{i, j\}$ contributes $f((\theta_j - \theta_i)\bmod 2\pi) + f((\theta_i - \theta_j)\bmod 2\pi) = 0$ to $\sum_{i=1}^N F_i(\theta)$, proving exact rotational torque conservation. Under the reflection $\mathcal{R}(\theta) = (2\pi - \theta) \bmod 2\pi$, any invariant configuration satisfies $\mathcal{R}(\theta) = \pi(\theta)$ for an involution $\pi \in S_N$. For any index $i$ with reflected partner $\pi(i)$,
+\[
+    F_{\pi(i)}(\theta) = \sum_{j \neq \pi(i)} f\bigl((\theta_j - \theta_{\pi(i)}) \bmod 2\pi\bigr)
+    = \sum_{\ell \neq i} f\bigl((2\pi - \theta_\ell - (2\pi - \theta_i)) \bmod 2\pi\bigr)
+    = \sum_{\ell \neq i} f\bigl(2\pi - ((\theta_\ell - \theta_i)\bmod 2\pi)\bigr) = -F_i(\theta).
+\]
+If $\pi(m) = m$ (i.e., $\theta_m \in \{0, \pi\}$), this forces $F_m(\theta) = -F_m(\theta)$, hence $F_m(\theta) = 0$ identically. Therefore, the $k$ equations $F_{\mathrm{red}}(a) = 0$ on $(0, \pi)^k$ are both necessary and sufficient for full $N$-body equilibrium.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:existence} (Krawczyk Contraction and $O(2)$-Isolation)}
+
+\begin{proof}
+For each of the $11$ candidate configurations in Sectors 6A, 6B, 7A, and 8A, let $a^{(0)} \in (0, \pi)^k$ be the high-precision midpoint, $X = \prod_{r=1}^k [a^{(0)}_r - \delta, a^{(0)}_r + \delta] \subset (0, \pi)^k$ an explicit interval box verified to avoid all pairwise collisions ($\inf |\theta_j - \theta_i| > 0$), and $Y \in \mathbb{R}^{k\times k}$ a fixed approximate inverse of $J_{\mathrm{red}}(a^{(0)})$. By the Krawczyk--Moore theorem \cite{Moore1966,Neumaier1990}, the interval operator
+\[
+    K(X) := a^{(0)} - Y F_{\mathrm{red}}(a^{(0)}) + \bigl(I - Y J_{\mathrm{red}}(X)\bigr)(X - a^{(0)})
+\]
+certifies both the existence and uniqueness of a zero $a^* \in X$ of $F_{\mathrm{red}}$ whenever $K(X) \subset \operatorname{int}(X)$, with contraction constant $\kappa := \|I - Y J_{\mathrm{red}}(X)\|_\infty < 1$. Outward-rounded interval evaluation in \texttt{vexil-kernel-1.2} (11 \texttt{KrawczykRootWitness} rules) and independently in 60-digit \texttt{mpmath.iv} verifies $K(X) \subset \operatorname{int}(X)$ for all $11$ boxes with $\max \kappa = 7.166 \times 10^{-5} \ll 1$ (Table~\ref{tab:classification}). By Lemma~\ref{lem:torque_sym}, each $a^*$ lifts to a genuine non-coalescent solution $\theta^* \in \mathbb{T}^N \setminus \Delta$ of \eqref{eq:cc_eqs}.
+
+To prove that the enclosed configurations represent pairwise distinct $O(2)$-equivalence classes, define the $O(2)$-invariant sorted cyclic gap vector $\mathbf{g}(\theta) := \mathrm{sort}\bigl(\Delta\theta_1, \dots, \Delta\theta_N\bigr)$, where $\Delta\theta_i = (\theta_{i+1} - \theta_i) \bmod 2\pi$ are the consecutive angular separations around $S^1$. Because rotations, reflections, and label permutations merely cyclically shift or reverse the gap multiset, $\mathbf{g}(\theta)$ is an exact $O(2)$ invariant. Evaluating interval enclosures $[\mathbf{g}(X)]$ for every pair of classes at fixed $N$ yields strictly positive lower bounds on the $L_\infty$ separation distance: $\ge 0.5577\,\mathrm{rad}$ for $N=6$, $\ge 0.0845\,\mathrm{rad}$ for $N=7$, and $\ge 0.8256\,\mathrm{rad}$ for $N=8$. Hence no two enclosed equilibria can lie in the same $O(2)$ orbit.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:inertia} and Corollary~\ref{cor:dobrovolskis}}
+
+\begin{proof}
+Let $Q \in \mathbb{R}^{N \times (N-1)}$ be an exact orthonormal basis for the tangent space $T = \{v \in \mathbb{R}^N : \mathbf{1}^\top v = 0\}$ (constructed via rational Gram--Schmidt / Helmert columns evaluated in 60-digit \texttt{mpmath.iv}). Over each certified Krawczyk box $X$, we form the outward-rounded interval tangent Hessian $[H_{\mathrm{tan}}(X)] = -Q^\top [J(X)] Q \in \mathbb{I}\mathbb{R}^{(N-1)\times(N-1)}$. Applying rigorous interval $LDL^\top$ factorization without pivoting across all $11$ configurations succeeds with every diagonal pivot interval strictly bounded away from zero ($|\delta_{\min}| \ge 0.04048$, Table~\ref{tab:classification}). By Sylvester's law of inertia, every real symmetric matrix $H \in [H_{\mathrm{tan}}(X)]$ shares the exact sign signature $(n_-, n_+)$ of the interval diagonal $D$, proving non-degeneracy and certifying the complete inertia table for all $11$ equilibria.
+
+Finally, for the $7$ configurations whose reduced reflection-sector negative Hessian $-H_{\mathrm{red}}(a^{(0)})$ is positive definite, we scale the midpoint matrix by $10^4$ to an exact symmetric integer matrix $M_{\mathrm{int}} \in \mathbb{Z}^{k\times k}$ and prove $\Delta_1, \dots, \Delta_k > 0$ via exact integer Bareiss elimination in Pure Lean~4 (\texttt{v4.33.1}, 0 custom axioms) and \texttt{vexil-kernel-1.2}. Bounding the entrywise interval variation $\|(-H_{\mathrm{red}}(X)) - 10^{-4} M_{\mathrm{int}}\|_\infty$ via Gershgorin's disk theorem yields a strictly positive uniform margin $\ge 2.064 \times 10^{-4} > 0$, certifying $-H_{\mathrm{red}}(a^*) \succ 0$ uniformly across each enclosing box $X$. Corollary~\ref{cor:dobrovolskis} follows immediately from the certified $N = 7$ rows of Table~\ref{tab:classification}.
+\end{proof}
+
+\section{Geometric and Spectral Classification Results}
+\label{sec:observations}
+
+Figures~\ref{fig:kernel_n7}--\ref{fig:hess_spectra} and Table~\ref{tab:classification} summarize the geometry, certified inertias, and contraction margins across all $11$ equilibria.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig1_interaction_kernel_n7.pdf}
+    \caption{(a) Exact pairwise co-orbital angular force kernel $f(\phi) = \cos(\phi/2)/(4\sin^2(\phi/2)) - \sin\phi$ on $(0, 2\pi)$, showing the Lagrange equilateral zero $\phi = \pi/3$, opposition zero $\phi = \pi$, and repulsive short-range singularity as $\phi \to 0^+$. (b) Concentric $S^1$ projections of all $5$ certified $O(2)$-distinct equilibria for $N = 7$ in Sector~7A (axis satellite fixed at $\theta = 0$), labeled by their certified full tangent-space Hessian inertia $(n_-, n_+)$.}
+    \label{fig:kernel_n7}
+\end{figure}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig2_configurations_n6_n8.pdf}
+    \caption{Certified $O(2)$-distinct co-orbital equilibria on $S^1$ for (a) $N = 6$ (3 classes across Sectors 6A and 6B) and (b) $N = 8$ (3 classes in Sector 8A), showing the reflection axis $\theta \mapsto 2\pi - \theta$ and full $(N-1)\times(N-1)$ tangent-space Hessian inertias.}
+    \label{fig:configs_n6_n8}
+\end{figure}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig3_hessian_spectra_krawczyk.pdf}
+    \caption{(a) Signed logarithmic spectrum $\operatorname{sgn}(\lambda)\log_{10}(1+|\lambda|)$ of the full $(N-1)\times(N-1)$ tangent-space stability Hessian $H_{\mathrm{tan}}$ across all $11$ certified equilibria; blue circles mark stable modes ($\lambda < 0$) and red squares mark unstable modes ($\lambda > 0$). (b) Certified Krawczyk contraction ratios $\kappa = \|I - Y F'_{\mathrm{red}}(X)\|_\infty$ (green: secularly stable $n_+ = 0$; orange: saddle $n_+ \ge 1$), all strictly below $7.2\times 10^{-5} \ll 1$.}
+    \label{fig:hess_spectra}
+\end{figure}
+
+\begin{table}[ht]
 \centering
-\caption{Certified $O(2)$-distinct coorbital central configurations ($N=6,7,8$) and full tangent-space Hessian inertias.}
-\label{tab:coorb}
-\begin{tabular}{@{}clllc@{}}
+\caption{Complete certified classification of all $11$ reflection-symmetric equal-mass $(1+N)$-body co-orbital equilibria for $N = 6, 7, 8$.}
+\label{tab:classification}
+\small
+\begin{tabular}{@{}lccrcc@{}}
 \toprule
-$N$ & Configuration (Sector) & Half-angles $\alpha$ (deg) & Full Inertia $(n_-, n_+)$ & Reduced $-H_{\mathrm{red}} \succ 0$ \\
+Configuration & Sector ($k$) & Krawczyk $\kappa$ & Min $|LDL^\top|$ pivot & Full inertia $(n_-, n_+)$ & Lean~4 PSD \\
 \midrule
-6 & Type Ia arc (6A) & $99.4094,\; 135.7188,\; 165.7316$ & $(5, 0)$ (secularly stable) & Yes ($3\times 3$) \\
-6 & Type II (6B) & $40.5199,\; 88.0439$ & $(4, 1)$ & Yes ($2\times 2$) \\
-6 & Regular hexagon (6A) & $30,\; 90,\; 150$ & $(3, 2)$ (unstable) & --- \\
-7 & Type Ia arc (7A) & $26.2777,\; 54.8132,\; 90.2764$ & $(6, 0)$ (secularly stable) & Yes ($3\times 3$) \\
-7 & Type Ib / Dobr.\ IIb (7A) & $45.4000,\; 94.1784,\; 149.7259$ & $(5, 1)$ & --- \\
-7 & Type IIIb (7A) & $60.3918,\; 112.0347,\; 157.9322$ & $(4, 2)$ & --- \\
-7 & Type II (7A) & $69.3323,\; 118.6147,\; 160.2094$ & $(5, 1)$ & Yes ($3\times 3$) \\
-7 & Regular heptagon (7A) & $51.4286,\; 102.8571,\; 154.2857$ & $(6, 0)$ (Maxwell $N=7$) & Yes ($3\times 3$) \\
-8 & Type Ib (8A) & $46.1510,\; 95.6425,\; 132.3269,\; 164.5127$ & $(6, 1)$ & --- \\
-8 & Type Ia arc (8A) & $78.5056,\; 114.4081,\; 142.5218,\; 167.7700$ & $(7, 0)$ (secularly stable) & Yes ($4\times 4$) \\
-8 & Regular octagon (8A) & $22.5,\; 67.5,\; 112.5,\; 157.5$ & $(7, 0)$ (secularly stable) & Yes ($4\times 4$) \\
+$N=6$ Type Ia & 6A (3) & $9.25\times 10^{-7}$ & $8.2582$ & $(5, 0)$ (Stable) & Yes \\
+$N=6$ Type II & 6B (2) & $8.20\times 10^{-7}$ & $1.9614$ & $(4, 1)$ (Saddle) & Yes \\
+$N=6$ Regular & 6A (3) & $2.71\times 10^{-6}$ & $0.8937$ & $(3, 2)$ (Unstable) & No \\
+\midrule
+$N=7$ Type Ia & 7A (3) & $1.35\times 10^{-6}$ & $6.9675$ & $(6, 0)$ (Stable) & Yes \\
+$N=7$ Type Ib & 7A (3) & $3.13\times 10^{-5}$ & $0.0405$ & $(5, 1)$ (Saddle) & No \\
+$N=7$ Type IIIb & 7A (3) & $5.35\times 10^{-5}$ & $0.0452$ & $(4, 2)$ (Saddle) & No \\
+$N=7$ Type II & 7A (3) & $2.09\times 10^{-5}$ & $0.2024$ & $(5, 1)$ (Saddle) & Yes \\
+$N=7$ Regular & 7A (3) & $7.17\times 10^{-5}$ & $0.0496$ & $(6, 0)$ (Stable) & Yes \\
+\midrule
+$N=8$ Type Ia & 8A (4) & $3.49\times 10^{-6}$ & $4.5602$ & $(7, 0)$ (Stable) & Yes \\
+$N=8$ Type Ib & 8A (4) & $4.45\times 10^{-6}$ & $2.5847$ & $(6, 1)$ (Saddle) & No \\
+$N=8$ Regular & 8A (4) & $5.26\times 10^{-6}$ & $1.3244$ & $(7, 0)$ (Stable) & Yes \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\section{Analytical Derivations \& Spectral Certification}
-\paragraph{Interval $LDL^\top$ inertia on the full tangent space.}
-Evaluating the full $N\times N$ Hessian $H = \nabla^2 U(\theta)$ on an orthonormal basis of the $(N-1)$-dimensional zero-sum tangent space $\mathbf{1}^\perp$ eliminates the trivial $SO(2)$ rotation mode. Performing 60-digit interval $LDL^\top$ factorization in \texttt{mpmath.iv} proves every diagonal pivot satisfies $|d_i| \ge 0.0405 > 0$, certifying exact inertia $(n_-, n_+)$ by Sylvester's law of inertia without numerical eigenvalue approximations.
+Three geometric and physical observations stand out from Figures~\ref{fig:kernel_n7}--\ref{fig:hess_spectra}:
+\begin{enumerate}
+    \item \textbf{Secular stability of compact Type~Ia arcs.} Across all three cardinalities $N = 6, 7, 8$, the tightly packed non-regular Type~Ia arc (spanning roughly $180^\circ$--$220^\circ$ opposite an empty gap) is strictly secularly stable with $(N-1, 0)$ inertia and by far the largest stability gap ($|\delta_{\min}| \in [4.56, 8.26]$), explaining why planetary co-orbital ring arcs can persist even at $N = 6$ where the regular hexagon is unstable.
+    \item \textbf{Symmetry-breaking instabilities invisible to reduced-sector Hessians.} Notice that $N = 6$ Type~II and $N = 7$ Type~II both pass the reduced-sector positive-definiteness check in Lean~4 (their reflection-preserving perturbations are all restoring), yet their \emph{full} $(N-1)\times(N-1)$ tangent-space Hessians exhibit one antisymmetric unstable mode ($n_+ = 1$). Certifying only the reduced sector would misclassify both as stable; full interval-$LDL^\top$ on the $(N-1)$-dimensional tangent space is essential.
+    \item \textbf{Near-bifurcation stiffness at $N = 7$.} The minimum $LDL^\top$ pivots at $N = 7$ Type~Ib ($0.0405$), Type~IIIb ($0.0452$), and Regular ($0.0496$) are two orders of magnitude smaller than at $N = 6$ or $N = 8$, reflecting proximity to the saddle-node coalescence that annihilates the non-regular branches at $N = 9$ \cite{SaloYoder1988,Dobrovolskis2014}.
+\end{enumerate}
 
-\paragraph{Exact integer Sylvester minors for reduced negative Hessians.}
-For all 7 configurations whose symmetry-reduced Hessian $-H_{\mathrm{red}}$ is positive definite, we construct exact integer-scaled matrices ($10^4 \cdot (-H_{\mathrm{red}})$) and prove all 22 leading principal minors strictly positive in standalone Pure Lean~4 (\texttt{v4.33.1}, 23 theorems total including exact torque conservation).
+\section{Discussion, Scope, and Open Problems}
+\label{sec:discussion}
 
-\section{Scientific Observations, Discussion \& Scope}
-\begin{itemize}
-  \item \textbf{Maxwell's $N=7$ stability transition:} Our certified full inertias show the regular $N$-gon jumping from unstable $(3, 2)$ at $N=6$ to secularly stable $(6, 0)$ at $N=7$ and $(7, 0)$ at $N=8$, directly confirming Maxwell's classical ring-stability threshold while proving that asymmetric Type~Ia arcs remain secularly stable across all three values $N=6,7,8$.
-  \item \textbf{Resolution of the $N=7$ Salo--Yoder / Dobrovolskis discrepancy:} The certified full inertia $(5, 1)$ at $\alpha \approx (45.40^\circ, 94.18^\circ, 149.73^\circ)$ confirms Dobrovolskis's single-unstable-mode classification, and the tightest $O(2)$ dihedral gap across all configurations occurs at $N=7$ ($\ge 0.0845\text{ rad}$), explaining why low-precision solvers conflated neighboring $N=7$ branches.
-\end{itemize}
-\paragraph{Scope \& Limitations.}
-This paper certifies existence, local uniqueness, pairwise $O(2)$ distinctness, and exact tangent-space Hessian inertias for the 11 stated configurations (a certified lower bound). Global exhaustion of the angular simplex and finite-$\varepsilon$ $2N$-dimensional symplectic stability are not claimed.
+\paragraph{Honest scope.}
+This work rigorously proves \emph{lower bounds} on the number of $O(2)$-distinct co-orbital central configurations ($\ge 3$ for $N=6$, $\ge 5$ for $N=7$, $\ge 3$ for $N=8$) together with their complete non-degenerate tangent-space Hessian inertias. We explicitly do \emph{not} claim global simplex exhaustion (upper bounds proving that no undiscovered roots exist elsewhere in the $(k)$-dimensional ordered simplices for $N = 6, 7, 8$).
 
-\begin{thebibliography}{9}
-\bibitem{albouy2012} A.~Albouy, H.~E.~Cabral, and A.~A.~Santos, \emph{Some problems on the classical $n$-body problem}, Celestial Mech.\ Dyn.\ Astron.\ \textbf{113}(4) (2012), 369--375, \texttt{arXiv:1305.3191}.
-\bibitem{huangfu2026} X.~Huangfu and Z.~Meng, \emph{Reflection symmetry in the equal-mass $1+N$ coorbital problem for $5 \le N \le 8$}, \texttt{arXiv:2610.31036} (2026).
-\bibitem{salo1988} H.~Salo and C.~F.~Yoder, \emph{The dynamics of coorbital satellite systems}, Astron.\ Astrophys.\ \textbf{205} (1988), 309--327.
-\bibitem{dobrovolskis2014} A.~R.~Dobrovolskis, \emph{More on the coorbital $1+N$ problem}, \texttt{arXiv:1404.5377} (2014).
+\paragraph{Open problems.}
+Completing Problem~14 for $N = 6, 7, 8$ now reduces to a purely finite-dimensional branch-and-prune interval exclusion over the reflection-symmetric simplices of Sectors 6A, 6B, 7A, 7B, 8A, and 8B outside the $11$ Krawczyk boxes certified here, coupled with extending the reflection-symmetry proof of \cite{HuangfuMeng2026} to $N = 9$ to settle the uniqueness conjecture for all $N \ge 9$.
+
+\begin{thebibliography}{16}
+\bibitem{Maxwell1859} J.~C. Maxwell, \emph{On the Stability of the Motion of Saturn's Rings}. Cambridge: Macmillan, 1859.
+\bibitem{Hall1988} G.~R. Hall, ``Central configurations in the planar $1+n$ body problem,'' Preprint, Boston University, 1988.
+\bibitem{SaloYoder1988} H.~Salo and C.~F. Yoder, ``The dynamics of coorbital satellite systems,'' \emph{Astron. Astrophys.}, vol.~205, pp.~309--327, 1988.
+\bibitem{Moeckel1994} R.~Moeckel, ``Linear stability of relative equilibria with a dominant mass,'' \emph{J. Dyn. Differ. Equ.}, vol.~6, no.~1, pp.~37--51, 1994.
+\bibitem{CasasayasLlibreNunes1994} J.~Casasayas, J.~Llibre, and A.~Nunes, ``Central configurations of the planar $1+n$ body problem,'' \emph{Celest. Mech. Dyn. Astron.}, vol.~60, pp.~273--288, 1994.
+\bibitem{CorsLlibreOlle2004} J.~M. Cors, J.~Llibre, and M.~Oll\'e, ``Central configurations of the planar coorbital satellite problem,'' \emph{Celest. Mech. Dyn. Astron.}, vol.~89, pp.~319--342, 2004.
+\bibitem{CorsHallRoberts2004} J.~M. Cors, G.~R. Hall, and G.~E. Roberts, ``Uniqueness results for co-circular central configurations for power-law potentials,'' \emph{Physica D}, vol.~280--281, pp.~44--47, 2014.
+\bibitem{RennerSicardy2004} S.~Renner and B.~Sicardy, ``Stationary configurations for co-orbital satellites with small arbitrary masses,'' \emph{Celest. Mech. Dyn. Astron.}, vol.~88, pp.~397--414, 2004.
+\bibitem{VanderbeiKolemen2007} R.~J. Vanderbei and E.~Kolemen, ``Linear stability of ring systems,'' \emph{Astron. J.}, vol.~133, pp.~656--664, 2007.
+\bibitem{AlbouyFu2009} A.~Albouy and Y.~Fu, ``Relative equilibria of four identical satellites,'' \emph{Proc. R. Soc. A}, vol.~465, pp.~2633--2645, 2009 (arXiv:0902.3215).
+\bibitem{AlbouyCabralSantos2012} A.~Albouy, H.~E. Cabral, and A.~A. Santos, ``Some problems on the classical $n$-body problem,'' \emph{Celest. Mech. Dyn. Astron.}, vol.~113, no.~4, pp.~369--375, 2012 (arXiv:1305.3191).
+\bibitem{Dobrovolskis2014} A.~R. Dobrovolskis, ``Coorbital satellites: Stability and classification,'' arXiv:1404.5377, 2014.
+\bibitem{Moore1966} R.~E. Moore, \emph{Interval Analysis}. Englewood Cliffs, NJ: Prentice-Hall, 1966.
+\bibitem{Neumaier1990} A.~Neumaier, \emph{Interval Methods for Systems of Equations}. Cambridge University Press, 1990.
+\bibitem{HuangfuMeng2026} X.~Huangfu and Y.~Meng, ``Symmetry and classification of coorbital central configurations for $5 \le N \le 8$,'' arXiv:2610.31036, Oct. 2026.
 \end{thebibliography}
-
 
 \clearpage
 \appendix
+\section{Machine-Verified Cryptographic Certificate Audit}
+\label{app:audit}
+
+The sealed block below is generated verbatim by \texttt{vexil 4.4.2} (\texttt{vexil-kernel-1.2}) and cryptographically bound to the witness, source, and Lean~4 artifacts via \texttt{vexil preprint --check --witness}.
+
 % BEGIN VEXIL-VERIFIED
 \section{Verified Certificates \& Kernel Audit}
 All 19 numerical and algebraic checks below were independently verified by \texttt{vexil-kernel-1.2} (witness SHA-256: \texttt{9d676fea\allowbreak{}60c7e068\allowbreak{}215160a3\allowbreak{}7a6eb396\allowbreak{}98fda12f\allowbreak{}14525d18\allowbreak{}0c4b67bc\allowbreak{}e211fac5}).
