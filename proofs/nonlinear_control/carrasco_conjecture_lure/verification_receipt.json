@@ -1,0 +1,45 @@
+{
+  "schema": "verified_science_proofs.receipt.v1",
+  "bundle": "nonlinear_control/carrasco_conjecture_lure",
+  "domain": "nonlinear_control",
+  "title": "Exact Algebraic, Interpolation, Spectral, and Lyapunov Certificates for the Continuous-Time Carrasco Conjecture Counterexample",
+  "author": "Shlok Bendkule",
+  "author_orcid": "0009-0004-8376-4387",
+  "primary_source": {
+    "authors": "Juho Bae and Navid Azizan",
+    "institution": "Massachusetts Institute of Technology",
+    "arxiv": "2612.40107v1",
+    "date": "2026-12-24",
+    "url": "https://arxiv.org/abs/2612.40107"
+  },
+  "stage1_vexil": {
+    "version": "4.4.2",
+    "kernel": "vexil-kernel-1.2",
+    "valid": true,
+    "rules_checked": 15,
+    "witness_sha256": "c714780efe1cfa43831fa874c6a6dd8dd5e07ccb7cec6ddd9a91eb8e362b34d8",
+    "source_sha256": "0d82d674367e36dfa2731e588f4bbf51201efd1b4229b87f07d642278ec0a316",
+    "module_sha256": "25f0b443b0278c590e7e6a42a94b0cb805d78c63a8cd8210b85c766bce648328",
+    "axioms": [
+      "ieee754_round_nearest_even",
+      "taylor_remainder_bound"
+    ],
+    "witness_file_sha256": "d9a6c38ae36ab90cca1974657efe707c8b24cf3356fc6bc1c3ee144b487747e7"
+  },
+  "stage2_independent": {
+    "engine": "python3 + fractions.Fraction + mpmath.iv",
+    "precision_dps": 65,
+    "float64_used": false,
+    "finite_differences_used": false,
+    "all_checks_passed": true,
+    "script_sha256": "4d9ed465d18ce3e8a21163810565830b6f8b479b0e9798d75192ab7891522293"
+  },
+  "stage3_lean4": {
+    "toolchain": "leanprover/lean4:v4.33.1",
+    "mathlib_used": false,
+    "sorry_count": 0,
+    "custom_axioms": 0,
+    "exit_code": 0,
+    "file_sha256": "7853c33ee35d187bc3fed68bf90b4cf1e1956ab8c7defc5cb31d3c413c7c24a0"
+  }
+}

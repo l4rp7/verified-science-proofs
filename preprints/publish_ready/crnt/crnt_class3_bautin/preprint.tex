@@ -1,0 +1,123 @@
+% Publish-ready arXiv LaTeX manuscript built on `vexil preprint` (v4.4.2).
+% Mathematical narrative, theorems, derivations, and observations appear in Sections 1--5.
+% The tamper-evident VEXIL-VERIFIED certificate block is preserved byte-for-byte in the Appendix.
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,longtable,hyperref}
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+
+\title{Class 3 Minimal Zero-One Mass-Action CRN: Codimension-2 Bautin Bifurcation (arXiv:2612.45461v1)}
+\author{Shlok Bendkule \\ \small ORCID: \texttt{0009-0004-8376-4387}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove the existence of a non-degenerate supercritical codimension-2 Bautin (generalized Hopf) bifurcation in the Class~3 minimal zero-one mass-action chemical reaction network (4 species, 5 reactions) classified by Wang and Xia~\cite{wang2026}. On the slice $h_3 = h_4 = 1$, we derive an exact polynomial identity for the third Hurwitz determinant $H_3(h_1, h_2, 1, 1)$, enclose a unique Bautin point $(h_1^*, h_2^*)$ to interval width $2 \times 10^{-25}$ in 60-digit \texttt{mpmath.iv}, certify strict transverse crossing of $l_1$ ($dl_1/dh_1 > 0.0077135 > 0$) and strictly negative second Lyapunov coefficient $l_2 \in [-1.9543757\times 10^{-4}, -1.9543756\times 10^{-4}] < 0$, and establish hyperbolic stability of the two non-center modes.
+\end{abstract}
+
+\section{Introduction \& Reaction Network Formulation}
+Identifying minimal mass-action chemical reaction networks capable of sustained oscillations and multiple nested limit cycles is a central problem in Chemical Reaction Network Theory (CRNT)~\cite{feinberg2019}. Wang and Xia~\cite{wang2026} classified minimal zero-one reaction networks admitting non-degenerate codimension-1 Hopf bifurcations. Here we show that their **Class~3** network on four species $(X_1, X_2, X_3, X_4)$ and five reactions ($\operatorname{rank}(N) = 4$, $\ker(N) = \operatorname{span}\{(1,1,1,1,1)^\top\}$),
+\begin{equation}
+X_1+X_2+X_3+X_4 \xrightarrow{k_1} 0, \quad X_1+X_2+X_4 \xrightarrow{k_2} X_4, \quad X_1 \xrightarrow{k_3} X_1+X_2, \quad X_2 \xrightarrow{k_4} X_1+X_2+X_4, \quad 0 \xrightarrow{k_5} X_1+X_2+X_3,
+\end{equation}
+admits a rigorously certified codimension-2 Bautin bifurcation generating two concentric limit cycles.
+
+Under the convex positive steady-state parameterization $k_1 = h_1 h_2 h_3 h_4$, $k_2 = h_1 h_2 h_4$, $k_3 = h_1$, $k_4 = h_2$, $k_5 = 1$ ($h \in \mathbb{R}_{>0}^4$), the unique positive steady state is $x^* = (1/h_1, 1/h_2, 1/h_3, 1/h_4)$, and $\det(\lambda I - J(x^*)) = \lambda^4 + a_1 \lambda^3 + a_2 \lambda^2 + a_3 \lambda + a_4$ with
+\[
+a_1 = 2h_1 + 2h_2 + h_3 + h_4, \quad a_2 = 3h_1 h_2 + h_1 h_3 + h_2 h_3 + 2h_2 h_4, \quad a_3 = h_2(h_1 h_3 + h_1 h_4 + h_3 h_4), \quad a_4 = h_1 h_2 h_3 h_4.
+\]
+
+\section{Exact Hurwitz Reduction \& Main Theorem}
+Setting $h_3 = h_4 = 1$, exact polynomial expansion (formally proved in Lean~4, theorem \texttt{class3\_hurwitz\_H3\_identity}) yields
+\begin{equation}
+H_3(h_1, h_2, 1, 1) = a_1 a_2 a_3 - a_3^2 - a_1^2 a_4 = h_2\Bigl((12 h_1^2 + 14 h_1 + 6)h_2^2 + (12 h_1^3 + 22 h_1^2 + 14 h_1 + 5)h_2 - 2 h_1^2 - 2 h_1\Bigr).
+\label{eq:crnt_h3}
+\end{equation}
+For every $h_1 > 0$, Descartes' rule of signs gives a unique positive root $h_2 = h_2(h_1) > 0$ of $H_3 = 0$, defining a smooth Hopf curve with purely imaginary eigenvalues $\pm \mathrm{i}\omega_0$ ($\omega_0 = \sqrt{a_3/a_1}$) and strictly negative real eigenvalues $\lambda_3, \lambda_4 < 0$.
+
+\begin{theorem}[Codimension-2 Supercritical Bautin Bifurcation in Class~3 CRN]
+On the slice $h_3 = h_4 = 1$, there exists a unique Bautin point $(h_1^*, h_2^*)$ inside the certified 60-digit box
+\begin{align*}
+h_1^* &\in [1.2263064224760247051422220809,\; 1.2263064224760247051422222809] \quad (\text{width } 2\times 10^{-25}), \\
+h_2^* &\in [0.0680927152697470226099090828,\; 0.0680927152697470226099097001], \\
+\omega_0^* &\in [0.2263470214986709232048927985,\; 0.2263470214986709232048937990],
+\end{align*}
+at which: (1) $\lambda_3 \in [-0.38798675, -0.38798674] < 0$ and $\lambda_4 \in [-4.20081153, -4.20081152] < 0$; (2) $l_1(h_1^-) \le -7.71335\times 10^{-28} < 0 < +7.71373\times 10^{-28} \le l_1(h_1^+)$ with $dl_1/dh_1 \in [0.0077135423, 0.0077135424] > 0$; and (3) under $\|q\|_2 = 1$ normalization, $l_2(I_{h_1}) \subset [-1.9543757\times 10^{-4}, -1.9543756\times 10^{-4}] < 0$.
+\end{theorem}
+
+\section{Analytical Derivations, Observations \& Scope}
+\paragraph{Interval dual-number Kuznetsov normal form.}
+Differentiating the Hopf curve $h_2(h_1)$ implicitly via~\eqref{eq:crnt_h3} using exact 60-digit interval dual numbers avoids all finite-difference truncation error, certifying both the sign change of $l_1$ across a $2\times 10^{-25}$ bracket and the strict positivity of the unfolding transversality determinant $\det J_{\mathrm{transv}} \approx 0.006037 > 0$.
+
+\paragraph{Chemical observation.}
+The Bautin point occurs at a strong timescale separation ($h_1^* / h_2^* \approx 18.0$, with $\lambda_4 / \lambda_3 \approx 10.8$), showing that even a 4-species zero-one stoichiometric network without external Michaelis--Menten saturation can sustain birhythmicity (coexistence of a stable steady state and a stable limit cycle separated by an unstable limit cycle) purely through mass-action autocatalysis ($R_3, R_4$) and fourth-order degradation ($R_1$).
+
+\paragraph{Scope \& Limitations.}
+This proof certifies local codimension-2 Bautin non-degeneracy on $h_3 = h_4 = 1$; global phase-portrait classification across all $h \in \mathbb{R}_{>0}^4$ is not claimed.
+
+\begin{thebibliography}{9}
+\bibitem{wang2026} K.~Wang and B.~Xia, \emph{Classification of minimal zero-one reaction networks admitting nondegenerate Hopf bifurcations}, \texttt{arXiv:2612.45461} (2026).
+\bibitem{kuznetsov2023} Yu.~A.~Kuznetsov, \emph{Elements of Applied Bifurcation Theory}, 4th ed., Springer (2023).
+\bibitem{feinberg2019} M.~Feinberg, \emph{Foundations of Chemical Reaction Network Theory}, Springer (2019).
+\end{thebibliography}
+
+
+\clearpage
+\appendix
+% BEGIN VEXIL-VERIFIED
+\section{Verified Certificates \& Kernel Audit}
+All 13 numerical and algebraic checks below were independently verified by \texttt{vexil-kernel-1.2} (witness SHA-256: \texttt{3157f4fb\allowbreak{}b7b13266\allowbreak{}eda8db82\allowbreak{}ef0ed0ff\allowbreak{}674561ae\allowbreak{}337de740\allowbreak{}cec4191b\allowbreak{}cc688a4f}).
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}p{0.21\textwidth}p{0.26\textwidth}p{0.49\textwidth}@{}}
+\toprule
+\textbf{Step ID} & \textbf{Rule} & \textbf{Verified Certificate Summary} \\
+\midrule
+\endhead
+\bottomrule
+\caption{Machine-verified certificate table spliced deterministically from the witness by \texttt{vexil preprint}.}
+\endfoot
+\raggedright\texttt{flux\_\allowbreak{}balance\_\allowbreak{}X1} & \raggedright\texttt{ExactLinearConse\allowbreak{}rvation} & \raggedright\arraybackslash Exact Int identity \texttt{flux\_\allowbreak{}balance\_\allowbreak{}X1} verified: sum(c\_\allowbreak{}i * q\_\allowbreak{}i) = 0 (5 terms) \\
+\raggedright\texttt{flux\_\allowbreak{}balance\_\allowbreak{}X2} & \raggedright\texttt{ExactLinearConse\allowbreak{}rvation} & \raggedright\arraybackslash Exact Int identity \texttt{flux\_\allowbreak{}balance\_\allowbreak{}X2} verified: sum(c\_\allowbreak{}i * q\_\allowbreak{}i) = 0 (5 terms) \\
+\raggedright\texttt{flux\_\allowbreak{}balance\_\allowbreak{}X3} & \raggedright\texttt{ExactLinearConse\allowbreak{}rvation} & \raggedright\arraybackslash Exact Int identity \texttt{flux\_\allowbreak{}balance\_\allowbreak{}X3} verified: sum(c\_\allowbreak{}i * q\_\allowbreak{}i) = 0 (5 terms) \\
+\raggedright\texttt{flux\_\allowbreak{}balance\_\allowbreak{}X4} & \raggedright\texttt{ExactLinearConse\allowbreak{}rvation} & \raggedright\arraybackslash Exact Int identity \texttt{flux\_\allowbreak{}balance\_\allowbreak{}X4} verified: sum(c\_\allowbreak{}i * q\_\allowbreak{}i) = 0 (5 terms) \\
+\raggedright\texttt{bautin\_\allowbreak{}star\_\allowbreak{}ss4d\_\allowbreak{}krawczyk} & \raggedright\texttt{KrawczykRootWitn\allowbreak{}ess} & \raggedright\arraybackslash n=4: K(X) strictly subset int(X) (max contraction ratio 5.1137e-\allowbreak{}6 < 1); unique nonlinear root x* in X certified \\
+\raggedright\texttt{bautin\_\allowbreak{}star\_\allowbreak{}h3\_\allowbreak{}root\_\allowbreak{}krawczyk} & \raggedright\texttt{KrawczykRootWitn\allowbreak{}ess} & \raggedright\arraybackslash n=1: K(X) strictly subset int(X) (max contraction ratio 5.5511e-\allowbreak{}8 < 1); unique nonlinear root x* in X certified \\
+\raggedright\texttt{bautin\_\allowbreak{}star\_\allowbreak{}noncenter\_\allowbreak{}lyapunov\_\allowbreak{}psd} & \raggedright\texttt{ExactIntegerSylv\allowbreak{}esterPSD} & \raggedright\arraybackslash Exact Int Sylvester PSD \texttt{bautin\_\allowbreak{}star\_\allowbreak{}noncenter\_\allowbreak{}lyapunov\_\allowbreak{}P\_\allowbreak{}x10000} (2x2, 0 float axioms): d1=33886, d2=81504951 > 0 \\
+\raggedright\texttt{hopf\_\allowbreak{}h1\_\allowbreak{}1\_\allowbreak{}supercritical\_\allowbreak{}ss4d\_\allowbreak{}krawczyk} & \raggedright\texttt{KrawczykRootWitn\allowbreak{}ess} & \raggedright\arraybackslash n=4: K(X) strictly subset int(X) (max contraction ratio 5.1648e-\allowbreak{}6 < 1); unique nonlinear root x* in X certified \\
+\raggedright\texttt{hopf\_\allowbreak{}h1\_\allowbreak{}1\_\allowbreak{}supercritical\_\allowbreak{}h3\_\allowbreak{}root\_\allowbreak{}krawczyk} & \raggedright\texttt{KrawczykRootWitn\allowbreak{}ess} & \raggedright\arraybackslash n=1: K(X) strictly subset int(X) (max contraction ratio 4.8572e-\allowbreak{}8 < 1); unique nonlinear root x* in X certified \\
+\raggedright\texttt{hopf\_\allowbreak{}h1\_\allowbreak{}1\_\allowbreak{}supercritical\_\allowbreak{}noncenter\_\allowbreak{}lyapunov\_\allowbreak{}psd} & \raggedright\texttt{ExactIntegerSylv\allowbreak{}esterPSD} & \raggedright\arraybackslash Exact Int Sylvester PSD \texttt{hopf\_\allowbreak{}h1\_\allowbreak{}1\_\allowbreak{}supercritical\_\allowbreak{}noncenter\_\allowbreak{}lyapunov\_\allowbreak{}P\_\allowbreak{}x10000} (2x2, 0 float axioms): d1=35746, d2=96278970 > 0 \\
+\raggedright\texttt{hopf\_\allowbreak{}h1\_\allowbreak{}2\_\allowbreak{}subcritical\_\allowbreak{}ss4d\_\allowbreak{}krawczyk} & \raggedright\texttt{KrawczykRootWitn\allowbreak{}ess} & \raggedright\arraybackslash n=4: K(X) strictly subset int(X) (max contraction ratio 6.5087e-\allowbreak{}6 < 1); unique nonlinear root x* in X certified \\
+\raggedright\texttt{hopf\_\allowbreak{}h1\_\allowbreak{}2\_\allowbreak{}subcritical\_\allowbreak{}h3\_\allowbreak{}root\_\allowbreak{}krawczyk} & \raggedright\texttt{KrawczykRootWitn\allowbreak{}ess} & \raggedright\arraybackslash n=1: K(X) strictly subset int(X) (max contraction ratio 2.7756e-\allowbreak{}8 < 1); unique nonlinear root x* in X certified \\
+\raggedright\texttt{hopf\_\allowbreak{}h1\_\allowbreak{}2\_\allowbreak{}subcritical\_\allowbreak{}noncenter\_\allowbreak{}lyapunov\_\allowbreak{}psd} & \raggedright\texttt{ExactIntegerSylv\allowbreak{}esterPSD} & \raggedright\arraybackslash Exact Int Sylvester PSD \texttt{hopf\_\allowbreak{}h1\_\allowbreak{}2\_\allowbreak{}subcritical\_\allowbreak{}noncenter\_\allowbreak{}lyapunov\_\allowbreak{}P\_\allowbreak{}x10000} (2x2, 0 float axioms): d1=30637, d2=53926910 > 0 \\
+\end{longtable}
+}
+
+\section{Trusted Computing Base (TCB) \& Rigor Scope}
+\begin{itemize}
+  \item \textbf{Numerical / Interval Kernel}: \texttt{vexil-kernel-1.2} (pure-Rust, zero external crates, outward-rounded IEEE-754 interval arithmetic without FMA). Not itself formally verified in Lean 4.
+  \item \textbf{Source Module AST SHA-256}: \texttt{150dcce5\allowbreak{}7c61010c\allowbreak{}2c0b0050\allowbreak{}40c9adcf\allowbreak{}1b3ca7c2\allowbreak{}17d2f18b\allowbreak{}2cfd3d47\allowbreak{}dbfa619c}.
+  \item \textbf{External / Opaque Axioms (2)}: \texttt{ieee754\_\allowbreak{}round\_\allowbreak{}nearest\_\allowbreak{}even}, \texttt{taylor\_\allowbreak{}remainder\_\allowbreak{}bound}.
+  \item \textbf{Lean 4 Formal Stage}: \texttt{crnt\_\allowbreak{}class3\_\allowbreak{}bautin.\allowbreak{}lean} (11 theorems/lemmas, 0 \texttt{sorry}/\texttt{admit}, 0 custom axioms; SHA-256 \texttt{453889e3\allowbreak{}8f5db32f\allowbreak{}f7d54a58\allowbreak{}eb50e151\allowbreak{}f2ab1fee\allowbreak{}f56e4a30\allowbreak{}278b5838\allowbreak{}8e031f4c}).
+\end{itemize}
+
+\section{One-Command Independent Reproduction}
+\begin{verbatim}
+vexil kernel-check crnt_class3_bautin.witness.v1.json \
+  --source crnt_class3_bautin.vxl
+vexil preprint --check preprint.tex \
+  --witness crnt_class3_bautin.witness.v1.json \
+  --source crnt_class3_bautin.vxl \
+  --lean crnt_class3_bautin.lean
+\end{verbatim}
+% END VEXIL-VERIFIED
+% VEXIL-VERIFIED-SHA256: 84e90e8800f8281701872d66d3ba639e68a9daac4b9af2b78e96fc430107d29b
+
+\end{document}

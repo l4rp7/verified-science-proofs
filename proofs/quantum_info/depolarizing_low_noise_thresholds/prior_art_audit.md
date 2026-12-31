@@ -15,6 +15,6 @@
 | 7 | **Zenodo** | Adjacent only | Jung (22 Dec 2026, `zenodo.org/records/25546798`) bounds classical CSS duality ($q_{\mathrm{CSS}} \approx 0.1328735$), distinct from `2612.27233`. |
 | 8 | **Figshare** | 0 hits | No CAP datasets or witnesses. |
 | 9 | **MathOverflow / Physics.SE** | 0 hits | No CAP resolution posted. |
-| 10 | **Repository Index** | 0 duplicates | Distinct from existing bundles in Power Grids, Celestial Mechanics, CRNT, and Non-Hermitian Photonics. |
+| 10 | **Local Graveyard & Staged Bundles** | 0 duplicates | Runs #1–#4 covered Power Grids, Celestial Mechanics, CRNT, and Non-Hermitian Photonics. |
 | 11 | **Validated Numerics CAP Libraries** (`INTLAB`, `RadiiPolynomial.jl`, `IntervalArithmetic.jl`, `CAPD`, `Arb`/`FLINT`, `MPFI`, `CoqInterval`) | 0 hits | No existing interval-arithmetic certification of `2612.27233` thresholds or Theorem III.4 sharpness. |
-| 12 | **Open Quantum Problems / Lean 4 Ecosystem** | Confirmed open & unformalized | Contrast: `arXiv:2608.28897` (Rényi EoP) was excluded because its ancillary files already ship a Lean 4 formalization. |
+| 12 | **Open Quantum Problems / Lean 4 Ecosystem** | Confirmed open & unformalized | Contrast: `arXiv:2608.28897` (Rényi EoP) was bypassed during Wave 1 scouting specifically because its ancillary files already ship a Lean 4 formalization. |

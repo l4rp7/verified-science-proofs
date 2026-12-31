@@ -1,0 +1,62 @@
+// Continuous-Time Carrasco Conjecture Counterexample (Bae & Azizan, MIT, arXiv:2612.40107v1)
+// Exact Table I plant at r = 1e-6: P(s) = B(s)/A(s), G(s) = 1 + P(s)
+// Verified algebraic, interpolation, Routh-Hurwitz, and Nyquist limit residuals.
+
+fn cl_c4(a4: float, b4: float, k: float) -> float { return a4 + k * b4; }
+fn cl_c3(a3: float, b3: float, k: float) -> float { return a3 + k * b3; }
+fn cl_c2(a2: float, b2: float, k: float) -> float { return a2 + k * b2; }
+fn cl_c1(a1: float, b1: float, k: float) -> float { return a1 + k * b1; }
+fn cl_c0(a0: float, b0: float, k: float) -> float { return a0 + k * b0; }
+
+fn rh_ok(c4: float, c3: float, c2: float, c1: float, c0: float) -> int {
+    let h1: float = c3;
+    let h2: float = c3 * c2 - c4 * c1;
+    let h3: float = c1 * h2 - c3 * c3 * c0;
+    if (c4 <= 0.0 || h1 <= 0.0 || h2 <= 0.0 || h3 <= 0.0 || c0 <= 0.0) { return 0; }
+    return 1;
+}
+
+fn eval_re_im_ok(a4: float, a3: float, a2: float, a1: float, a0: float,
+                  b3: float, b2: float, b1: float, b0: float,
+                  w: float, target_re: float, target_im: float) -> int {
+    let w2: float = w * w;
+    let w3: float = w2 * w;
+    let w4: float = w2 * w2;
+    let ar: float = a4 * w4 - a2 * w2 + a0;
+    let ai: float = a1 * w - a3 * w3;
+    let br: float = -b2 * w2 + b0;
+    let bi: float = b1 * w - b3 * w3;
+    let er: float = br - (target_re * ar - target_im * ai);
+    let ei: float = bi - (target_re * ai + target_im * ar);
+    if (er > 1.0e-3 || er < -1.0e-3 || ei > 1.0e-3 || ei < -1.0e-3) { return 0; }
+    return 1;
+}
+
+fn main() @[io] -> int {
+    let a4: float = 71999999999999.0;
+    let a3: float = 36000012.0;
+    let a2: float = 719999892000008.0;
+    let a1: float = 180000012.0;
+    let a0: float = 648000324000009.0;
+    let b3: float = 35999970.0;
+    let b2: float = 252000000.0;
+    let b1: float = 179999970.0;
+    let b0: float = -756000000.0;
+
+    // Exact interpolation P(i) = -2 + i, P(3i) = -2 - i
+    if (eval_re_im_ok(a4, a3, a2, a1, a0, b3, b2, b1, b0, 1.0, -2.0, 1.0) == 0) { return 1; }
+    if (eval_re_im_ok(a4, a3, a2, a1, a0, b3, b2, b1, b0, 3.0, -2.0, -1.0) == 0) { return 2; }
+
+    // Routh-Hurwitz positivity at k = 0, k = 1, k_bar = 1.00001, k = 2
+    if (rh_ok(cl_c4(a4, 0.0, 0.0), cl_c3(a3, b3, 0.0), cl_c2(a2, b2, 0.0), cl_c1(a1, b1, 0.0), cl_c0(a0, b0, 0.0)) == 0) { return 3; }
+    if (rh_ok(cl_c4(a4, 0.0, 1.0), cl_c3(a3, b3, 1.0), cl_c2(a2, b2, 1.0), cl_c1(a1, b1, 1.0), cl_c0(a0, b0, 1.0)) == 0) { return 4; }
+    if (rh_ok(cl_c4(a4, 0.0, 1.00001), cl_c3(a3, b3, 1.00001), cl_c2(a2, b2, 1.00001), cl_c1(a1, b1, 1.00001), cl_c0(a0, b0, 1.00001)) == 0) { return 5; }
+    if (rh_ok(cl_c4(a4, 0.0, 2.0), cl_c3(a3, b3, 2.0), cl_c2(a2, b2, 2.0), cl_c1(a1, b1, 2.0), cl_c0(a0, b0, 2.0)) == 0) { return 6; }
+
+    // Nyquist limit k_N > 2
+    let kn: float = -a0 / b0;
+    if (kn <= 2.0) { return 7; }
+
+    println("CARRASCO_LURE_TABLE1_INTERPOLATION_RH_OK");
+    return 0;
+}

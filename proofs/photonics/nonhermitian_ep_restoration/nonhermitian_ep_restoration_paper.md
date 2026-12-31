@@ -46,8 +46,8 @@ At $g = g_{\text{EP}}$ and $\kappa = \kappa_{\text{EP}} + \Delta\kappa$ for $\De
 ## 4. Vexil-Science Cryptographic Verification Appendix
 # Verified Scientific Proof Appendix: Certified Nonlinear Exceptional-Point Restoration & Synchronized Stability in Dissipatively Coupled Cavities (arXiv:2612.12342v1)
 
-- **Source Module**: `/tmp/vexil_sci_work/nonhermitian_ep/nonhermitian_ep_restoration.vxl` (`module_sha256`: `85b8d5582672fe91c0af1b96b53014ef03758e75ae544cbd64f8173811458065`)
-- **Proof Witness**: `/tmp/vexil_sci_work/nonhermitian_ep/nonhermitian_ep_restoration.witness.v1.json` (`witness_sha256`: `23af6b5cc5e1b3174d182172ee4d9cf1f2bfb32cf3e7f763ee8609d338b3e40a`)
+- **Source Module**: `nonhermitian_ep_restoration.vxl` (`module_sha256`: `85b8d5582672fe91c0af1b96b53014ef03758e75ae544cbd64f8173811458065`)
+- **Proof Witness**: `nonhermitian_ep_restoration.witness.v1.json` (`witness_sha256`: `23af6b5cc5e1b3174d182172ee4d9cf1f2bfb32cf3e7f763ee8609d338b3e40a`)
 - **Independent Checker**: `vexil-kernel-1.2` (zero-dependency De Bruijn kernel)
 
 ## 1. Formal Model & Contracts
@@ -82,5 +82,5 @@ At $g = g_{\text{EP}}$ and $\kappa = \kappa_{\text{EP}} + \Delta\kappa$ for $\De
 ## 4. Independent Replay Command
 
 ```bash
-vexil kernel-check /tmp/vexil_sci_work/nonhermitian_ep/nonhermitian_ep_restoration.witness.v1.json --source /tmp/vexil_sci_work/nonhermitian_ep/nonhermitian_ep_restoration.vxl
+vexil kernel-check nonhermitian_ep_restoration.witness.v1.json --source nonhermitian_ep_restoration.vxl
 ```

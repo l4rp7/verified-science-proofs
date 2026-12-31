@@ -16,7 +16,7 @@
 ```bash
 # Stage 1: Vexil v4.3.0 (vexil-kernel-1.2)
 vexil check sirs_cubic_codim3_hopf.vxl
-vexil build sirs_cubic_codim3_hopf.vxl -o /tmp/sirs_bin && /tmp/sirs_bin
+vexil build sirs_cubic_codim3_hopf.vxl -o ./sirs_bin && ./sirs_bin
 vexil kernel-check sirs_cubic_codim3_hopf.witness.v1.json --source sirs_cubic_codim3_hopf.vxl
 
 # Stage 2: Independent 65-digit mpmath.iv + Forward-Mode Interval AD (0 float64, 0 FD)

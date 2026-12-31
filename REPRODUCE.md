@@ -5,7 +5,7 @@ This guide gives exact from-scratch commands for an independent reviewer to veri
 ## Prerequisites
 
 - **Checksums:** `sha256sum` (coreutils) or `shasum -a 256`
-- **Stage 1 (Vexil Kernel):** Vexil `v4.3.0+` (`cargo install vexil_cli` or via [`l4rp7/vexil`](https://github.com/l4rp7/vexil))
+- **Stage 1 (Vexil Kernel):** Vexil `v4.4.2+` (`cargo install vexil_cli` or via [`l4rp7/vexil`](https://github.com/l4rp7/vexil))
 - **Stage 2 (Interval Oracle):** Python 3 with `mpmath` (`pip install mpmath`)
 - **Stage 3 (Lean 4 Kernel):** Lean `v4.33.1` (zero external packages required)
 
@@ -17,11 +17,11 @@ cd verified-science-proofs
 sha256sum -c SHA256SUMS.txt
 ```
 
-Every tracked file across all 7 bundles must report `OK`.
+Every tracked file across all 8 bundles must report `OK`.
 
 ## 2. Stage 1 — Re-Verify Vexil Kernel Witnesses (`vexil-kernel-1.2`)
 
-Re-run the zero-dependency Rust kernel checker against each bundle's `.witness.v1.json` and bound `.vxl` source file (87 kernel rules total):
+Re-run the zero-dependency Rust kernel checker against each bundle's `.witness.v1.json` and bound `.vxl` source file (102 kernel rules total):
 
 ```bash
 for w in proofs/*/*/*.witness.v1.json; do
@@ -77,3 +77,21 @@ vexil kernel-check /tmp/tampered.witness.v1.json \
 echo "Exit code: $?"   # Expected: non-zero (1) with witness_sha256 mismatch
 rm -f /tmp/tampered.witness.v1.json
 ```
+
+## 6. Re-Verify Tamper-Evident Preprints (`generated_drafts` & `publish_ready`)
+
+Verify all 32 LaTeX and Markdown preprints against their underlying witnesses and `vexil-kernel-1.2`:
+
+```bash
+for tier in generated_drafts publish_ready; do
+  for p in preprints/"$tier"/*/*/preprint.tex preprints/"$tier"/*/*/preprint.md; do
+    rel="$(dirname "${p#preprints/$tier/}")"
+    w="$(ls proofs/"$rel"/*.witness.v1.json | head -n 1)"
+    v="$(ls proofs/"$rel"/*.vxl | head -n 1)"
+    l="$(ls proofs/"$rel"/*.lean | head -n 1)"
+    vexil preprint --check "$p" --witness "$w" --source "$v" --lean "$l"
+  done
+done
+```
+
+Expected output for every file: `"valid":true,"mode":"witness_verified"` with exit code `0`.

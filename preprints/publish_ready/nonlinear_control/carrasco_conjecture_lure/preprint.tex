@@ -1,0 +1,152 @@
+% Publish-ready arXiv LaTeX manuscript built on `vexil preprint` (v4.4.2).
+% Mathematical narrative, theorems, derivations, and observations appear upfront.
+% The tamper-evident VEXIL-VERIFIED certificate block is preserved byte-for-byte in the Appendix.
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,longtable,hyperref}
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+
+\title{Exact Algebraic, Interpolation, Spectral, Routh-Hurwitz, and Integer Lyapunov Certificates for the Continuous-Time Carrasco Conjecture Counterexample (arXiv:2612.40107v1)}
+\author{Shlok Bendkule \\ \small ORCID: \texttt{0009-0004-8376-4387}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present an independent formal and interval-arithmetic verification of the finite-dimensional algebraic, frequency-domain interpolation, harmonic-duality, coprimality, Routh--Hurwitz, spectral, and Lyapunov pillars of Table~I and Theorem~1 in Bae and Azizan~\cite{bae2026}, which disproves the continuous-time Carrasco--Turner--Heath conjecture~\cite{carrasco2016} on the necessity of O'Shea--Zames--Falb (OZF) multipliers below the Nyquist limit. We prove over exact arbitrary-precision integers that the Table~I plant $P(s) = B(s)/A(s)$ ($r = 10^{-6}$) satisfies $P(\mathrm{i}) = -2 + \mathrm{i}$ and $P(3\mathrm{i}) = -2 - \mathrm{i}$, establish the trigonometric polynomial identity underlying the OZF obstruction at $k = 1$, prove irreducibility via the exact $7\times 7$ Sylvester resultant $\operatorname{Res}(A,B) \neq 0$, certify the Nyquist limit $k_N = 72000036000001/84000000 > 2$, verify strict Routh--Hurwitz positivity and strict left-half-plane pole enclosures across $k \in \{0, 1, 1 + 10^{-5}\}$, and construct authentic exact $4\times 4$ integer Lyapunov pairs $(P_{\mathrm{int}}, Q_{\mathrm{int}})$ satisfying $P_{\mathrm{int}} A_{\mathrm{int}} + A_{\mathrm{int}}^\top P_{\mathrm{int}} + Q_{\mathrm{int}} = 0$ with $P_{\mathrm{int}}, Q_{\mathrm{int}} \succ 0$.
+\end{abstract}
+
+\section{Introduction \& Open Conjecture}
+For a continuous-time Lur'e feedback interconnection of a linear time-invariant plant $P(s)$ with a memoryless, monotone, slope-restricted nonlinearity $\phi \in \mathrm{S}[0, k]$, the classical O'Shea--Zames--Falb (OZF) theorem~\cite{oshea1967,zames1968} guarantees $L^2$ absolute stability whenever an OZF multiplier $M(\mathrm{i}\omega)$ satisfies
+\begin{equation}
+\operatorname{Re}\!\left\{ M(\mathrm{i}\omega)\bigl(1 + k P(\mathrm{i}\omega)\bigr) \right\} \ge \delta > 0 \qquad \forall\,\omega \in \mathbb{R}.
+\label{eq:ozf}
+\end{equation}
+Carrasco, Turner, and Heath~\cite{carrasco2016} conjectured (Sec.~8, Conjecture~1) that below the Nyquist limit $k_N$, condition~\eqref{eq:ozf} is also \emph{necessary}. In December 2026, Bae and Azizan~\cite{bae2026} disproved this in continuous time via a fourth-order counterexample family $P_r(s)$ ($0 < r \le 10^{-6}$) exhibiting $k_{\mathrm{OZF}} = 1 < 1.00001 \le k_{\mathrm{abs}}$ while $k_N > 2$. Because the plant has coefficient span $\sim 10^{14}$ vs.\ $\sim 10^{7}$ and poles only $\sim 10^{-7}$ inside the left half-plane, exact symbolic and interval verification is essential.
+
+\section{Exact Table~I Plant \& Closed-Loop Polynomial}
+At $r = 10^{-6}$ and $\varepsilon := 144r/(72 - r^2) = 144000000 / 71999999999999$, clearing $a_4 = 72 \cdot 10^{12} - 1 = 71999999999999$ yields the integer plant $P(s) = B(s)/A(s)$ of Table~I in~\cite{bae2026}:
+\begin{table}[h]
+\centering
+\caption{Exact integer coefficients of the Table~I plant $P(s) = B(s)/A(s)$ at $r = 10^{-6}$.}
+\begin{tabular}{@{}crr@{}}
+\toprule
+Power $j$ & Numerator $b_j$ & Denominator $a_j$ \\
+\midrule
+4 & $0$ & $71{,}999{,}999{,}999{,}999$ \\
+3 & $35{,}999{,}970$ & $36{,}000{,}012$ \\
+2 & $252{,}000{,}000$ & $719{,}999{,}892{,}000{,}008$ \\
+1 & $179{,}999{,}970$ & $180{,}000{,}012$ \\
+0 & $-756{,}000{,}000$ & $648{,}000{,}324{,}000{,}009$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Main Theorems \& Certified Quantitative Results}
+\begin{theorem}[{Exact $\mathbb{Z}[\mathrm{i}]$ Interpolation \& OZF Harmonic Obstruction}]
+At $\omega = 1$ and $\omega = 3$, the Table~I plant satisfies $P(\mathrm{i}) = -2 + \mathrm{i}$, $P(3\mathrm{i}) = -2 - \mathrm{i}$, $G(\mathrm{i}) = -1 + \mathrm{i}$, and $G(3\mathrm{i}) = -1 - \mathrm{i}$. Moreover, for all $c, s \in \mathbb{Z}$,
+\begin{equation}
+3(c + s)(c^2 + s^2) + (c^3 - 3 c s^2) - (3 c^2 s - s^3) = 4(c^3 + s^3).
+\label{eq:trig_id}
+\end{equation}
+On the unit circle $c = \cos a, s = \sin a$, Eq.~\eqref{eq:trig_id} implies $3\operatorname{Re}\{M(\mathrm{i}) G(\mathrm{i})\} + \operatorname{Re}\{M(3\mathrm{i}) G(3\mathrm{i})\} = -4 + 4\int_{\mathbb{R}}(\cos^3 a + \sin^3 a)\,d\mu(a) \le 0$ for every OZF multiplier ($\|\mu\|_{\mathrm{TV}} \le 1$), ruling out~\eqref{eq:ozf} at $k = 1$.
+\end{theorem}
+
+\begin{theorem}[Irreducibility, Nyquist Limit, Hurwitz Stability \& Exact Lyapunov Pairs]
+For the Table~I plant $P(s) = B(s)/A(s)$: (1) the $7\times 7$ Sylvester resultant is $\operatorname{Res}(A, B) = 3611020200074572761533561350378381975239295257747211421797908480000000000000000 \neq 0$; (2) $c_0(k_N) = 0$ at $k_N = 72000036000001 / 84000000 \approx 857143.2857 > 2$; (3) all Routh--Hurwitz minors are strictly positive at $k \in \{0, 1, 1 + 10^{-5}, 2\}$ with all 6 upper-half-plane poles strictly in the open left half-plane (Table~\ref{tab:poles}); and (4) for each $k \in \{0, 1, 1 + 10^{-5}\}$, dense symmetric integer matrices $P_{\mathrm{int}}, Q_{\mathrm{int}} \in \mathbb{Z}^{4\times 4}$ satisfy $P_{\mathrm{int}} A_{\mathrm{int}} + A_{\mathrm{int}}^\top P_{\mathrm{int}} + Q_{\mathrm{int}} = 0$ with all four leading principal minors strictly positive (115--119 bits for $P_{\mathrm{int}}$, 211--265 bits for $Q_{\mathrm{int}}$).
+\end{theorem}
+
+\begin{table}[h]
+\centering
+\caption{Certified 65-digit closed-loop upper-half-plane poles ($s = \sigma + \mathrm{i}\omega$) for $A(s) + k B(s) = 0$.}
+\label{tab:poles}
+\begin{tabular}{@{}cll@{}}
+\toprule
+Gain $k$ & Mode near $\omega \approx 1$ & Mode near $\omega \approx 3$ \\
+\midrule
+$0$ & $-1.250000234\times 10^{-7} + 1.000000375\,\mathrm{i}$ & $-1.250000599\times 10^{-7} + 2.999999625\,\mathrm{i}$ \\
+$1$ & $-2.499999375\times 10^{-7} + 0.999999500\,\mathrm{i}$ & $-2.499999375\times 10^{-7} + 3.000000500\,\mathrm{i}$ \\
+$1 + 10^{-5}$ & $-2.500011875\times 10^{-7} + 0.999999500\,\mathrm{i}$ & $-2.500011875\times 10^{-7} + 3.000000500\,\mathrm{i}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Analytical Derivations, Observations \& Scope}
+\paragraph{Exact symbolic derivations.}
+Interpolation is verified division-free by cross-multiplying real and imaginary parts in Lean~4; coprimality is proved via fraction-free Bareiss elimination~\cite{bareiss1968} on the $7\times 7$ Sylvester matrix; and the Lyapunov pairs $(P_{\mathrm{int}}, Q_{\mathrm{int}})$ are constructed by solving $P A_{\mathrm{int}} + A_{\mathrm{int}}^\top P = -I_4$ over $\mathbb{Q}$, rounding $P$ to a dense integer matrix, and defining $Q_{\mathrm{int}} := -(P_{\mathrm{int}} A_{\mathrm{int}} + A_{\mathrm{int}}^\top P_{\mathrm{int}})$ exactly.
+
+\paragraph{Control-theoretic observation.}
+Increasing gain from $k = 0$ to $k = 1 + 10^{-5}$ \emph{doubles} the real-part damping margin of both resonant modes (from $-1.25\times 10^{-7}$ to $-2.50\times 10^{-7}$) while shifting frequencies by less than $10^{-6}$, explaining why linear feedback remains robustly Hurwitz well past $k = 1$ even as the two-frequency phase constraint $G(\mathrm{i}) = -1+\mathrm{i}$, $G(3\mathrm{i}) = -1-\mathrm{i}$ eliminates all OZF multipliers.
+
+\paragraph{Scope \& Limitations.}
+This paper certifies the finite-dimensional algebraic, interpolation, harmonic-duality, coprimality, Nyquist-limit, Routh--Hurwitz, spectral, and Lyapunov pillars of Table~I ($r = 10^{-6}$) and Theorem~1 in~\cite{bae2026}. It does \emph{not} mechanize the infinite-dimensional $L^2$ operator-norm IQC proof for $k \in [1, 1.00001]$ (Sections~IV--VI of~\cite{bae2026}) or the continuous interval $0 < r \le 10^{-6}$.
+
+\begin{thebibliography}{9}
+\bibitem{bae2026} J.~Bae and N.~Azizan, \emph{A Negative Answer to the Carrasco Conjecture in Continuous Time}, \texttt{arXiv:2612.40107v1} (24 Dec 2026).
+\bibitem{carrasco2016} J.~Carrasco, M.~C.~Turner, and W.~P.~Heath, \emph{Zames--Falb multipliers for absolute stability: From O'Shea's contribution to convex searches}, Eur.\ J.\ Control \textbf{28} (2016), 1--19.
+\bibitem{oshea1967} R.~P.~O'Shea, \emph{An improved frequency time domain stability criterion for autonomous continuous systems}, IEEE Trans.\ Autom.\ Control \textbf{12}(6) (1967), 725--731.
+\bibitem{zames1968} G.~Zames and P.~L.~Falb, \emph{Stability conditions for systems with monotone and slope-restricted nonlinearities}, SIAM J.\ Control \textbf{6}(1) (1968), 89--108.
+\bibitem{bareiss1968} E.~H.~Bareiss, \emph{Sylvester's identity and multistep integer-preserving Gaussian elimination}, Math.\ Comp.\ \textbf{22}(103) (1968), 565--578.
+\end{thebibliography}
+
+
+\clearpage
+\appendix
+% BEGIN VEXIL-VERIFIED
+\section{Verified Certificates \& Kernel Audit}
+All 15 numerical and algebraic checks below were independently verified by \texttt{vexil-kernel-1.2} (witness SHA-256: \texttt{c714780e\allowbreak{}fe1cfa43\allowbreak{}831fa874\allowbreak{}c6a6dd8d\allowbreak{}d5e07ccb\allowbreak{}7cec6ddd\allowbreak{}9a91eb8e\allowbreak{}362b34d8}).
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}p{0.21\textwidth}p{0.26\textwidth}p{0.49\textwidth}@{}}
+\toprule
+\textbf{Step ID} & \textbf{Rule} & \textbf{Verified Certificate Summary} \\
+\midrule
+\endhead
+\bottomrule
+\caption{Machine-verified certificate table spliced deterministically from the witness by \texttt{vexil preprint}.}
+\endfoot
+\raggedright\texttt{table1\_\allowbreak{}eq14\_\allowbreak{}a4\_\allowbreak{}scale\_\allowbreak{}conservation} & \raggedright\texttt{ExactLinearConse\allowbreak{}rvation} & \raggedright\arraybackslash Exact Int identity \texttt{table1\_\allowbreak{}eq14\_\allowbreak{}a4\_\allowbreak{}scale\_\allowbreak{}conservation} verified: sum(c\_\allowbreak{}i * q\_\allowbreak{}i) = 0 (3 terms) \\
+\raggedright\texttt{table1\_\allowbreak{}interpolation\_\allowbreak{}Pi\_\allowbreak{}real\_\allowbreak{}balance} & \raggedright\texttt{ExactLinearConse\allowbreak{}rvation} & \raggedright\arraybackslash Exact Int identity \texttt{table1\_\allowbreak{}interpolation\_\allowbreak{}Pi\_\allowbreak{}real\_\allowbreak{}balance} verified: sum(c\_\allowbreak{}i * q\_\allowbreak{}i) = 0 (3 terms) \\
+\raggedright\texttt{table1\_\allowbreak{}nyquist\_\allowbreak{}sign\_\allowbreak{}check} & \raggedright\texttt{ExactLinearConse\allowbreak{}rvation} & \raggedright\arraybackslash Exact Int identity \texttt{table1\_\allowbreak{}nyquist\_\allowbreak{}sign\_\allowbreak{}check} verified: sum(c\_\allowbreak{}i * q\_\allowbreak{}i) = 0 (3 terms) \\
+\raggedright\texttt{cl\_\allowbreak{}pole\_\allowbreak{}k0\_\allowbreak{}w1} & \raggedright\texttt{KrawczykRootWitn\allowbreak{}ess} & \raggedright\arraybackslash n=2: K(X) strictly subset int(X) (max contraction ratio 1.4433e-\allowbreak{}4 < 1); unique nonlinear root x* in X certified \\
+\raggedright\texttt{cl\_\allowbreak{}pole\_\allowbreak{}k0\_\allowbreak{}w3} & \raggedright\texttt{KrawczykRootWitn\allowbreak{}ess} & \raggedright\arraybackslash n=2: K(X) strictly subset int(X) (max contraction ratio 4.2188e-\allowbreak{}4 < 1); unique nonlinear root x* in X certified \\
+\raggedright\texttt{cl\_\allowbreak{}pole\_\allowbreak{}k1\_\allowbreak{}w1} & \raggedright\texttt{KrawczykRootWitn\allowbreak{}ess} & \raggedright\arraybackslash n=2: K(X) strictly subset int(X) (max contraction ratio 8.8818e-\allowbreak{}5 < 1); unique nonlinear root x* in X certified \\
+\raggedright\texttt{cl\_\allowbreak{}pole\_\allowbreak{}k1\_\allowbreak{}w3} & \raggedright\texttt{KrawczykRootWitn\allowbreak{}ess} & \raggedright\arraybackslash n=2: K(X) strictly subset int(X) (max contraction ratio 3.9968e-\allowbreak{}4 < 1); unique nonlinear root x* in X certified \\
+\raggedright\texttt{cl\_\allowbreak{}pole\_\allowbreak{}kbar\_\allowbreak{}w1} & \raggedright\texttt{KrawczykRootWitn\allowbreak{}ess} & \raggedright\arraybackslash n=2: K(X) strictly subset int(X) (max contraction ratio 7.7716e-\allowbreak{}5 < 1); unique nonlinear root x* in X certified \\
+\raggedright\texttt{cl\_\allowbreak{}pole\_\allowbreak{}kbar\_\allowbreak{}w3} & \raggedright\texttt{KrawczykRootWitn\allowbreak{}ess} & \raggedright\arraybackslash n=2: K(X) strictly subset int(X) (max contraction ratio 3.7748e-\allowbreak{}4 < 1); unique nonlinear root x* in X certified \\
+\raggedright\texttt{lyapunov\_\allowbreak{}P\_\allowbreak{}4x4\_\allowbreak{}k0} & \raggedright\texttt{ExactIntegerSylv\allowbreak{}esterPSD} & \raggedright\arraybackslash Exact Int Sylvester PSD \texttt{lyapunov\_\allowbreak{}P\_\allowbreak{}4x4\_\allowbreak{}k0} (4x4, 0 float axioms): d1=3575003903, d2=4637577423910628\allowbreak{}065, d3=2659308540487601\allowbreak{}700083604863, d4=4669446720156496\allowbreak{}4145301493215237\allowbreak{}9425 > 0 \\
+\raggedright\texttt{lyapunov\_\allowbreak{}P\_\allowbreak{}4x4\_\allowbreak{}k1} & \raggedright\texttt{ExactIntegerSylv\allowbreak{}esterPSD} & \raggedright\arraybackslash Exact Int Sylvester PSD \texttt{lyapunov\_\allowbreak{}P\_\allowbreak{}4x4\_\allowbreak{}k1} (4x4, 0 float axioms): d1=1787496909, d2=1159389290706508\allowbreak{}886, d3=3324125454154801\allowbreak{}85732844650, d4=2918398684665621\allowbreak{}8601113758180135\allowbreak{}106 > 0 \\
+\raggedright\texttt{lyapunov\_\allowbreak{}P\_\allowbreak{}4x4\_\allowbreak{}kbar} & \raggedright\texttt{ExactIntegerSylv\allowbreak{}esterPSD} & \raggedright\arraybackslash Exact Int Sylvester PSD \texttt{lyapunov\_\allowbreak{}P\_\allowbreak{}4x4\_\allowbreak{}kbar} (4x4, 0 float axioms): d1=1787487960, d2=1159377682317604\allowbreak{}031, d3=3324075525169953\allowbreak{}42275849309, d4=2918340233544600\allowbreak{}6352399169245625\allowbreak{}671 > 0 \\
+\raggedright\texttt{lyapunov\_\allowbreak{}Q\_\allowbreak{}4x4\_\allowbreak{}k0} & \raggedright\texttt{ExactIntegerSylv\allowbreak{}esterPSD} & \raggedright\arraybackslash Exact Int Sylvester PSD \texttt{lyapunov\_\allowbreak{}Q\_\allowbreak{}4x4\_\allowbreak{}k0} (4x4, 0 float axioms): d1=7776003888000108, d2=5601779772402497\allowbreak{}6416985627748488, d3=4329201402422763\allowbreak{}9921056236080795\allowbreak{}5640667388004476, d4=3092674569952693\allowbreak{}2396456126731312\allowbreak{}8445010871943689\allowbreak{}2064055032560689 > 0 \\
+\raggedright\texttt{lyapunov\_\allowbreak{}Q\_\allowbreak{}4x4\_\allowbreak{}k1} & \raggedright\texttt{ExactIntegerSylv\allowbreak{}esterPSD} & \raggedright\arraybackslash Exact Int Sylvester PSD \texttt{lyapunov\_\allowbreak{}Q\_\allowbreak{}4x4\_\allowbreak{}k1} (4x4, 0 float axioms): d1=7775994816000108, d2=5604583838059069\allowbreak{}2393179481024687, d3=4334201203349257\allowbreak{}6302207001370849\allowbreak{}8298950632948568, d4=3096271563441255\allowbreak{}0867140017587982\allowbreak{}4937226097758041\allowbreak{}3104030158657777 > 0 \\
+\raggedright\texttt{lyapunov\_\allowbreak{}Q\_\allowbreak{}4x4\_\allowbreak{}kbar} & \raggedright\texttt{ExactIntegerSylv\allowbreak{}esterPSD} & \raggedright\arraybackslash Exact Int Sylvester PSD \texttt{lyapunov\_\allowbreak{}Q\_\allowbreak{}4x4\_\allowbreak{}kbar} (4x4, 0 float axioms): d1=7775994815909388\allowbreak{}0000, d2=5602023046029494\allowbreak{}3762255952435079\allowbreak{}88879676, d3=4328487184585110\allowbreak{}6402600499264454\allowbreak{}7210934002377960\allowbreak{}465160280000, d4=3092188042181669\allowbreak{}2859929579228179\allowbreak{}4569893953445113\allowbreak{}2946235977835460\allowbreak{}8831948800000000 > 0 \\
+\end{longtable}
+}
+
+\section{Trusted Computing Base (TCB) \& Rigor Scope}
+\begin{itemize}
+  \item \textbf{Numerical / Interval Kernel}: \texttt{vexil-kernel-1.2} (pure-Rust, zero external crates, outward-rounded IEEE-754 interval arithmetic without FMA). Not itself formally verified in Lean 4.
+  \item \textbf{Source Module AST SHA-256}: \texttt{25f0b443\allowbreak{}b0278c59\allowbreak{}0e7e6a42\allowbreak{}a94b0cb8\allowbreak{}05d78c63\allowbreak{}a8cd8210\allowbreak{}b85c766b\allowbreak{}ce648328}.
+  \item \textbf{External / Opaque Axioms (2)}: \texttt{ieee754\_\allowbreak{}round\_\allowbreak{}nearest\_\allowbreak{}even}, \texttt{taylor\_\allowbreak{}remainder\_\allowbreak{}bound}.
+  \item \textbf{Lean 4 Formal Stage}: \texttt{carrasco\_\allowbreak{}conjecture\_\allowbreak{}lure.\allowbreak{}lean} (15 theorems/lemmas, 0 \texttt{sorry}/\texttt{admit}, 0 custom axioms; SHA-256 \texttt{7853c33e\allowbreak{}e35d187b\allowbreak{}c3fed68b\allowbreak{}f90b4cf1\allowbreak{}e1956ab8\allowbreak{}c7defc5c\allowbreak{}b31d3c41\allowbreak{}3c7c24a0}).
+\end{itemize}
+
+\section{One-Command Independent Reproduction}
+\begin{verbatim}
+vexil kernel-check carrasco_conjecture_lure.witness.v1.json \
+  --source carrasco_conjecture_lure.vxl
+vexil preprint --check preprint.tex \
+  --witness carrasco_conjecture_lure.witness.v1.json \
+  --source carrasco_conjecture_lure.vxl \
+  --lean carrasco_conjecture_lure.lean
+\end{verbatim}
+% END VEXIL-VERIFIED
+% VEXIL-VERIFIED-SHA256: 3e25e414f384a419e170abbef2509a75149180dd435ad5c43d88e449f7b4a5ef
+
+\end{document}
