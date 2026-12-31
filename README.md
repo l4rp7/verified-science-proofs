@@ -4,15 +4,19 @@ Triple-oracle machine-verified scientific discoveries authored by **Shlok Bendku
 
 Every proof bundle in this repository passes three independent verification stages before publication:
 
-1. **Stage 1 — Vexil Kernel (`vexil-kernel-1.2`, Vexil `v3.2.1`)**: Native compilation of `.vxl` models with kernel-checked automatic differentiation, Krawczyk interval contraction, Sylvester PSD minors, and cryptographic `source_sha256` / `witness_sha256` witness binding (`l4rp7/vexil`).
-2. **Stage 2 — Independent High-Precision Interval Oracle (`mpmath.iv`, 60 digits)**: Standalone Python verifier (`independent_verify.py`) independently checking interval Krawczyk contraction, pairwise orbit/torus separation, Gershgorin uniform PSD margins, and rigorous interval $LDL^\top$ spectral inertia with zero float64 proof leaks.
-3. **Stage 3 — Lean 4 Kernel (`v4.33.1`, 0 axioms, 0 `sorry`)**: Standalone zero-dependency Lean 4 modules proving the exact integer-scaled conservation laws and Sylvester leading principal minor inequalities using `#print axioms` with zero axioms.
+1. **Stage 1 — Vexil Kernel (`vexil-kernel-1.2`, Vexil `v3.2.1`–`v4.3.0`)**: Native compilation of `.vxl` models with kernel-checked automatic differentiation, Krawczyk interval contraction, authentic Sylvester PSD minors, and cryptographic `source_sha256` / `witness_sha256` witness binding (`l4rp7/vexil`).
+2. **Stage 2 — Independent High-Precision Interval Oracle (`mpmath.iv`, 60–65 digits)**: Standalone Python verifier (`independent_verify.py`) independently checking interval Krawczyk contraction, dual-number / jet AD normal-form coefficients, pairwise orbit/torus separation, Gershgorin uniform PSD margins, and rigorous interval $LDL^\top$ spectral inertia with zero float64 proof leaks.
+3. **Stage 3 — Lean 4 Kernel (`v4.33.1`, 0 custom axioms, 0 `sorry`)**: Standalone zero-dependency Lean 4 modules proving exact integer-scaled conservation laws, Sylvester PSD minor inequalities, Lyapunov matrix identities, and algebraic normal-form identities verified via `#print axioms`.
 
-## Certified Results
+## Certified Results (6 Domains · 6 Bundles · 76 Kernel Rules)
 
-| Domain | Problem & Bundle | Key Certified Result | Stage 1 (Vexil) | Stage 2 (60-digit `mpmath.iv`) | Stage 3 (Lean 4.33.1) |
+| Domain | Problem & Bundle | Key Certified Result | Stage 1 (Vexil) | Stage 2 (60–65-digit `mpmath.iv`) | Stage 3 (Lean 4.33.1) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Celestial Mechanics** | [`proofs/celestial_mechanics/coorbital_1plusN_problem14/`](proofs/celestial_mechanics/coorbital_1plusN_problem14/) | **Albouy–Cabral–Santos (2012) Problem 14** (`arXiv:1305.3191`): Closes the open reflection-symmetric $N=6,7,8$ coorbital central-configuration gap left by Huangfu & Meng (`arXiv:2610.31036`) and certifies Dobrovolskis (`arXiv:1404.5377`) $N=7$ spectral inertia: **11 $O(2)$-distinct classes** (`3` for $N=6$, `5` for $N=7$, `3` for $N=8$) with rigorous interval $LDL^\top$ inertia on full $(N-1)\times(N-1)$ tangent Hessians. | `19` rules checked (`1` conservation, `11` AD-Krawczyk, `7` Sylvester PSD) | `valid: true`, max Krawczyk ratio `7.17e-5`, min $O(2)$ dihedral gap `0.0845 rad` ($N=7$), min $\|LDL^\top\text{ pivot}\| \ge 0.0405$ | **23/23 theorems**, `0` axioms, `0 sorry` |
+| **Climate Dynamics** | [`proofs/climate_dynamics/saltzman_maasch_3d_bautin/`](proofs/climate_dynamics/saltzman_maasch_3d_bautin/) | **Saltzman–Maasch 3D Cubic-Feedback Paleoclimate Model** (`arXiv:2508.15206v2`, *IJBC* 36(15) 2630034): First closed-form finite-$q$ 3D Hopf–Bautin surface $s_B^2(q,u)=N(q,u)/D(q,u)$ across $q \in \{1,2,5,10,50\}$, strictly negative 3D Kuznetsov $l_2 < 0$ ($-19.9394$ to $-25.4945 \to -\frac{125}{2\sqrt{6}}$), and exact $3\times 3$ integer Lyapunov stability matrices $P, Q \succ 0$. | `10` rules checked (`1` conservation, `5` 3D AD-Krawczyk, `4` authentic $3\times 3$ Lyapunov PSD) | `valid: true` (65-digit), strict $u_B(q)$ monotonicity, subcritical-to-supercritical $l_1$ sign flip, $l_2 < 0$ | **17/17 theorems**, `0` custom axioms, `0 sorry` |
+| **Quantum Information** | [`proofs/quantum_info/depolarizing_low_noise_thresholds/`](proofs/quantum_info/depolarizing_low_noise_thresholds/) | **Low-Noise Depolarizing Channel Capacity** (`arXiv:2612.27233v1`): Certifies strict threshold hierarchy $0 < q_s < q_c < q_b < q_{\mathrm{hash}} < 1/4$, Theorem III.4 sharp minimal even-weight crossings ($w=1040$ at $q=0.185$, $w=234$ at $q=0.188$), and 5-qubit even-weight $Z$ stabilizer superadditivity witness ($\Delta I_5 \approx 8.76\times 10^{-4}$ at $q=0.1892$, $q_5^* \approx 0.189146$). | `11` rules checked (`3` conservation, `7` AD-Krawczyk, `1` exact Choi–Jamiołkowski PSD) | `valid: true` (65-digit), $\min \frac{d}{dq}(\beta/\lambda^2) \ge 4.35847 > 0$, Stage 1 box cross-checks | **All theorems PASS**, `0` custom axioms, `0 sorry` |
+| **Non-Hermitian Photonics** | [`proofs/photonics/nonhermitian_ep_restoration/`](proofs/photonics/nonhermitian_ep_restoration/) | **Dissipatively Coupled Nonlinear Cavities EP Restoration** (`arXiv:2612.12342v1`): Certifies 6 pairwise-disjoint Krawczyk equilibrium boxes, 3 uniform $3\times 3$ Lyapunov $Q(X) \succ 0$, exact EP Jordan coalescence, Kuznetsov Thm. 3.2 saddle-node ($a_{\mathrm{SN}} \approx +0.04057$), and strictly monotone Petermann blowup ($50.88 < 488.54 < 4805.15$). | `11` rules checked (`2` conservation, `6` AD-Krawczyk, `3` $3\times 3$ Lyapunov PSD) | `valid: true` (60-digit + 2nd-order interval jet AD, `0` float64) | **13/13 theorems** (`11` 0-axiom + `2` EP Jordan), `0 sorry` |
+| **Chemical Reaction Networks (CRNT)** | [`proofs/crnt/crnt_class3_bautin/`](proofs/crnt/crnt_class3_bautin/) | **Class 3 Minimal Zero-One CRN Bautin Bifurcation** (`arXiv:2612.45461`): Certifies codimension-2 generalized Hopf (Bautin) bifurcation with strict sign flip $l_1(h_1^-) < 0 < l_1(h_1^+)$, $\partial l_1/\partial h_1 > 0$, $l_2 \in [-1.95438\times 10^{-4}, -1.95437\times 10^{-4}] < 0$, and transversality $\det J_{\mathrm{transv}} \approx 0.006037 > 0$. | `13` rules checked (`4` conservation, `3` AD-Krawczyk, `6` Sylvester PSD) | `valid: true` (60-digit + interval dual-number AD, `0` float64) | **11/11 theorems** (`10` 0-axiom + `H3` identity), `0 sorry` |
+| **Celestial Mechanics** | [`proofs/celestial_mechanics/coorbital_1plusN_problem14/`](proofs/celestial_mechanics/coorbital_1plusN_problem14/) | **Albouy–Cabral–Santos (2012) Problem 14** (`arXiv:1305.3191`, `arXiv:2610.31036`, `arXiv:1404.5377`): Closes the open reflection-symmetric $N=6,7,8$ coorbital central-configuration gap and certifies $N=7$ spectral inertia: **11 $O(2)$-distinct classes** (`3`/`5`/`3`) with rigorous interval $LDL^\top$ inertia on full $(N-1)\times(N-1)$ tangent Hessians. | `19` rules checked (`1` conservation, `11` AD-Krawczyk, `7` Sylvester PSD) | `valid: true`, max Krawczyk ratio `7.17e-5`, min $O(2)$ dihedral gap `0.0845 rad` ($N=7$), min $\|LDL^\top\text{ pivot}\| \ge 0.0405$ | **23/23 theorems**, `0` axioms, `0 sorry` |
 | **Power Grids** | [`proofs/power_grids/lossy_5bus_pv_powerflow/`](proofs/power_grids/lossy_5bus_pv_powerflow/) | **5-Bus Lossy Heterogeneous $K_5$ PV Power-Flow** (`arXiv:2210.00784v3`, `arXiv:1412.0666v2`): Certifies **10 disjoint equilibria** ($N=5, n=4, b=1.0, g=0.2, P=[0.25,-0.15,0.35,-0.20]$), uniform Lyapunov PSD stability at the synchronous operating point, and exact active power balance. | `12` rules checked (`1` conservation, `10` AD-Krawczyk, `1` Sylvester PSD) | `valid: true`, max Krawczyk ratio `2.34e-6`, min torus separation `1.6245 rad`, uniform Gershgorin PSD margin `>= 1.238e-4` | **5/5 theorems**, `0` axioms, `0 sorry` |
 
 ## Reproducing Verification Locally
@@ -20,22 +24,19 @@ Every proof bundle in this repository passes three independent verification stag
 Each bundle is self-contained with its `.vxl` source, `.witness.v1.json` certificate, `.lean` proof, `independent_verify.py` oracle, `verification_receipt.json`, `prior_art_audit.md`, paper writeup, and `SHA256SUMS.txt`.
 
 ```bash
-# 1. Verify file integrity
-(cd proofs/celestial_mechanics/coorbital_1plusN_problem14 && sha256sum -c SHA256SUMS.txt)
-(cd proofs/power_grids/lossy_5bus_pv_powerflow && sha256sum -c SHA256SUMS.txt)
+# 1. Verify file integrity across all 6 bundles
+sha256sum -c SHA256SUMS.txt
 
-# 2. Run independent 60-digit mpmath.iv interval oracle (requires Python 3 + mpmath)
-python3 proofs/celestial_mechanics/coorbital_1plusN_problem14/independent_verify.py
-python3 proofs/power_grids/lossy_5bus_pv_powerflow/independent_verify.py
+# 2. Run independent 60–65-digit mpmath.iv interval oracles (requires Python 3 + mpmath)
+for f in proofs/*/*/independent_verify.py; do python3 "$f"; done
 
 # 3. Verify Lean 4 proofs (requires Lean 4.33.1, zero external packages)
-lean proofs/celestial_mechanics/coorbital_1plusN_problem14/coorbital_1plusN_problem14.lean
-lean proofs/power_grids/lossy_5bus_pv_powerflow/lossy_5bus_pv_powerflow.lean
+for f in proofs/*/*/*.lean; do lean "$f"; done
 ```
 
 ## Related Repositories
 
-- **Compiler & Kernel:** [`l4rp7/vexil`](https://github.com/l4rp7/vexil) (Zenodo DOI [`10.5281/zenodo.25121139`](https://doi.org/10.5281/zenodo.25121139))
+- **Compiler & Kernel:** [`l4rp7/vexil`](https://github.com/l4rp7/vexil) (`v4.3.0`, Zenodo DOI [`10.5281/zenodo.25121139`](https://doi.org/10.5281/zenodo.25121139))
 - **Formal Mathematics Archive:** [`l4rp7/formal-conjectures-proofs`](https://github.com/l4rp7/formal-conjectures-proofs)
 - **Research Portfolio:** [`l4rp7.github.io`](https://l4rp7.github.io/)
 

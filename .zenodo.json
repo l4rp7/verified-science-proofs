@@ -1,6 +1,6 @@
 {
   "title": "Verified Science Proofs: Triple-Oracle Certified Scientific Discoveries",
-  "description": "Repository of triple-oracle machine-verified scientific results combining Vexil v3.2.1 (vexil-kernel-1.2) interval-AD witnesses, independent 60-digit mpmath.iv interval arithmetic and rigorous interval LDL^T inertia certification, and zero-axiom Lean 4 (v4.33.1) kernel proofs.",
+  "description": "Repository of triple-oracle machine-verified scientific results combining Vexil (vexil-kernel-1.2) interval-AD witnesses, independent 60\u201365-digit mpmath.iv interval arithmetic and spectral/normal-form certification, and standalone Lean 4 (v4.33.1) kernel proofs across Celestial Mechanics, Power Grids, Chemical Reaction Network Theory, Non-Hermitian Photonics, Quantum Information Theory, and Paleoclimate Dynamics.",
   "upload_type": "software",
   "license": "MIT",
   "creators": [
@@ -15,6 +15,12 @@
     "celestial mechanics",
     "Albouy-Cabral-Santos Problem 14",
     "power grids",
+    "chemical reaction networks",
+    "Bautin bifurcation",
+    "non-Hermitian photonics",
+    "quantum information",
+    "paleoclimate dynamics",
+    "Saltzman-Maasch model",
     "Lean 4",
     "Vexil",
     "interval arithmetic"

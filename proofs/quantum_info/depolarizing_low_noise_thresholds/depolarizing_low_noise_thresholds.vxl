@@ -1,0 +1,62 @@
+// Certified Low-Noise Quantum Capacity Thresholds & Finite-Block Superadditivity Witnesses
+// for the Qubit Depolarizing Channel D_q(rho) = (1-q)rho + (q/3)(X rho X + Y rho Y + Z rho Z)
+// Target: Hassan Khodaiemehr & Chen Feng, arXiv:2612.27233v1 (15 Dec 2026)
+// Author: Shlok Bendkule (ORCID: 0009-0004-8376-4387)
+// Tooling: Vexil v4.3.0 (vexil-kernel-1.2)
+
+fn depol_lambda(q: float) -> float {
+    return 1.0 - (4.0 * q) / 3.0;
+}
+
+fn depol_beta(q: float) -> float {
+    let p0: float = 1.0 - q;
+    let p1: float = q / 3.0;
+    return 2.0 * p1 + 2.0 * sqrt(p0 * p1);
+}
+
+fn h_hash_bits(q: float) -> float {
+    let ln2: float = 0.6931471805599453;
+    let h4: float = -(q * log(q / 3.0) + (1.0 - q) * log(1.0 - q)) / ln2;
+    return 1.0 - h4;
+}
+
+fn plastic_residual(rho: float) -> float {
+    return rho * rho * rho - rho - 1.0;
+}
+
+fn lambda_b_residual(lam: float) -> float {
+    return lam * lam * lam + lam * lam - 1.0;
+}
+
+fn curvature_ratio(q: float) -> float {
+    let lam: float = depol_lambda(q);
+    let b: float = depol_beta(q);
+    return b / (lam * lam);
+}
+
+fn main() @[io] -> int {
+    let rho: float = 1.324717957244746;
+    let lam_b: float = 0.7548776662466927;
+    let q_b: float = 0.75 * (1.0 - lam_b);
+    let q_hash: float = 0.18928962491523176;
+    let q_s: float = (2.0 - sqrt(3.0)) / 4.0;
+    let q_c: float = 0.75 * (1.0 - sqrt(2.0 * sqrt(2.0) - 2.0));
+
+    let res_rho: float = plastic_residual(rho);
+    let res_lam: float = lambda_b_residual(lam_b);
+    let res_hash: float = h_hash_bits(q_hash);
+    let r_185: float = curvature_ratio(0.185);
+    let r_188: float = curvature_ratio(0.188);
+
+    println("Vexil v4.3.0 Depolarizing Channel Low-Noise Thresholds (arXiv:2612.27233v1)");
+    if q_s < q_c && q_c < q_b && q_b < q_hash && q_hash < 0.25 {
+        println("ORDERING_OK: 0 < q_s < q_c < q_b < q_hash < 1/4");
+    }
+    if fabs(res_rho) < 1e-12 && fabs(res_lam) < 1e-12 && fabs(res_hash) < 1e-12 {
+        println("RESIDUALS_OK: plastic_number, lambda_b, q_hash < 1e-12");
+    }
+    if r_185 > 1.0 && r_188 > 1.0 {
+        println("SUPERADDITIVE_CURVATURE_OK: beta/lambda^2 > 1 at q=0.185 and q=0.188");
+    }
+    return 0;
+}

@@ -1,0 +1,52 @@
+// Full 3D Cubic Saltzman-Maasch Glacial/Carbon-Cycle Hopf-Bautin Certification
+// Target: Garcia-Rivera, Alvarez-Ramirez & Jardon-Kojakhmetov (2026), arXiv:2508.15206v2
+// Author: Shlok Bendkule (ORCID: 0009-0004-8376-4387)
+
+fn eval_horner5(u: float, c5: float, c4: float, c3: float, c2: float, c1: float, c0: float) -> float {
+    return (((((c5 * u + c4) * u + c3) * u + c2) * u + c1) * u + c0);
+}
+
+fn hopf_r(q: float, u: float) -> float {
+    return (q - u) / (q + 1.0);
+}
+
+fn hopf_p(q: float, u: float) -> float {
+    return (q * q + u) * (u + 1.0) / (q * (q + 1.0));
+}
+
+fn main() @[io] -> int {
+    let u1: float = 0.41844655046531468;
+    let u2: float = 0.55019345502824201;
+    let u5: float = 0.63736504152150579;
+    let u10: float = 0.65779330811142721;
+    let u50: float = 0.66624245855961382;
+    let u_inf: float = 2.0 / 3.0;
+
+    let res1: float = fabs(eval_horner5(u1, 3.0, 66.0, 268.0, 194.0, -47.0, -36.0));
+    let res2: float = fabs(eval_horner5(u2, 2.0, 107.0, 1003.0, 2153.0, 275.0, -980.0));
+    let res5: float = fabs(eval_horner5(u5, 1.0, 238.0, 10012.0, 118438.0, 312403.0, -249860.0));
+    let res10: float = fabs(eval_horner5(u10, 6.0, 5073.0, 773897.0, 34933483.0, 392883233.0, -273772620.0));
+    let res50: float = fabs(eval_horner5(u50, 2.0, 38411.0, 136607099.0, 147932042441.0, 41430356894051.0, -27668367171700.0));
+
+    let r1: float = hopf_r(1.0, u1);
+    let r50: float = hopf_r(50.0, u50);
+    let p1: float = hopf_p(1.0, u1);
+    let p50: float = hopf_p(50.0, u50);
+
+    if (0.0 < u1 && u1 < u2 && u2 < u5 && u5 < u10 && u10 < u50 && u50 < u_inf) {
+        println("MONOTONE_BAUTIN_BRANCH_OK");
+    } else {
+        return 1;
+    }
+    if (res1 < 1.0e-10 && res2 < 1.0e-9 && res5 < 1.0e-7 && res10 < 1.0e-5 && res50 < 1.0e-1) {
+        println("BAUTIN_POLYNOMIAL_RESIDUALS_OK");
+    } else {
+        return 2;
+    }
+    if (r1 > 0.29 && r50 > 0.96 && p1 > 1.0 && p50 > 1.63 && p50 < 1.67) {
+        println("HOPF_MANIFOLD_CONVERGENCE_OK");
+    } else {
+        return 3;
+    }
+    return 0;
+}

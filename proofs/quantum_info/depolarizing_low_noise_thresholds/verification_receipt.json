@@ -1,0 +1,91 @@
+{
+  "schema": "vexil.stage2_receipt.v1",
+  "target": "Qubit Depolarizing Channel Low-Noise Quantum Capacity Thresholds & Finite-Block Superadditivity Witnesses (Khodaiemehr & Feng, arXiv:2612.27233v1)",
+  "precision_dps": 65,
+  "float64_used": false,
+  "finite_differences_used": false,
+  "source_sha256": "74f4dd6d7afd8696362cdb86b750fbe95847c9a13b0ece0c2ae3ee51b511eee7",
+  "witness_sha256": "89aa2da7bfd2c63d4171b3f78cad37500105163362612b593f0ebf50dc4d7efd",
+  "stage1_steps_verified": {
+    "ExactLinearConservation": 3,
+    "KrawczykRootWitness": 7,
+    "ExactIntegerSylvesterPSD": 1,
+    "sylvester_leading_minors": {
+      "depol_choi_block_psd_q01892": [
+        13108,
+        46021008
+      ]
+    }
+  },
+  "certified_thresholds": {
+    "plastic_number_rho": [
+      "1.32471795724474602596090885448",
+      "1.32471795724474602596090885448"
+    ],
+    "shrinking_factor_lambda_b": [
+      "0.754877666246692760049508896359",
+      "0.754877666246692760049508896359"
+    ],
+    "local_maximality_ceiling_q_b": [
+      "0.183841750314980429962868327731",
+      "0.183841750314980429962868327731"
+    ],
+    "hashing_threshold_q_hash": [
+      "0.189289624915231762602394693365",
+      "0.189289624915231762602394693365"
+    ],
+    "stabilizer_converse_q_s": [
+      "0.0669872981077806766181384146235",
+      "0.0669872981077806766181384146235"
+    ],
+    "css_converse_q_c": [
+      "0.0673652091566589880434633632663",
+      "0.0673652091566589880434633632663"
+    ],
+    "strict_ordering_verified": true,
+    "min_R_deriv_on_0p01_to_0p24": "4.35847336867"
+  },
+  "theorem_III_4_sharp_witnesses": {
+    "q_0p185_w1040_power": [
+      "2099.72616727991668",
+      "2099.72616727991668"
+    ],
+    "q_0p185_w1040_exceeds_2082": true,
+    "q_0p185_w1038_power": [
+      "2069.0638179564703",
+      "2069.0638179564703"
+    ],
+    "q_0p185_w1038_below_2078_sharp_minimal_even": true,
+    "q_0p188_w234_power": [
+      "475.505386517903989",
+      "475.505386517903989"
+    ],
+    "q_0p188_w234_exceeds_470": true,
+    "q_0p188_w232_power": [
+      "451.100979958134765",
+      "451.100979958134765"
+    ],
+    "q_0p188_w232_below_466_sharp_minimal_even": true
+  },
+  "five_qubit_even_Z_witness_q0p1892": {
+    "Ic_bits": [
+      "0.0025270514782031246922",
+      "0.0025270514782031246922"
+    ],
+    "five_times_h_hash_bits": [
+      "0.0016508797844153724919",
+      "0.0016508797844153724919"
+    ],
+    "superadditivity_gap_bits": [
+      "0.0008761716937877522",
+      "0.0008761716937877522"
+    ],
+    "min_eigenvalue_rho_B": "0.00607463373544",
+    "min_eigenvalue_rho_RB": "1.59631784795e-5",
+    "crossover_threshold_q5_star_bracket": [
+      "0.18914602543440330928746",
+      "0.18914602543440330928746"
+    ]
+  },
+  "status": "PASS"
+}

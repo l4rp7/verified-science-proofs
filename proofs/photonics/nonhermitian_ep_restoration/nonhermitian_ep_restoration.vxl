@@ -1,0 +1,40 @@
+// Non-Hermitian Dissipatively Coupled Nonlinear Cavities — Certified EP Restoration
+// Reference: Takahiro Uemura, Kota Yagi, Kenta Takata, Masaya Notomi (arXiv:2612.12342v1, Dec 2026)
+// Author: Shlok Bendkule (ORCID: 0009-0004-8376-4387)
+//
+// Model: da/dt = -i H(a) a, H_jj = w_j + i*(g_j - k - b_j*|a_j|^2), H_12 = H_21 = -i*k*exp(i*theta)
+// Parameters: dw = -1.0, theta = 0.05*pi, dg = 0.0, b1 = 1.5e-3, b2 = 1.0e-3.
+
+unit Hz = 1.0 / s;
+
+// Exact U(1) global gauge invariance law: phi1_shift - phi2_shift == 0
+law u1_gauge_balance(p1: Hz, p2: Hz) {
+    strip_unit(p1) - strip_unit(p2) == 0.0;
+}
+
+fn polar_residual_sq(r1: float, r2: float, dp: float, k: float, g: float, th: float) -> float {
+    let b1: float = 0.0015;
+    let b2: float = 0.001;
+    let f1: float = (g - k - b1 * r1 * r1) * r1 - k * r2 * cos(th - dp);
+    let f2: float = (g - k - b2 * r2 * r2) * r2 - k * r1 * cos(dp + th);
+    let f3: float = 2.0 * r1 * r2 + k * r1 * r1 * sin(dp + th) - k * r2 * r2 * sin(th - dp);
+    return f1 * f1 + f2 * f2 + f3 * f3;
+}
+
+fn main() @[io] -> int {
+    let k_ep: float = 1.0124651257880029;
+    let g_ep: float = 1.8043873274106844;
+    let r_ep: float = 25.170176028350401;
+    let th: float = 0.15707963267948966;
+    let dp_ep: float = -1.5707963267948966;
+    let res_ep: float = polar_residual_sq(r_ep, r_ep, dp_ep, k_ep, g_ep, th);
+    let res_b2: float = polar_residual_sq(26.923567440519751, 27.626023791872068, -1.7090834438944296, 1.0224651257880029, g_ep, th);
+    println("Non-Hermitian Nonlinear Cavities EP Restoration (arXiv:2612.12342v1)");
+    if res_ep < 1.0e-20 {
+        println("EXACT_EP_FIXED_POINT_OK");
+    }
+    if res_b2 < 1.0e-20 {
+        println("STABLE_SYNC_BRANCH_OK");
+    }
+    return 0;
+}

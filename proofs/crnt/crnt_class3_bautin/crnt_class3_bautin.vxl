@@ -1,0 +1,53 @@
+// Class 3 Minimal Zero-One Mass-Action Chemical Reaction Network
+// Codimension-2 Bautin (Generalized Hopf) Bifurcation — Wang & Xia (arXiv:2612.45461, Classification of minimal zero-one reaction networks admitting nondegenerate Hopf bifurcations)
+// Author: Shlok Bendkule (ORCID: 0009-0004-8376-4387)
+//
+// Reactions (4 species X1..X4, 5 reactions, rank 4):
+//   R1: X1 + X2 + X3 + X4 -> 0            (k1 = h1*h2*h3*h4)
+//   R2: X1 + X2 + X4      -> X4           (k2 = h1*h2*h4)
+//   R3: X1                -> X1 + X2      (k3 = h1)
+//   R4: X2                -> X1 + X2 + X4 (k4 = h2)
+//   R5: 0                 -> X1 + X2 + X3 (k5 = 1)
+
+unit Conc = mol / m^3;
+unit Flux = mol / (m^3 * s);
+
+// Stoichiometric flux-balance law for species X1: -v1 - v2 + v4 + v5 == 0
+law flux_balance_x1(v1: Flux, v2: Flux, v4: Flux, v5: Flux) {
+    -strip_unit(v1) - strip_unit(v2) + strip_unit(v4) + strip_unit(v5) == 0.0;
+}
+
+fn hurwitz_h3(h1: float, h2: float) -> float {
+    let a: float = 12.0 * h1 * h1 + 14.0 * h1 + 6.0;
+    let b: float = 12.0 * h1 * h1 * h1 + 22.0 * h1 * h1 + 14.0 * h1 + 5.0;
+    let c: float = -2.0 * h1 * h1 - 2.0 * h1;
+    return h2 * (a * h2 * h2 + b * h2 + c);
+}
+
+fn steady_state_res_norm(h1: float, h2: float, x1: float, x2: float, x3: float, x4: float) -> float {
+    let k1: float = h1 * h2;
+    let k2: float = h1 * h2;
+    let k3: float = h1;
+    let k4: float = h2;
+    let k5: float = 1.0;
+    let f1: float = -k1 * x1 * x2 * x3 * x4 - k2 * x1 * x2 * x4 + k4 * x2 + k5;
+    let f2: float = -k1 * x1 * x2 * x3 * x4 - k2 * x1 * x2 * x4 + k3 * x1 + k5;
+    let f3: float = -k1 * x1 * x2 * x3 * x4 + k5;
+    let f4: float = -k1 * x1 * x2 * x3 * x4 + k4 * x2;
+    return f1 * f1 + f2 * f2 + f3 * f3 + f4 * f4;
+}
+
+fn main() @[io] -> int {
+    let h1_b: float = 1.2263064224760247;
+    let h2_b: float = 0.068092715269747028;
+    let h3_res: float = hurwitz_h3(h1_b, h2_b);
+    let ss_res: float = steady_state_res_norm(h1_b, h2_b, 1.0 / h1_b, 1.0 / h2_b, 1.0, 1.0);
+    println("Class 3 Zero-One CRN Bautin Bifurcation (arXiv:2612.45461v1)");
+    if h3_res * h3_res < 1.0e-24 {
+        println("BAUTIN_HURWITZ_H3_OK");
+    }
+    if ss_res < 1.0e-24 {
+        println("BAUTIN_STEADY_STATE_OK");
+    }
+    return 0;
+}

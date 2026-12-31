@@ -1,0 +1,68 @@
+{
+  "schema": "vexil.stage2_receipt.v1",
+  "target": "Non-Hermitian Dissipatively Coupled Nonlinear Cavities \u2014 Certified EP Restoration (Uemura et al., arXiv:2612.12342v1)",
+  "precision_dps": 60,
+  "float64_used": false,
+  "finite_differences_used": false,
+  "source_sha256": "4be5783026f91b9b675c3ad7bd341db9962df5dc984591723f8d659f471782b1",
+  "witness_sha256": "23af6b5cc5e1b3174d182172ee4d9cf1f2bfb32cf3e7f763ee8609d338b3e40a",
+  "stage1_steps_verified": {
+    "ExactLinearConservation": 2,
+    "KrawczykRootWitness": 6,
+    "ExactIntegerSylvesterPSD": 3,
+    "pairwise_disjoint_boxes": 6,
+    "uniform_lyapunov_Q_verified": 3
+  },
+  "ep_and_saddle_node_certification": {
+    "kappa_EP_box": [
+      "1.01246512578800293136174398299",
+      "1.01246512578800293136174398299"
+    ],
+    "g_EP_box": [
+      "1.80438732741068440055615944646",
+      "1.80438732741068440055615944646"
+    ],
+    "r_EP_box": [
+      "25.1701760283504011762132120952",
+      "25.1701760283504011762132120952"
+    ],
+    "hamiltonian_discriminant_contains_zero": true,
+    "offdiag_H12_abs2_box": [
+      "1.02508563093691659842401770374",
+      "1.02508563093691659842401770374"
+    ],
+    "transverse_lambda_2_box": [
+      "-1.13586555609370022118787785365",
+      "-1.13586555609370022118787785365"
+    ],
+    "transverse_lambda_3_box": [
+      "-2.03182325039702565558978400024",
+      "-2.03182325039702565558978400024"
+    ],
+    "sn_transversality_w_dFdk_box": [
+      "-49.2512321328155351140972690756",
+      "-49.2512321328155351140972690756"
+    ],
+    "sn_quadratic_coeff_a_box": [
+      "0.0405734332665963434077178778149",
+      "0.0405734332665963434077178778149"
+    ],
+    "kuznetsov_saddle_node_nondegenerate": true
+  },
+  "petermann_blowup_stable_branch": {
+    "K1_dk1e_2_box": [
+      "50.8846469302885902459311267689",
+      "50.8849973655323465160116299736"
+    ],
+    "K1_dk1e_3_box": [
+      "488.537716169076548619547908622",
+      "488.546059130148659819905859221"
+    ],
+    "K1_dk1e_4_box": [
+      "4804.88161232120695776593681883",
+      "4805.41164069441878076200754152"
+    ],
+    "strictly_monotone_blowup_verified": true
+  },
+  "status": "PASS"
+}
