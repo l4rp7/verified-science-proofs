@@ -19,7 +19,15 @@ Every proof bundle in this repository passes three independent verification stag
 | **Celestial Mechanics** | [`proofs/celestial_mechanics/coorbital_1plusN_problem14/`](proofs/celestial_mechanics/coorbital_1plusN_problem14/) | **Albouy–Cabral–Santos (2012) Problem 14** (`arXiv:1305.3191`, `arXiv:2610.31036`, `arXiv:1404.5377`): Closes the open reflection-symmetric $N=6,7,8$ coorbital central-configuration gap and certifies $N=7$ spectral inertia: **11 $O(2)$-distinct classes** (`3`/`5`/`3`) with rigorous interval $LDL^\top$ inertia on full $(N-1)\times(N-1)$ tangent Hessians. | `19` rules checked (`1` conservation, `11` AD-Krawczyk, `7` Sylvester PSD) | `valid: true`, max Krawczyk ratio `7.17e-5`, min $O(2)$ dihedral gap `0.0845 rad` ($N=7$), min $\|LDL^\top\text{ pivot}\| \ge 0.0405$ | **23/23 theorems**, `0` axioms, `0 sorry` |
 | **Power Grids** | [`proofs/power_grids/lossy_5bus_pv_powerflow/`](proofs/power_grids/lossy_5bus_pv_powerflow/) | **5-Bus Lossy Heterogeneous $K_5$ PV Power-Flow** (`arXiv:2210.00784v3`, `arXiv:1412.0666v2`): Certifies **10 disjoint equilibria** ($N=5, n=4, b=1.0, g=0.2, P=[0.25,-0.15,0.35,-0.20]$), uniform Lyapunov PSD stability at the synchronous operating point, and exact active power balance. | `12` rules checked (`1` conservation, `10` AD-Krawczyk, `1` Sylvester PSD) | `valid: true`, max Krawczyk ratio `2.34e-6`, min torus separation `1.6245 rad`, uniform Gershgorin PSD margin `>= 1.238e-4` | **5/5 theorems**, `0` axioms, `0 sorry` |
 
+## Trusted Computing Base & Rigor Scope
+
+- **Outward-Rounded Interval/Ball Arithmetic (Not Unverified `float64`):** Numerical enclosures in Stage 1 (`vexil-kernel-1.2` Krawczyk checks compiled with `-ffp-contract=off`) and Stage 2 (`mpmath.iv`, 60–65 digits, and `Arb`/`FLINT` where used) track mathematically rigorous real-number intervals with outward-rounded bounds rather than unverified `float64` approximations.
+- **Explicit TCB Trust Levels:** Only the **Lean 4 kernel** (Stage 3, `0 sorry`, `0` custom axioms) is a formally audited proof assistant kernel. The **Rust (`vexil-kernel-1.2`)** and **Python (`mpmath.iv`)** stages are independent cross-checked numerical verifiers that are *not* themselves formally verified in Lean 4.
+- **Independent Solo Work:** This repository and [`l4rp7/vexil`](https://github.com/l4rp7/vexil) are independent solo-authored works by Shlok Bendkule—they are **not** peer-reviewed or externally audited. Third-party reproduction, critique, and issue reports are explicitly invited via [`REPRODUCE.md`](REPRODUCE.md).
+
 ## Reproducing Verification Locally
+
+For exact zero-trust from-scratch commands across all 3 stages—including a **1-character tamper test**—see [`REPRODUCE.md`](REPRODUCE.md).
 
 Each bundle is self-contained with its `.vxl` source, `.witness.v1.json` certificate, `.lean` proof, `independent_verify.py` oracle, `verification_receipt.json`, `prior_art_audit.md`, paper writeup, and `SHA256SUMS.txt`.
 
