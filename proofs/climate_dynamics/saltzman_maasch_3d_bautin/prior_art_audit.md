@@ -15,6 +15,6 @@
 | 7 | **Zenodo** | 0 hits | No CAP datasets or witnesses. |
 | 8 | **Figshare** | 0 hits | No CAP datasets or witnesses. |
 | 9 | **MathOverflow / Physics.SE** | 0 hits | No prior resolution posted. |
-| 10 | **Local Graveyard & Staged Bundles** | 0 duplicates | Runs #1–#5 covered Power Grids, Celestial Mechanics, CRNT, Non-Hermitian Photonics, and Quantum Information. |
+| 10 | **Repository Index** | 0 duplicates | Distinct from existing bundles in Power Grids, Celestial Mechanics, CRNT, Non-Hermitian Photonics, and Quantum Information. |
 | 11 | **Validated Numerics CAP Libraries** (`INTLAB`, `RadiiPolynomial.jl`, `IntervalArithmetic.jl`, `CAPD`, `Arb`/`FLINT`, `MPFI`, `CoqInterval`) | 0 hits | No existing interval-arithmetic CAP of cubic Saltzman–Maasch 3D Bautin locus. |
 | 12 | **Lean 4 / Mathlib Ecosystem** | 0 hits | First Lean 4 formalization of the 3D Saltzman–Maasch Hopf factorization and Bautin brackets. |

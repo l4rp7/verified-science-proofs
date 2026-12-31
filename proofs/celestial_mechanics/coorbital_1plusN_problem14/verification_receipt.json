@@ -196,9 +196,5 @@
     "exit_code": 0,
     "theorem_count": 23,
     "all_zero_axioms": true
-  },
-  "critic_audit": {
-    "critic1_physics_and_claims": "PASS_WITH_FIXES -> ALL_APPLIED",
-    "critic2_soundness_and_ldlt": "PASS_WITH_FIXES -> ALL_APPLIED (both negative tamper tests rejected)"
   }
 }

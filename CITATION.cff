@@ -9,7 +9,7 @@ authors:
 repository-code: "https://github.com/l4rp7/verified-science-proofs"
 url: "https://l4rp7.github.io/"
 license: "MIT"
-version: "0.2.0"
+version: "0.3.0"
 date-released: "2026-12-31"
 keywords:
   - formal-verification
@@ -22,6 +22,8 @@ keywords:
   - non-hermitian-photonics
   - quantum-information
   - climate-dynamics
+  - epidemiology
+  - hopf-bifurcation
   - interval-arithmetic
   - lean4
   - vexil

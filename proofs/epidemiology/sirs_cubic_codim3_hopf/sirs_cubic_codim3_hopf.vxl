@@ -1,0 +1,39 @@
+// Cubic Psychological-Incidence SIRS Model (Wang, Chen, Li, Liu & Li, arXiv:2508.03206v2)
+// Eq. (2.4): dx/dt = x^3*(1 - c*x - c*y)/(1 + a*x + b*x^3) - m*x, dy/dt = x - n*y
+
+fn denom(x: float, a: float, b: float) -> float {
+    return 1.0 + a * x + b * x * x * x;
+}
+
+fn eq_residual(x: float, a: float, b: float, c: float, m: float, n: float) -> float {
+    return (c * (1.0 + 1.0 / n) + m * b) * x * x * x - x * x + m * a * x + m;
+}
+
+fn hopf_trace_num(x: float, a: float, b: float, c: float, m: float, n: float) -> float {
+    return 2.0 * m - n + a * (m - n) * x - (c + b * m + b * n) * x * x * x;
+}
+
+fn bt_det_num(x: float, a: float, m: float) -> float {
+    return x * x - 2.0 * a * m * x - 3.0 * m;
+}
+
+fn main() @[io] -> int {
+    // Example 5.38 (Codimension-3 Hopf: b = 0.02, a = 2.5)
+    let r38: float = eq_residual(1.0872712881, 2.5, 0.02, 0.03002814865, 0.03910685165, 0.03870626393);
+    let t38: float = hopf_trace_num(1.0872712881, 2.5, 0.02, 0.03002814865, 0.03910685165, 0.03870626393);
+    // Example 5.37 (Codimension-2 Bautin: b = 1.0, a = -0.35, n = 0.05)
+    let r37: float = eq_residual(0.4005442404, -0.35, 1.0, 0.09884322911, 0.02926982776, 0.05);
+    // Figure 7 (Codimension-2 Bogdanov-Takens: a = -0.3, b = 0.5, m = 0.4)
+    let rbt: float = eq_residual(0.9819981851, -0.3, 0.5, 0.1253449202, 0.4, 0.3173104771);
+    let dbt: float = bt_det_num(0.9819981851, -0.3, 0.4);
+    let d_pos: float = denom(1.0, 1.0, 1.0);
+    let d_neg: float = denom(1.0, -0.5, 1.0);
+    if (r38 > 1.0e-7 || r38 < -1.0e-7) { return 1; }
+    if (t38 > 1.0e-7 || t38 < -1.0e-7) { return 2; }
+    if (r37 > 1.0e-7 || r37 < -1.0e-7) { return 3; }
+    if (rbt > 1.0e-7 || rbt < -1.0e-7) { return 4; }
+    if (dbt > 1.0e-7 || dbt < -1.0e-7) { return 5; }
+    if (d_pos <= 0.0 || d_neg <= 0.0) { return 6; }
+    println("SIRS_CODIM3_HOPF_BAUTIN_BT_RESIDUALS_OK");
+    return 0;
+}

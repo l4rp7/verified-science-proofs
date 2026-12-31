@@ -8,10 +8,11 @@ Every proof bundle in this repository passes three independent verification stag
 2. **Stage 2 — Independent High-Precision Interval Oracle (`mpmath.iv`, 60–65 digits)**: Standalone Python verifier (`independent_verify.py`) independently checking interval Krawczyk contraction, dual-number / jet AD normal-form coefficients, pairwise orbit/torus separation, Gershgorin uniform PSD margins, and rigorous interval $LDL^\top$ spectral inertia with zero float64 proof leaks.
 3. **Stage 3 — Lean 4 Kernel (`v4.33.1`, 0 custom axioms, 0 `sorry`)**: Standalone zero-dependency Lean 4 modules proving exact integer-scaled conservation laws, Sylvester PSD minor inequalities, Lyapunov matrix identities, and algebraic normal-form identities verified via `#print axioms`.
 
-## Certified Results (6 Domains · 6 Bundles · 76 Kernel Rules)
+## Certified Results (7 Domains · 7 Bundles · 87 Kernel Rules)
 
 | Domain | Problem & Bundle | Key Certified Result | Stage 1 (Vexil) | Stage 2 (60–65-digit `mpmath.iv`) | Stage 3 (Lean 4.33.1) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Epidemiology** | [`proofs/epidemiology/sirs_cubic_codim3_hopf/`](proofs/epidemiology/sirs_cubic_codim3_hopf/) | **Cubic Psychological Saturated-Incidence SIRS Model** (`arXiv:2508.03206v2`, Theorem 5.36, Ex. 5.37–5.38, Fig. 7): Certifies codimension-3 degenerate Hopf ($B_1=B_3=B_5=0$, $B_7 \approx 152.691 > 0$, unfolding $\det > 0$, 3 concentric limit cycles + coexisting saddle $E_1$), codim-2 Bautin ($B_5 \approx 15668.7 > 0$), codim-2 Bogdanov–Takens ($a_{\mathrm{BT}}, b_{\mathrm{BT}} < 0$), global SOS positivity of $D(x)$, and authentic $2\times 2$ integer Lyapunov pairs $P, Q \succ 0$. | `11` rules checked (`2` conservation, `5` AD-Krawczyk, `4` authentic $2\times 2$ Lyapunov PSD) | `valid: true` (65-digit + `IDual` AD, `0` float64), 4D Krawczyk `6.74e-17` | **17/17 theorems**, `0` custom axioms, `0 sorry` |
 | **Climate Dynamics** | [`proofs/climate_dynamics/saltzman_maasch_3d_bautin/`](proofs/climate_dynamics/saltzman_maasch_3d_bautin/) | **Saltzman–Maasch 3D Cubic-Feedback Paleoclimate Model** (`arXiv:2508.15206v2`, *IJBC* 36(15) 2630034): First closed-form finite-$q$ 3D Hopf–Bautin surface $s_B^2(q,u)=N(q,u)/D(q,u)$ across $q \in \{1,2,5,10,50\}$, strictly negative 3D Kuznetsov $l_2 < 0$ ($-19.9394$ to $-25.4945 \to -\frac{125}{2\sqrt{6}}$), and exact $3\times 3$ integer Lyapunov stability matrices $P, Q \succ 0$. | `10` rules checked (`1` conservation, `5` 3D AD-Krawczyk, `4` authentic $3\times 3$ Lyapunov PSD) | `valid: true` (65-digit), strict $u_B(q)$ monotonicity, subcritical-to-supercritical $l_1$ sign flip, $l_2 < 0$ | **17/17 theorems**, `0` custom axioms, `0 sorry` |
 | **Quantum Information** | [`proofs/quantum_info/depolarizing_low_noise_thresholds/`](proofs/quantum_info/depolarizing_low_noise_thresholds/) | **Low-Noise Depolarizing Channel Capacity** (`arXiv:2612.27233v1`): Certifies strict threshold hierarchy $0 < q_s < q_c < q_b < q_{\mathrm{hash}} < 1/4$, Theorem III.4 sharp minimal even-weight crossings ($w=1040$ at $q=0.185$, $w=234$ at $q=0.188$), and 5-qubit even-weight $Z$ stabilizer superadditivity witness ($\Delta I_5 \approx 8.76\times 10^{-4}$ at $q=0.1892$, $q_5^* \approx 0.189146$). | `11` rules checked (`3` conservation, `7` AD-Krawczyk, `1` exact Choi–Jamiołkowski PSD) | `valid: true` (65-digit), $\min \frac{d}{dq}(\beta/\lambda^2) \ge 4.35847 > 0$, Stage 1 box cross-checks | **All theorems PASS**, `0` custom axioms, `0 sorry` |
 | **Non-Hermitian Photonics** | [`proofs/photonics/nonhermitian_ep_restoration/`](proofs/photonics/nonhermitian_ep_restoration/) | **Dissipatively Coupled Nonlinear Cavities EP Restoration** (`arXiv:2612.12342v1`): Certifies 6 pairwise-disjoint Krawczyk equilibrium boxes, 3 uniform $3\times 3$ Lyapunov $Q(X) \succ 0$, exact EP Jordan coalescence, Kuznetsov Thm. 3.2 saddle-node ($a_{\mathrm{SN}} \approx +0.04057$), and strictly monotone Petermann blowup ($50.88 < 488.54 < 4805.15$). | `11` rules checked (`2` conservation, `6` AD-Krawczyk, `3` $3\times 3$ Lyapunov PSD) | `valid: true` (60-digit + 2nd-order interval jet AD, `0` float64) | **13/13 theorems** (`11` 0-axiom + `2` EP Jordan), `0 sorry` |
@@ -32,7 +33,7 @@ For exact zero-trust from-scratch commands across all 3 stages—including a **1
 Each bundle is self-contained with its `.vxl` source, `.witness.v1.json` certificate, `.lean` proof, `independent_verify.py` oracle, `verification_receipt.json`, `prior_art_audit.md`, paper writeup, and `SHA256SUMS.txt`.
 
 ```bash
-# 1. Verify file integrity across all 6 bundles
+# 1. Verify file integrity across all 7 bundles
 sha256sum -c SHA256SUMS.txt
 
 # 2. Run independent 60–65-digit mpmath.iv interval oracles (requires Python 3 + mpmath)
@@ -44,7 +45,7 @@ for f in proofs/*/*/*.lean; do lean "$f"; done
 
 ## Related Repositories
 
-- **Compiler & Kernel:** [`l4rp7/vexil`](https://github.com/l4rp7/vexil) (`v4.3.0`, Zenodo DOI [`10.5281/zenodo.25121139`](https://doi.org/10.5281/zenodo.25121139))
+- **Compiler & Kernel:** [`l4rp7/vexil`](https://github.com/l4rp7/vexil) (`v4.3.1`, Zenodo DOI [`10.5281/zenodo.25121139`](https://doi.org/10.5281/zenodo.25121139))
 - **Formal Mathematics Archive:** [`l4rp7/formal-conjectures-proofs`](https://github.com/l4rp7/formal-conjectures-proofs)
 - **Research Portfolio:** [`l4rp7.github.io`](https://l4rp7.github.io/)
 

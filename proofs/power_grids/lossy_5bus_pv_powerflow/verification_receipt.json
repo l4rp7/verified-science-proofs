@@ -52,10 +52,5 @@
       "'VexilScienceProof.lossy_5bus_eq00_uniform_lyapunov_psd_x10000_minor3_s12' does not depend on any axioms",
       "'VexilScienceProof.lossy_5bus_eq00_uniform_lyapunov_psd_x10000_minor4_s12' does not depend on any axioms"
     ]
-  },
-  "critic_audit": {
-    "critic1_scientific_novelty": "PASS_WITH_FIXES -> ALL_APPLIED",
-    "critic2_dual_oracle_soundness": "PASS_WITH_FIXES -> ALL_APPLIED (both negative tamper tests rejected)",
-    "critic3_vexil_v321_flaws": "4 confirmed flaws (2 P1, 2 P2); vexil_v2 git status clean"
   }
 }

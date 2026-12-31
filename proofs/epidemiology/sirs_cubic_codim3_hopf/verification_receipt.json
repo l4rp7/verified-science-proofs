@@ -1,0 +1,64 @@
+{
+  "schema": "vexil-science-receipt.v1",
+  "slug": "sirs_cubic_codim3_hopf",
+  "domain": "epidemiology",
+  "author": "Shlok Bendkule",
+  "orcid": "0009-0004-8376-4387",
+  "timestamp_utc": "2026-12-31T08:02:52.666949+00:00",
+  "target_paper": {
+    "title": "Multicycle dynamics and high-codimension bifurcations in SIRS epidemic models with cubic psychological saturated incidence",
+    "authors": "Henan Wang, Xu Chen, Wenxuan Li, Suli Liu, Huilai Li",
+    "arxiv": "arXiv:2508.03206v2",
+    "doi": "10.48550/arXiv.2508.03206",
+    "url": "https://arxiv.org/abs/2508.03206"
+  },
+  "vexil_toolchain": {
+    "version": "4.3.0",
+    "commit": "e1c70bb77ff25a9b287a92070b54306f285b76ba",
+    "kernel_schema": "vexil-kernel-1.2",
+    "witness_steps_total": 11,
+    "witness_steps_valid": 11,
+    "authentic_steps_only": true,
+    "wrap_bundle_sha256": "d1609d75dd7d6d545ce110b3f0d6bfd608cf65b7ec834d266e747b08aad2d27a",
+    "paper_export_ok": true
+  },
+  "evidence_4_axis": {
+    "symbolic_algebra": {
+      "status": "PASS",
+      "tool": "Lean 4 v4.33.1",
+      "theorems_proved": 17,
+      "sorry_count": 0,
+      "custom_axioms": 0
+    },
+    "validated_numerics": {
+      "status": "PASS",
+      "tool": "mpmath.iv (65 digits) + IDual forward-mode interval AD",
+      "float64_used": false,
+      "finite_differences_used": false,
+      "ex538_krawczyk_norm": 6.740592389794193e-17,
+      "ex537_krawczyk_norm": 1.5720630419580797e-20,
+      "fig7_krawczyk_norm": 1.828249736133355e-24
+    },
+    "kernel_witness": {
+      "status": "PASS",
+      "witness_sha256": "bc68f84806672cb74dec2df68d508534474d919a1791ce2968895fa18bb4aa1c",
+      "witness_file_sha256": "2178933950287a092c14ceb49c0ea4d5e6ab9847f850c72f0e9ca961e023467a",
+      "source_sha256": "08d7704301e5f7af80852b983661ff4b01082f9f360363dce0c5f4688eba0639"
+    },
+    "prior_art_cleanliness": {
+      "status": "PASS",
+      "sources_checked": 12,
+      "prior_caps_found": 0
+    }
+  },
+  "artifact_sha256": {
+    "sirs_cubic_codim3_hopf.vxl": "08d7704301e5f7af80852b983661ff4b01082f9f360363dce0c5f4688eba0639",
+    "sirs_cubic_codim3_hopf.witness.v1.json": "2178933950287a092c14ceb49c0ea4d5e6ab9847f850c72f0e9ca961e023467a",
+    "independent_verify.py": "d2525b2c256e0f55da1f02569dfbdb2b48c5b6829539e3e8e5e1a8180a88eee2",
+    "sirs_cubic_codim3_hopf.lean": "c1acafe53c3fdaa80a462bb292cc0ae650a1aa6638cd069b68d9b7a844e0ae40",
+    "sirs_cubic_codim3_hopf_paper.md": "f862e5275e00730739be21676413f3676e6784c58973c33bc8a753c6fa5727c0",
+    "prior_art_audit.md": "f5b70eae33abff5d8b36050da2245748b323c1fda5cb24be6b8aeb1ab26ea023",
+    "README.md": "6812ac421fc285aaabb468bfad083e3705c10a548ffef80a4de8e19e2171af44"
+  },
+  "receipt_sha256": "d8a52c8f79052517165c8af711ce8ed2f7a165cd9c26994bbd3240816aba28e8"
+}
