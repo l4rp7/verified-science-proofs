@@ -1,0 +1,84 @@
+// 8D Pedlosky-Samelson Baroclinic Wave Instability Model (arXiv:2612.12065v1)
+// Exact rational-rescaled equations (A_t = A/pi, B_t = B/pi, V_t_j = V_j/pi^2)
+// Author: Shlok Bendkule (ORCID: 0009-0004-8376-4387)
+
+fn a_tilde(j: float) -> float {
+    let q: float = (2.0 * j - 1.0) * (2.0 * j - 1.0);
+    let d1: float = q - 4.0;
+    return (32.0 * q) / (d1 * d1 * (q + 2.0));
+}
+
+fn b_coeff(j: float) -> float {
+    let q: float = (2.0 * j - 1.0) * (2.0 * j - 1.0);
+    return q / (q + 2.0);
+}
+
+fn c_coeff(j: float) -> float {
+    return 2.0 - b_coeff(j);
+}
+
+fn main() -> int {
+    // 1. Verify exact 8D phase-space divergence at gamma = 0.1315
+    let gamma: float = 0.1315;
+    let bsum: float = b_coeff(1.0) + b_coeff(2.0) + b_coeff(3.0) + b_coeff(4.0) + b_coeff(5.0) + b_coeff(6.0);
+    let div_v: float = -gamma * (1.5 + bsum);
+    let div_exact: float = -58725132451.0 / 68726988000.0;
+    let div_err: float = div_v - div_exact;
+    if div_err > 1e-13 || div_err < -1e-13 {
+        return 1;
+    }
+
+    // 2. Verify exact J=6 rescaled equilibrium squared amplitude A_tilde^2 = 1 / S_tilde
+    let s_tilde: float =
+        a_tilde(1.0) * (1.0 + c_coeff(1.0) / b_coeff(1.0)) +
+        a_tilde(2.0) * (1.0 + c_coeff(2.0) / b_coeff(2.0)) +
+        a_tilde(3.0) * (1.0 + c_coeff(3.0) / b_coeff(3.0)) +
+        a_tilde(4.0) * (1.0 + c_coeff(4.0) / b_coeff(4.0)) +
+        a_tilde(5.0) * (1.0 + c_coeff(5.0) / b_coeff(5.0)) +
+        a_tilde(6.0) * (1.0 + c_coeff(6.0) / b_coeff(6.0));
+    let s_exact: float = 20013170048.0 / 2029052025.0;
+    let s_err: float = s_tilde - s_exact;
+    if s_err > 1e-12 || s_err < -1e-12 {
+        return 2;
+    }
+
+    // 3. Verify J=2 unconditional stability sum > 0 (all J >= 2 Hurwitz stable for all gamma > 0)
+    let stab2: float = a_tilde(1.0) * (2.0 * b_coeff(1.0) - 1.0) + a_tilde(2.0) * (2.0 * b_coeff(2.0) - 1.0);
+    let stab2_exact: float = 66496.0 / 245025.0;
+    let stab2_err: float = stab2 - stab2_exact;
+    if stab2 <= 0.0 || stab2_err > 1e-13 || stab2_err < -1e-13 {
+        return 3;
+    }
+
+    // 4. Verify 8D equilibrium residual at E_+^* (gamma = 0.1315)
+    let a_star: float = 0.31841142949345658;
+    let b_star: float = gamma * a_star;
+    let a2: float = a_star * a_star;
+    let v1: float = (c_coeff(1.0) / b_coeff(1.0)) * a2;
+    let v2: float = (c_coeff(2.0) / b_coeff(2.0)) * a2;
+    let v3: float = (c_coeff(3.0) / b_coeff(3.0)) * a2;
+    let v4: float = (c_coeff(4.0) / b_coeff(4.0)) * a2;
+    let v5: float = (c_coeff(5.0) / b_coeff(5.0)) * a2;
+    let v6: float = (c_coeff(6.0) / b_coeff(6.0)) * a2;
+    let f0: float = -gamma * a_star + b_star;
+    let sat: float =
+        a_tilde(1.0) * (a2 + v1) +
+        a_tilde(2.0) * (a2 + v2) +
+        a_tilde(3.0) * (a2 + v3) +
+        a_tilde(4.0) * (a2 + v4) +
+        a_tilde(5.0) * (a2 + v5) +
+        a_tilde(6.0) * (a2 + v6);
+    let f1: float = -0.5 * gamma * b_star + a_star * (1.0 + 0.5 * gamma * gamma - sat);
+    if f0 > 1e-14 || f0 < -1e-14 || f1 > 1e-13 || f1 < -1e-13 {
+        return 4;
+    }
+
+    // 5. Verify J=1 Hopf threshold gamma_H^2 = 2/33
+    let g1_sq: float = 2.0 / 33.0;
+    let rh1: float = (11.0 / 12.0) * g1_sq - 1.0 / 18.0;
+    if rh1 > 1e-15 || rh1 < -1e-15 {
+        return 5;
+    }
+
+    return 0;
+}

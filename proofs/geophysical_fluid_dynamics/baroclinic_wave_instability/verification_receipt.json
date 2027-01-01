@@ -1,0 +1,63 @@
+{
+  "schema": "vexil.science_verification_receipt.v1",
+  "slug": "baroclinic_wave_instability",
+  "domain": "geophysical_fluid_dynamics",
+  "author": "Shlok Bendkule",
+  "orcid": "0009-0004-8376-4387",
+  "timestamp_utc": "2027-01-01T19:29:00Z",
+  "primary_source": {
+    "title": "Testing periodic-orbit theory on a chaotic baroclinic wave",
+    "arxiv": "2612.12065v1",
+    "date": "2026-12-07",
+    "url": "https://arxiv.org/abs/2612.12065",
+    "zenodo_data": "10.5281/zenodo.24952172",
+    "author": "Nicholas B. Tufillaro"
+  },
+  "stage_1_vexil": {
+    "vexil_version": "4.4.4",
+    "vexil_commit": "fe43f235b69969b84cf0dc26d7acc7885e21a538",
+    "kernel_version": "vexil-kernel-1.2",
+    "vexil_check": "PASS (0.35 ms, 0 errors)",
+    "vexil_build_and_run": "PASS (exit 0)",
+    "vexil_kernel_check": "PASS (valid=true, 11/11 rules)",
+    "module_sha256": "078a0441a7516c5a362afd98597aba8ef9d0d2c1ae5bae5192683e9ef6ae312c",
+    "source_sha256": "ec1cd478db7b10ebee22dede8f39a87b655ff5bf88c3301f710b53ce438d7e1c",
+    "witness_sha256": "164731d5e03febf48daae4cdcb163374f59cf9798da9b4b7341f042f5ea3a7fe",
+    "authentic_steps_only": true,
+    "step_counts": {
+      "ExactLinearConservation": 4,
+      "KrawczykRootWitness": 3,
+      "ExactIntegerSylvesterPSD": 4,
+      "total": 11
+    },
+    "max_dimensions_tested": {
+      "krawczyk_dim": 8,
+      "sylvester_dim": 4
+    }
+  },
+  "stage_2_independent_oracle": {
+    "script": "independent_verify.py",
+    "precision": "mpmath.iv mp.dps=65 + exact Fraction + 8x8 interval Cholesky",
+    "status": "PASS (exit 0)"
+  },
+  "stage_3_lean4": {
+    "lean_version": "4.33.1",
+    "file": "baroclinic_wave_instability.lean",
+    "theorems_verified": 15,
+    "sorry_count": 0,
+    "warnings": 0,
+    "axioms": "standard/zero only (propext, Classical.choice, Quot.sound on universal Int theorems; zero axioms on decide theorems)",
+    "status": "PASS (exit 0)"
+  },
+  "wave_3_blind_critique": {
+    "critics_run": 3,
+    "total_subagents_used": 6,
+    "p0_defects": 0,
+    "polish_applied": [
+      "Replaced literal sign check in Lean j6_small_gamma_damping_neg with exact 6-mode common-denominator sum identity",
+      "Explicitly stated gamma->0+ Hurwitz base case in Theorem A of paper to close root-continuity argument",
+      "Cleaned scratch comment on origin_saddle_det_identically_minus_one"
+    ],
+    "negative_tamper_tests": "2/2 PASS fail-closed (4x4 stale hash mismatch + indefinite 4x4 Sylvester matrix)"
+  }
+}

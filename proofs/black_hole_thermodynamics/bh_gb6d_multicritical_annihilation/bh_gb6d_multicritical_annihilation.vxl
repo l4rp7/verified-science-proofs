@@ -1,0 +1,80 @@
+// 6D Gauss-Bonnet-AdS Black Hole Thermodynamic Multicritical Point Annihilation:
+// Universal Scale-Invariant 3->1 Annihilation Law, Global Brouwer Topological Charge
+// Conservation (W = -1), Exact Node-to-Spiral Transition Threshold (alpha_spiral),
+// and Certified Krawczyk & Lyapunov Enclosures
+// Primary Source: B. Hazarika & P. J. Phukon,
+//   "Brouwer Degree of Thermodynamic Multicritical Points in Black Holes",
+//   arXiv:2607.11394v1 (2026), DOI 10.48550/arXiv.2607.11394
+// Author: Shlok Bendkule (ORCID: 0009-0004-8376-4387)
+
+fn crit_n1(u: float, phat: float, q2: float, alpha: float) -> float {
+    let u2: float = u * u;
+    let u3: float = u2 * u;
+    let u4: float = u2 * u2;
+    let u5: float = u4 * u;
+    let a2: float = alpha * alpha;
+    return 180.0 * q2 * alpha + 21.0 * q2 * u - 432.0 * a2 * u2
+        + 2880.0 * alpha * phat * u4 + 108.0 * alpha * u3
+        + 80.0 * phat * u5 - 18.0 * u4;
+}
+
+fn crit_n2(u: float, phat: float, q2: float, alpha: float) -> float {
+    let u2: float = u * u;
+    let u3: float = u2 * u;
+    let u4: float = u2 * u2;
+    let u5: float = u4 * u;
+    let a2: float = alpha * alpha;
+    let a3: float = a2 * alpha;
+    let inner: float = 1080.0 * q2 * a2 + 234.0 * q2 * alpha * u + 14.0 * q2 * u2
+        - 864.0 * a3 * u2 - 5760.0 * a2 * phat * u4 - 216.0 * a2 * u3
+        + 160.0 * alpha * phat * u5 + 72.0 * alpha * u4 - 3.0 * u5;
+    return -3.0 * inner;
+}
+
+fn spiral_p7(x: float) -> float {
+    return ((((((49.0 * x + 1792.0) * x - 4848.0) * x - 1039104.0) * x
+        - 43068672.0) * x - 627720192.0) * x + 8226385920.0) * x - 10749542400.0;
+}
+
+fn main() @[io] -> int {
+    // 1. Scale-invariant 3->1 annihilation point at x_c = 40/7 for alpha = 0.00815 (Eq. 53)
+    let alpha: float = 0.00815;
+    let u_c: float = (40.0 / 7.0) * alpha;
+    let phat_c: float = 189.0 / (64000.0 * alpha);
+    let q2_c: float = (21120.0 / 2401.0) * alpha * alpha * alpha;
+    if (fabs(crit_n1(u_c, phat_c, q2_c, alpha)) > 1.0e-15) { return 1; }
+    if (fabs(crit_n2(u_c, phat_c, q2_c, alpha)) > 1.0e-15) { return 2; }
+
+    // 2. Pre-collision 3-defect benchmark (alpha = 0.00815, q = 0.00205 < q_c)
+    let q2_pre: float = 0.00205 * 0.00205;
+    // CP1 (saddle, w = -1)
+    let u1: float = 0.034665227410509375;
+    let p1: float = 0.38480695128951844;
+    if (fabs(crit_n1(u1, p1, q2_pre, alpha)) > 1.0e-13) { return 3; }
+    if (fabs(crit_n2(u1, p1, q2_pre, alpha)) > 1.0e-13) { return 4; }
+
+    // CP2 (stable node, w = +1)
+    let u2: float = 0.058759685897826174;
+    let p2: float = 0.3684030068837668;
+    if (fabs(crit_n1(u2, p2, q2_pre, alpha)) > 1.0e-13) { return 5; }
+    if (fabs(crit_n2(u2, p2, q2_pre, alpha)) > 1.0e-13) { return 6; }
+
+    // CP3 (saddle, w = -1)
+    let u3: float = 0.11911484356986693;
+    let p3: float = 0.3802908434648881;
+    if (fabs(crit_n1(u3, p3, q2_pre, alpha)) > 1.0e-12) { return 7; }
+    if (fabs(crit_n2(u3, p3, q2_pre, alpha)) > 1.0e-12) { return 8; }
+
+    // 3. Post-collision 1-defect benchmark (alpha = 0.00815, q = 0.0023 > q_c)
+    let q2_post: float = 0.0023 * 0.0023;
+    let u3p: float = 0.1213529480896866;
+    let p3p: float = 0.379663425506366;
+    if (fabs(crit_n1(u3p, p3p, q2_post, alpha)) > 1.0e-12) { return 9; }
+    if (fabs(crit_n2(u3p, p3p, q2_post, alpha)) > 1.0e-12) { return 10; }
+
+    // 4. Exact node-to-spiral critical threshold root x_sp of P_7(x) = 0
+    let x_sp: float = 6.871237105390143;
+    if (fabs(spiral_p7(x_sp)) > 1.0e-2) { return 11; }
+
+    return 0;
+}

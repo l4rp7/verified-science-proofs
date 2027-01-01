@@ -1,0 +1,66 @@
+{
+  "schema": "vexil.science_verification_receipt.v1",
+  "slug": "leslie_gower_additive_allee_codim4",
+  "domain": "mathematical_ecology",
+  "author": "Shlok Bendkule",
+  "orcid": "0009-0004-8376-4387",
+  "timestamp_utc": "2027-01-01T16:25:00Z",
+  "primary_source": {
+    "authors": "X. Wang, K. Wu, L. Zou",
+    "title": "A Degenerate Bifurcation Perspective on High Sensitivity in a Modified Gower-Leslie Model with Additive Allee Effect",
+    "arxiv": "2505.09126v3",
+    "journal": "Journal of Mathematical Biology 93(2):23 (2026)",
+    "doi": "10.1007/s00285-026-02447-6",
+    "pmid": "42501077"
+  },
+  "stage_1_vexil": {
+    "vexil_version": "4.4.4",
+    "vexil_commit": "e7aee93416f96a4099697bb106887708509fddc1",
+    "kernel_version": "vexil-kernel-1.2",
+    "vexil_check": "PASS (0.66 ms, 0 errors)",
+    "vexil_build_and_run": "PASS (exit 0)",
+    "vexil_kernel_check": "PASS (valid=true, 14/14 rules)",
+    "vexil_preprint_check": "PASS (mode=witness_verified, exit 0)",
+    "module_sha256": "9e37343bd6430432677b69ddd6fc54664c8e78f37c25a48de5e6f306491ea16c",
+    "source_sha256": "56330550055948ca90ad79888e8f7b1918a82e8ce7b37b921e54eb674eef74c4",
+    "witness_sha256": "6eddd5d591f19405b35f42633df8a6388c303bd79d718788b91dda55897fa4f1",
+    "authentic_steps_only": true,
+    "step_counts": {
+      "ExactLinearConservation": 3,
+      "KrawczykRootWitness": 5,
+      "ExactIntegerSylvesterPSD": 6,
+      "total": 14
+    },
+    "witness_file_sha256": "6d60f18dd6f35f16a107af1d1e00362fc24ef94e45d800a19b1c4bee1a4c680d"
+  },
+  "stage_2_independent_oracle": {
+    "script": "independent_verify.py",
+    "precision": "mpmath.iv mp.dps=65 + exact Fraction + exact SymPy QQ(gamma)",
+    "status": "PASS (exit 0)",
+    "key_invariants": {
+      "m20_gamma": "-g^3*(g+2)/(2*D(g))",
+      "w31_gamma": "0",
+      "w41_gamma": "-D(g)^3/(8*(g+1)^3*(g+2)^2*(g+4))",
+      "appendixB_ratio_gamma1": "19200/21409"
+    }
+  },
+  "stage_3_lean4": {
+    "lean_version": "4.33.1",
+    "file": "leslie_gower_additive_allee_codim4.lean",
+    "theorems_verified": 15,
+    "sorry_count": 0,
+    "warnings": 0,
+    "axioms": "standard/zero only (propext, Classical.choice, Quot.sound on universal Int theorems; zero axioms on decide theorems)",
+    "status": "PASS (exit 0)"
+  },
+  "wave_3_blind_critique": {
+    "critics_run": 3,
+    "total_subagents_used": 6,
+    "p0_fixes_applied": [
+      "Annotated rem1a_exact_weak_focus explicitly over Int (eliminated Nat truncated subtraction) with exact det(500*J)=11550>0 check",
+      "Updated Fig. 8 focus midpoint in .vxl to exact 16-digit float64 root 0.0763589782720356 so native binary exits 0",
+      "Harmonized KrawczykRootWitness label and witness_sha256 vs witness_file_sha256 in receipt"
+    ],
+    "negative_tamper_tests": "2/2 PASS fail-closed (stale hash mismatch + indefinite Sylvester matrix)"
+  }
+}

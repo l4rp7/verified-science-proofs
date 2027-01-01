@@ -1,0 +1,59 @@
+{
+  "schema": "vexil.science_verification_receipt.v1",
+  "slug": "bec_lhy_josephson_dimer",
+  "domain": "condensed_matter",
+  "author": "Shlok Bendkule",
+  "orcid": "0009-0004-8376-4387",
+  "primary_source": {
+    "title": "Josephson Dynamics of 2D Bose-Einstein Condensates in Dual-Core Trap: Homogeneous, Droplet-Droplet, and Vortex-Vortex Regimes",
+    "authors": [
+      "S. R. Otajonov",
+      "F. Kh. Abdullaev"
+    ],
+    "arxiv": "2602.05001v2",
+    "section": "Section III (Eqs. 4-5, 12-14)"
+  },
+  "verified_at_utc": "2027-01-01T11:19:10Z",
+  "evidence_axes": {
+    "stage1_vexil_kernel": {
+      "vexil_version": "4.4.3",
+      "vexil_commit": "bd366924a55cc7a9ed5bca60e21009a66a91624f",
+      "kernel": "vexil-kernel-1.2",
+      "valid": true,
+      "rules_checked": 13,
+      "witness_sha256": "46185cf9fd2d0ced7052b53de21f8a13961407b9466bb2ad249f43f7d2bc1dd0",
+      "module_sha256": "8d30fc5fdb6a7229953a84b08e6a56a1a21a30574c9acc0c1fb4de87db325811",
+      "source_sha256": "9ddb8063ce3e1538510312ef894fc69e4e8759e1068f11d63e1f44a63414e04d",
+      "native_binary_exit": 0
+    },
+    "stage2_independent_oracle": {
+      "engine": "Python mpmath.iv (65 dps) + IDual AD + exact fractions.Fraction",
+      "status": "PASS",
+      "saddle_node_Ns_enclosure": [
+        0.8762016256266542,
+        0.8762016309217887
+      ],
+      "saddle_node_Zs_enclosure": [
+        0.8158208533365355,
+        0.8158208553365355
+      ],
+      "saddle_node_krawczyk_norm_inf": 3.17e-07
+    },
+    "stage3_lean4_formal": {
+      "lean_version": "v4.33.1",
+      "imports": 0,
+      "theorems_proved": 15,
+      "sorry_count": 0,
+      "custom_axioms": 0,
+      "status": "PASS"
+    },
+    "stage4_authentic_steps_audit": {
+      "synthetic_proxy_matrices": 0,
+      "rounded_float_conservation_steps": 0,
+      "exact_linear_conservation_steps": 3,
+      "krawczyk_root_witness_steps": 7,
+      "exact_integer_sylvester_psd_steps": 3
+    }
+  },
+  "receipt_sha256": "08a68804b833e9a26b47d60b14a569dd74589ed5f89b7b04bb72e838bf8b1dcc"
+}

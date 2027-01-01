@@ -1,0 +1,73 @@
+// Run #15: Modified Leslie-Gower Predator-Prey Model with Additive Allee Effect
+// Primary Source: X. Wang, K. Wu, L. Zou, arXiv:2505.09126v3 / J. Math. Biol. 93:23 (2026)
+// Author: Shlok Bendkule (ORCID: 0009-0004-8376-4387)
+// Verified with Vexil v4.4.4 (vexil-kernel-1.2) + 65-dps mpmath.iv + Pure Lean 4.33.1
+
+fn poly_p(x: float, y: float, a: float, b: float, g: float, e: float) -> float {
+    return (1.0 - x) * (x + a) - g * y * (x + a) - b;
+}
+
+fn poly_q(x: float, y: float, e: float) -> float {
+    return x + e - y;
+}
+
+fn codim4_D(g: float) -> float {
+    return 4.0 * g * g * g + 19.0 * g * g + 20.0 * g + 4.0;
+}
+
+fn codim4_w41(g: float) -> float {
+    let d: float = codim4_D(g);
+    return -(d * d * d) / (8.0 * (g + 1.0) * (g + 1.0) * (g + 1.0) * (g + 2.0) * (g + 2.0) * (g + 4.0));
+}
+
+fn main() -> int {
+    // Verify exact codimension-4 invariant w41(gamma) < 0 at gamma = 1
+    let g1: float = 1.0;
+    let d1: float = codim4_D(g1);
+    let w41_1: float = codim4_w41(g1);
+    if d1 < 46.999999 || d1 > 47.000001 {
+        return 1;
+    }
+    if w41_1 > -36.049 || w41_1 < -36.050 {
+        return 2;
+    }
+
+    // Verify Figure 6 stable focus E2* residual
+    let a6: float = 49.0 / 361.0;
+    let b6: float = 12250.0 / 130321.0;
+    let g6: float = 1.5;
+    let e6: float = 886029.0 / 3610000.0;
+    let x6: float = 0.0698192863661347;
+    let y6: float = 0.3152566824879962;
+    let r6p: float = poly_p(x6, y6, a6, b6, g6, e6);
+    let r6q: float = poly_q(x6, y6, e6);
+    if r6p > 1e-12 || r6p < -1e-12 || r6q > 1e-12 || r6q < -1e-12 {
+        return 3;
+    }
+
+    // Verify Remark 1a exact weak focus E2* = (0.1, 0.12)
+    let ar: float = 8.0 / 625.0;
+    let br: float = 19881.0 / 781250.0;
+    let gr: float = 281.0 / 50.0;
+    let er: float = 1.0 / 50.0;
+    let rrp: float = poly_p(0.1, 0.12, ar, br, gr, er);
+    let rrq: float = poly_q(0.1, 0.12, er);
+    if rrp > 1e-14 || rrp < -1e-14 || rrq > 1e-14 || rrq < -1e-14 {
+        return 4;
+    }
+
+    // Verify Figure 8 weakly attracting focus E2* residual
+    let a8: float = 19.0 / 1000.0;
+    let b8: float = 21.0 / 1000.0;
+    let g8: float = 73.0 / 10.0;
+    let e8: float = 1.0 / 50.0;
+    let x8: float = 0.0763589782720356;
+    let y8: float = 0.0963589782720356;
+    let r8p: float = poly_p(x8, y8, a8, b8, g8, e8);
+    let r8q: float = poly_q(x8, y8, e8);
+    if r8p > 1e-12 || r8p < -1e-12 || r8q > 1e-12 || r8q < -1e-12 {
+        return 5;
+    }
+
+    return 0;
+}

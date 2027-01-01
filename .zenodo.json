@@ -1,7 +1,7 @@
 {
-  "version": "0.6.0",
+  "version": "0.7.0",
   "title": "Verified Science Proofs: Triple-Oracle Certified Scientific Discoveries",
-  "description": "Repository of triple-oracle machine-verified scientific results combining Vexil (vexil-kernel-1.2) interval-AD witnesses, independent 60\u201365-digit mpmath.iv interval arithmetic and spectral/normal-form certification, and standalone Lean 4 (v4.33.1) kernel proofs across Active Matter Patterns, Computational Neuroscience, Mechanical Metamaterials, Quantum Optics, Nonlinear Control, Epidemiology, Paleoclimate Dynamics, Quantum Information Theory, Non-Hermitian Photonics, Chemical Reaction Network Theory, Celestial Mechanics, and Power Grids.",
+  "description": "Repository of triple-oracle machine-verified scientific results combining Vexil (vexil-kernel-1.2) interval-AD witnesses, independent 60\u201365-digit mpmath.iv interval arithmetic and spectral/normal-form certification, and standalone Lean 4 (v4.33.1) kernel proofs across Geophysical Fluid Dynamics, Mathematical Ecology, Condensed Matter, Black Hole Thermodynamics, Active Matter Patterns, Computational Neuroscience, Mechanical Metamaterials, Quantum Optics, Nonlinear Control, Epidemiology, Paleoclimate Dynamics, Quantum Information Theory, Non-Hermitian Photonics, Chemical Reaction Network Theory, Celestial Mechanics, and Power Grids.",
   "upload_type": "software",
   "license": "MIT",
   "creators": [
@@ -39,7 +39,15 @@
     "FitzHugh-Nagumo",
     "mechanical metamaterials",
     "odd elasticity",
-    "critical exceptional point"
+    "critical exceptional point",
+    "geophysical fluid dynamics",
+    "baroclinic instability",
+    "mathematical ecology",
+    "Leslie-Gower model",
+    "condensed matter",
+    "Bose-Einstein condensate",
+    "black hole thermodynamics",
+    "Gauss-Bonnet AdS"
   ],
   "related_identifiers": [
     {

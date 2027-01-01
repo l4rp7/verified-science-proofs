@@ -1,0 +1,730 @@
+{
+  "schema": "vexil.proof_witness.v1",
+  "title": "Modified Leslie-Gower Predator-Prey Model with Additive Allee Effect: Exact Codimension-4 Cusp Invariant Correction, Global Nondegeneracy, and Multi-Limit-Cycle Stability",
+  "module_sha256": "9e37343bd6430432677b69ddd6fc54664c8e78f37c25a48de5e6f306491ea16c",
+  "source_sha256": "56330550055948ca90ad79888e8f7b1918a82e8ce7b37b921e54eb674eef74c4",
+  "axioms": [
+    "ieee754_round_nearest_even",
+    "taylor_remainder_bound"
+  ],
+  "steps": [
+    {
+      "id": "codim4_one_minus_gamma_eta0_gamma1_exact",
+      "rule": "ExactLinearConservation",
+      "name": "codim4_one_minus_gamma_eta0_gamma1_exact",
+      "coeffs": [
+        "1",
+        "-1",
+        "-1"
+      ],
+      "qty": [
+        "47",
+        "17",
+        "30"
+      ]
+    },
+    {
+      "id": "codim4_d11_zero_gamma1_exact",
+      "rule": "ExactLinearConservation",
+      "name": "codim4_d11_zero_gamma1_exact",
+      "coeffs": [
+        "10",
+        "-3"
+      ],
+      "qty": [
+        "9",
+        "30"
+      ]
+    },
+    {
+      "id": "rem1a_exact_hopf_trace_zero",
+      "rule": "ExactLinearConservation",
+      "name": "rem1a_exact_hopf_trace_zero",
+      "coeffs": [
+        "1",
+        "-1"
+      ],
+      "qty": [
+        "19881",
+        "19881"
+      ]
+    },
+    {
+      "id": "krawczyk_fig6_saddle_2d",
+      "rule": "KrawczykRootWitness",
+      "n": 2,
+      "X": [
+        [
+          0.04718420292931588,
+          0.04718420492931588
+        ],
+        [
+          0.2926215990511995,
+          0.29262160105119955
+        ]
+      ],
+      "m": [
+        0.04718420392931588,
+        0.2926216000511995
+      ],
+      "Y": [
+        [
+          17.67168292639992,
+          -4.848710661087326
+        ],
+        [
+          17.67168292639992,
+          -5.848710661087326
+        ]
+      ],
+      "f_m_dags": [
+        [
+          {
+            "op": "arg",
+            "i": 0
+          },
+          {
+            "op": "arg",
+            "i": 1
+          },
+          {
+            "op": "const",
+            "v": 1.0
+          },
+          {
+            "op": "sub",
+            "a": 2,
+            "b": 0
+          },
+          {
+            "op": "const",
+            "v": 0.13573407202216067
+          },
+          {
+            "op": "add",
+            "a": 0,
+            "b": 4
+          },
+          {
+            "op": "mul",
+            "a": 3,
+            "b": 5
+          },
+          {
+            "op": "const",
+            "v": 1.5
+          },
+          {
+            "op": "mul",
+            "a": 7,
+            "b": 1
+          },
+          {
+            "op": "mul",
+            "a": 8,
+            "b": 5
+          },
+          {
+            "op": "sub",
+            "a": 6,
+            "b": 9
+          },
+          {
+            "op": "const",
+            "v": 0.09399866483529132
+          },
+          {
+            "op": "sub",
+            "a": 10,
+            "b": 11
+          }
+        ],
+        [
+          {
+            "op": "arg",
+            "i": 0
+          },
+          {
+            "op": "arg",
+            "i": 1
+          },
+          {
+            "op": "const",
+            "v": 0.24543739612188364
+          },
+          {
+            "op": "add",
+            "a": 0,
+            "b": 2
+          },
+          {
+            "op": "sub",
+            "a": 3,
+            "b": 1
+          }
+        ]
+      ]
+    },
+    {
+      "id": "krawczyk_fig6_focus_2d",
+      "rule": "KrawczykRootWitness",
+      "n": 2,
+      "X": [
+        [
+          0.06981928537539325,
+          0.06981928737539325
+        ],
+        [
+          0.31525668149727687,
+          0.3152566834972769
+        ]
+      ],
+      "m": [
+        0.06981928637539325,
+        0.3152566824972769
+      ],
+      "Y": [
+        [
+          -17.67168292639992,
+          5.4487106610873255
+        ],
+        [
+          -17.67168292639992,
+          4.4487106610873255
+        ]
+      ],
+      "f_m_dags": [
+        [
+          {
+            "op": "arg",
+            "i": 0
+          },
+          {
+            "op": "arg",
+            "i": 1
+          },
+          {
+            "op": "const",
+            "v": 1.0
+          },
+          {
+            "op": "sub",
+            "a": 2,
+            "b": 0
+          },
+          {
+            "op": "const",
+            "v": 0.13573407202216067
+          },
+          {
+            "op": "add",
+            "a": 0,
+            "b": 4
+          },
+          {
+            "op": "mul",
+            "a": 3,
+            "b": 5
+          },
+          {
+            "op": "const",
+            "v": 1.5
+          },
+          {
+            "op": "mul",
+            "a": 7,
+            "b": 1
+          },
+          {
+            "op": "mul",
+            "a": 8,
+            "b": 5
+          },
+          {
+            "op": "sub",
+            "a": 6,
+            "b": 9
+          },
+          {
+            "op": "const",
+            "v": 0.09399866483529132
+          },
+          {
+            "op": "sub",
+            "a": 10,
+            "b": 11
+          }
+        ],
+        [
+          {
+            "op": "arg",
+            "i": 0
+          },
+          {
+            "op": "arg",
+            "i": 1
+          },
+          {
+            "op": "const",
+            "v": 0.24543739612188364
+          },
+          {
+            "op": "add",
+            "a": 0,
+            "b": 2
+          },
+          {
+            "op": "sub",
+            "a": 3,
+            "b": 1
+          }
+        ]
+      ]
+    },
+    {
+      "id": "krawczyk_rem1a_saddle_2d",
+      "rule": "KrawczykRootWitness",
+      "n": 2,
+      "X": [
+        [
+          0.021278548848942598,
+          0.021278550848942597
+        ],
+        [
+          0.0412785488489426,
+          0.0412785508489426
+        ]
+      ],
+      "m": [
+        0.021278549848942598,
+        0.0412785498489426
+      ],
+      "Y": [
+        [
+          1.9188848976083017,
+          -0.36750761826290523
+        ],
+        [
+          1.9188848976083017,
+          -1.3675076182629051
+        ]
+      ],
+      "f_m_dags": [
+        [
+          {
+            "op": "arg",
+            "i": 0
+          },
+          {
+            "op": "arg",
+            "i": 1
+          },
+          {
+            "op": "const",
+            "v": 1.0
+          },
+          {
+            "op": "sub",
+            "a": 2,
+            "b": 0
+          },
+          {
+            "op": "const",
+            "v": 0.0128
+          },
+          {
+            "op": "add",
+            "a": 0,
+            "b": 4
+          },
+          {
+            "op": "mul",
+            "a": 3,
+            "b": 5
+          },
+          {
+            "op": "const",
+            "v": 5.62
+          },
+          {
+            "op": "mul",
+            "a": 7,
+            "b": 1
+          },
+          {
+            "op": "mul",
+            "a": 8,
+            "b": 5
+          },
+          {
+            "op": "sub",
+            "a": 6,
+            "b": 9
+          },
+          {
+            "op": "const",
+            "v": 0.02544768
+          },
+          {
+            "op": "sub",
+            "a": 10,
+            "b": 11
+          }
+        ],
+        [
+          {
+            "op": "arg",
+            "i": 0
+          },
+          {
+            "op": "arg",
+            "i": 1
+          },
+          {
+            "op": "const",
+            "v": 0.02
+          },
+          {
+            "op": "add",
+            "a": 0,
+            "b": 2
+          },
+          {
+            "op": "sub",
+            "a": 3,
+            "b": 1
+          }
+        ]
+      ]
+    },
+    {
+      "id": "krawczyk_fig8_saddle_2d",
+      "rule": "KrawczykRootWitness",
+      "n": 2,
+      "X": [
+        [
+          0.007532586993024662,
+          0.007532588993024662
+        ],
+        [
+          0.027532586993024664,
+          0.027532588993024663
+        ]
+      ],
+      "m": [
+        0.007532587993024662,
+        0.027532587993024663
+      ],
+      "Y": [
+        [
+          1.7505193461756365,
+          -0.33905440267704867
+        ],
+        [
+          1.7505193461756365,
+          -1.3390544026770486
+        ]
+      ],
+      "f_m_dags": [
+        [
+          {
+            "op": "arg",
+            "i": 0
+          },
+          {
+            "op": "arg",
+            "i": 1
+          },
+          {
+            "op": "const",
+            "v": 1.0
+          },
+          {
+            "op": "sub",
+            "a": 2,
+            "b": 0
+          },
+          {
+            "op": "const",
+            "v": 0.019
+          },
+          {
+            "op": "add",
+            "a": 0,
+            "b": 4
+          },
+          {
+            "op": "mul",
+            "a": 3,
+            "b": 5
+          },
+          {
+            "op": "const",
+            "v": 7.3
+          },
+          {
+            "op": "mul",
+            "a": 7,
+            "b": 1
+          },
+          {
+            "op": "mul",
+            "a": 8,
+            "b": 5
+          },
+          {
+            "op": "sub",
+            "a": 6,
+            "b": 9
+          },
+          {
+            "op": "const",
+            "v": 0.021
+          },
+          {
+            "op": "sub",
+            "a": 10,
+            "b": 11
+          }
+        ],
+        [
+          {
+            "op": "arg",
+            "i": 0
+          },
+          {
+            "op": "arg",
+            "i": 1
+          },
+          {
+            "op": "const",
+            "v": 0.02
+          },
+          {
+            "op": "add",
+            "a": 0,
+            "b": 2
+          },
+          {
+            "op": "sub",
+            "a": 3,
+            "b": 1
+          }
+        ]
+      ]
+    },
+    {
+      "id": "krawczyk_fig8_focus_2d",
+      "rule": "KrawczykRootWitness",
+      "n": 2,
+      "X": [
+        [
+          0.07635897727203558,
+          0.07635897927203558
+        ],
+        [
+          0.09635897727203557,
+          0.09635897927203557
+        ]
+      ],
+      "m": [
+        0.07635897827203558,
+        0.09635897827203557
+      ],
+      "Y": [
+        [
+          -1.7505193461756363,
+          1.2185724749662052
+        ],
+        [
+          -1.7505193461756363,
+          0.21857247496620524
+        ]
+      ],
+      "f_m_dags": [
+        [
+          {
+            "op": "arg",
+            "i": 0
+          },
+          {
+            "op": "arg",
+            "i": 1
+          },
+          {
+            "op": "const",
+            "v": 1.0
+          },
+          {
+            "op": "sub",
+            "a": 2,
+            "b": 0
+          },
+          {
+            "op": "const",
+            "v": 0.019
+          },
+          {
+            "op": "add",
+            "a": 0,
+            "b": 4
+          },
+          {
+            "op": "mul",
+            "a": 3,
+            "b": 5
+          },
+          {
+            "op": "const",
+            "v": 7.3
+          },
+          {
+            "op": "mul",
+            "a": 7,
+            "b": 1
+          },
+          {
+            "op": "mul",
+            "a": 8,
+            "b": 5
+          },
+          {
+            "op": "sub",
+            "a": 6,
+            "b": 9
+          },
+          {
+            "op": "const",
+            "v": 0.021
+          },
+          {
+            "op": "sub",
+            "a": 10,
+            "b": 11
+          }
+        ],
+        [
+          {
+            "op": "arg",
+            "i": 0
+          },
+          {
+            "op": "arg",
+            "i": 1
+          },
+          {
+            "op": "const",
+            "v": 0.02
+          },
+          {
+            "op": "add",
+            "a": 0,
+            "b": 2
+          },
+          {
+            "op": "sub",
+            "a": 3,
+            "b": 1
+          }
+        ]
+      ]
+    },
+    {
+      "id": "lyap_A_post_hopf_P",
+      "rule": "ExactIntegerSylvesterPSD",
+      "name": "lyap_A_post_hopf_P",
+      "n": 2,
+      "M": [
+        [
+          "18755",
+          "-18205"
+        ],
+        [
+          "-18205",
+          "94166"
+        ]
+      ]
+    },
+    {
+      "id": "lyap_A_post_hopf_Q",
+      "rule": "ExactIntegerSylvesterPSD",
+      "name": "lyap_A_post_hopf_Q",
+      "n": 2,
+      "M": [
+        [
+          "127050",
+          "0"
+        ],
+        [
+          "0",
+          "127050"
+        ]
+      ]
+    },
+    {
+      "id": "lyap_B_codim4_unfolding_P",
+      "rule": "ExactIntegerSylvesterPSD",
+      "name": "lyap_B_codim4_unfolding_P",
+      "n": 2,
+      "M": [
+        [
+          "23427",
+          "-14111"
+        ],
+        [
+          "-14111",
+          "16423"
+        ]
+      ]
+    },
+    {
+      "id": "lyap_B_codim4_unfolding_Q",
+      "rule": "ExactIntegerSylvesterPSD",
+      "name": "lyap_B_codim4_unfolding_Q",
+      "n": 2,
+      "M": [
+        [
+          "633488",
+          "0"
+        ],
+        [
+          "0",
+          "633488"
+        ]
+      ]
+    },
+    {
+      "id": "lyap_C_alpha_eq_beta_P",
+      "rule": "ExactIntegerSylvesterPSD",
+      "name": "lyap_C_alpha_eq_beta_P",
+      "n": 2,
+      "M": [
+        [
+          "784",
+          "-240"
+        ],
+        [
+          "-240",
+          "529"
+        ]
+      ]
+    },
+    {
+      "id": "lyap_C_alpha_eq_beta_Q",
+      "rule": "ExactIntegerSylvesterPSD",
+      "name": "lyap_C_alpha_eq_beta_Q",
+      "n": 2,
+      "M": [
+        [
+          "9248",
+          "0"
+        ],
+        [
+          "0",
+          "9248"
+        ]
+      ]
+    }
+  ],
+  "witness_sha256": "6eddd5d591f19405b35f42633df8a6388c303bd79d718788b91dda55897fa4f1"
+}

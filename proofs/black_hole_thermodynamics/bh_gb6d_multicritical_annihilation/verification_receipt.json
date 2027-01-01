@@ -1,0 +1,59 @@
+{
+  "schema": "vexil.science_verification_receipt.v1",
+  "slug": "bh_gb6d_multicritical_annihilation",
+  "domain": "black_hole_thermodynamics",
+  "author": "Shlok Bendkule",
+  "orcid": "0009-0004-8376-4387",
+  "primary_source": {
+    "title": "Brouwer Degree of Thermodynamic Multicritical Points in Black Holes",
+    "authors": [
+      "Bidyut Hazarika",
+      "Prabwal Jyoti Phukon"
+    ],
+    "arxiv": "2607.11394v1",
+    "doi": "10.48550/arXiv.2607.11394",
+    "section": "Section 5 (Eqs. 43-57, Table 1, Figs. 5-6)"
+  },
+  "verified_at_utc": "2027-01-01T07:40:36Z",
+  "evidence_axes": {
+    "stage1_vexil_kernel": {
+      "vexil_version": "4.4.3",
+      "kernel": "vexil-kernel-1.2",
+      "valid": true,
+      "rules_checked": 12,
+      "witness_sha256": "bd9d41f766cfc32bb564547ec15207010987cfff02b7381b10634ccd83a1449c",
+      "module_sha256": "d32f7f2982833039922cfbe7067551038f09bd04d21bd98065a378b607890c18",
+      "source_sha256": "3289e5a58cef3621e63b6e642a2d8d18d3c1bdbb18a0f572bbd5a84befb45e65",
+      "native_binary_exit": 0
+    },
+    "stage2_independent_oracle": {
+      "engine": "Python mpmath.iv (65 dps) + IDual AD + exact fractions.Fraction",
+      "status": "PASS",
+      "krawczyk_contractions_max_norm_inf": 1.754e-05,
+      "alpha_spiral_enclosure": [
+        0.007816202018622521,
+        0.007816202051345466
+      ],
+      "exact_lyapunov_denominators": {
+        "spiral_7_1024": 571669617267,
+        "node_7_841": 19712745423
+      }
+    },
+    "stage3_lean4_formal": {
+      "lean_version": "v4.33.1",
+      "imports": 0,
+      "theorems_proved": 12,
+      "sorry_count": 0,
+      "custom_axioms": 0,
+      "status": "PASS"
+    },
+    "stage4_authentic_steps_audit": {
+      "synthetic_proxy_matrices": 0,
+      "rounded_float_conservation_steps": 0,
+      "exact_linear_conservation_steps": 3,
+      "krawczyk_root_witness_steps": 5,
+      "exact_integer_sylvester_psd_steps": 4
+    }
+  },
+  "receipt_sha256": "2b96c2ece482c793ec76c30749df18663a77214238af21781b1eeaeb9bdcf1da"
+}

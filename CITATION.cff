@@ -9,8 +9,8 @@ authors:
 repository-code: "https://github.com/l4rp7/verified-science-proofs"
 url: "https://l4rp7.github.io/"
 license: "MIT"
-version: "0.6.0"
-date-released: "2027-01-01"
+version: "0.7.0"
+date-released: "2027-01-02"
 keywords:
   - formal-verification
   - computer-assisted-proof
@@ -36,4 +36,11 @@ keywords:
   - active-matter
   - swift-hohenberg
   - lean4
+  - black-hole-thermodynamics
+  - condensed-matter
+  - bose-einstein-condensate
+  - mathematical-ecology
+  - leslie-gower
+  - geophysical-fluid-dynamics
+  - baroclinic-instability
   - vexil

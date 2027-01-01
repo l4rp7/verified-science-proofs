@@ -1,0 +1,77 @@
+// 2D Bose-Einstein Condensate LHY Josephson Dimer:
+// Exact Fold-of-Pitchfork Boundary (kappa_max = 16 q^3 / (243 g^2)),
+// Exact Codimension-2 Tricritical Point (kappa_TC = 64 q^3 / (2197 g^2)),
+// Universal pi-Phase Supercriticality, Certified Saddle-Node Correction (N_s),
+// and Authentic Hamiltonian Hessian Stability Enclosures
+// Primary Source: S. R. Otajonov & F. Kh. Abdullaev,
+//   "Josephson Dynamics of 2D Bose-Einstein Condensates in Dual-Core Trap:
+//    Homogeneous, Droplet-Droplet, and Vortex-Vortex Regimes",
+//   arXiv:2602.05001v2 (2026), Sec. III (Eqs. 4-5, 12-14)
+// Author: Shlok Bendkule (ORCID: 0009-0004-8376-4387)
+
+fn pitchfork_cubic(x: float, q: float, g: float, kappa: float, sigma: float) -> float {
+    return 3.0 * g * x * x * x - 2.0 * q * x * x + 2.0 * kappa * sigma;
+}
+
+fn eq4_cleared(x: float, z: float, q: float, g: float, kappa: float, sigma: float) -> float {
+    let s1: float = sqrt(1.0 + z);
+    let s2: float = sqrt(1.0 - z);
+    let sq: float = s1 * s2;
+    let x2: float = x * x;
+    let x3: float = x2 * x;
+    return -2.0 * kappa * sigma * z
+        + sq * (2.0 * q * x2 * z - g * x3 * (s1 * (1.0 + z) - s2 * (1.0 - z)));
+}
+
+fn eq4_dz_cleared(x: float, z: float, q: float, g: float, kappa: float, sigma: float) -> float {
+    let s1: float = sqrt(1.0 + z);
+    let s2: float = sqrt(1.0 - z);
+    let sq: float = s1 * s2;
+    let sq3: float = sq * sq * sq;
+    let x2: float = x * x;
+    let x3: float = x2 * x;
+    return -2.0 * kappa * sigma + sq3 * (2.0 * q * x2 - 1.5 * g * x3 * (s1 + s2));
+}
+
+fn main() @[io] -> int {
+    let q: float = 1.0;
+    let g: float = 1.0;
+    let kappa: float = 0.01;
+
+    // 1. Exact fold-of-pitchfork boundary: kappa_max = 16/243, x_fold = 4/9 (N_double = 32/81)
+    let x_fold: float = 4.0 / 9.0;
+    let k_max: float = 16.0 / 243.0;
+    if (fabs(pitchfork_cubic(x_fold, q, g, k_max, 1.0)) > 1.0e-14) { return 1; }
+
+    // 2. Exact codimension-2 tricritical point: kappa_TC = 64/2197, x_TC = 8/13 (N_TC = 128/169)
+    let x_tc: float = 8.0 / 13.0;
+    let k_tc: float = 64.0 / 2197.0;
+    if (fabs(pitchfork_cubic(x_tc, q, g, k_tc, 1.0)) > 1.0e-14) { return 2; }
+    let beta_tc: float = g * x_tc * x_tc * x_tc / 8.0 - k_tc;
+    if (fabs(beta_tc) > 1.0e-14) { return 3; }
+
+    // 3. Published benchmark (q=1, g=1, kappa=0.01) pitchfork roots x = sqrt(N/2):
+    //    sigma=+1: N_{b,1} ~ 0.023925174, N_{b,2} ~ 0.847426925
+    //    sigma=-1: N_b     ~ 0.927631482
+    let x_b1: float = 0.10937361213322508;
+    let x_b2: float = 0.6509327633121651;
+    let x_bpi: float = 0.6810401906200505;
+    if (fabs(pitchfork_cubic(x_b1, q, g, kappa, 1.0)) > 1.0e-13) { return 4; }
+    if (fabs(pitchfork_cubic(x_b2, q, g, kappa, 1.0)) > 1.0e-13) { return 5; }
+    if (fabs(pitchfork_cubic(x_bpi, q, g, kappa, -1.0)) > 1.0e-13) { return 6; }
+
+    // 4. Exact saddle-node fold (sigma=+1): N_s = 0.8762016282742215 (corrects paper's 0.876157)
+    let x_s: float = 0.6618918447428634;
+    let z_s: float = 0.8158208543365356;
+    if (fabs(eq4_cleared(x_s, z_s, q, g, kappa, 1.0)) > 1.0e-13) { return 7; }
+    if (fabs(eq4_dz_cleared(x_s, z_s, q, g, kappa, 1.0)) > 1.0e-13) { return 8; }
+
+    // 5. Hysteresis window N = 0.86 (sigma=+1): outer stable center Z_c and inner saddle Z_u
+    let x_h: float = sqrt(0.43);
+    let z_c: float = 0.922544376327429;
+    let z_u: float = 0.488713950360742;
+    if (fabs(eq4_cleared(x_h, z_c, q, g, kappa, 1.0)) > 1.0e-13) { return 9; }
+    if (fabs(eq4_cleared(x_h, z_u, q, g, kappa, 1.0)) > 1.0e-13) { return 10; }
+
+    return 0;
+}
