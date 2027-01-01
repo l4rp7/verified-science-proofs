@@ -1,0 +1,70 @@
+// Nonreciprocal Swift-Hohenberg (NRSH) One-Mode Galerkin System:
+// Exact Closed-Form Tricritical Turing Parametrization, Global Supercriticality for delta >= 0,
+// Triple-Coincidence (DP + SNIPer + Hopf) & Double-SNIPer Organizing Centers,
+// Hysteretic Bistability (Null + AP-SS), and Traveling Wave Stability
+// Primary Source: Y. Tateyama, D. Greve, H. Ito, S. Komura, H. Kitahata, U. Thiele,
+//   "Higher-codimension points as organizing centers in nonreciprocal pattern-forming systems
+//    with O(2)-symmetry", Chaos 36, 073149 (2026), DOI 10.1063/5.0326119, arXiv:2602.04325v1
+// Author: Shlok Bendkule (ORCID: 0009-0004-8376-4387)
+
+fn ss_f1(r1: float, r2: float, eps: float, delta: float, chi: float, alpha: float, c_eta: float) -> float {
+    return (eps + delta - 3.0 * r1 * r1) * r1 - (chi + alpha) * r2 * c_eta;
+}
+
+fn ss_f2(r1: float, r2: float, eps: float, delta: float, chi: float, alpha: float, c_eta: float) -> float {
+    return (eps - delta - 3.0 * r2 * r2) * r2 - (chi - alpha) * r1 * c_eta;
+}
+
+fn tt_eq17a(eps: float, alpha: float, chi: float, delta: float) -> float {
+    let s1: float = chi + alpha;
+    let s2: float = eps + delta;
+    return s1 * s1 * (eps - delta) + s2 * s2 * s2;
+}
+
+fn tt_eq17b(eps: float, alpha: float, chi: float, delta: float) -> float {
+    return delta * delta - eps * eps + chi * chi - alpha * alpha;
+}
+
+fn tw_hopf_eq30(alpha: float, chi: float, delta: float, eps: float) -> float {
+    let a2: float = alpha * alpha;
+    return a2 * a2 - a2 * chi * chi + a2 * (-delta * delta + 2.0 * eps * eps)
+        + 4.0 * alpha * chi * delta * eps - 5.0 * chi * chi * eps * eps;
+}
+
+fn main() @[io] -> int {
+    // 1. Exact Closed-Form Tricritical Turing point at benchmark (chi=1, delta=-1/2):
+    //    eps_TT = -sqrt(2)/4, alpha_TT = 3*sqrt(2)/4
+    let sqrt2: float = 1.4142135623730951;
+    let eps_tt: float = -sqrt2 / 4.0;
+    let alpha_tt: float = 3.0 * sqrt2 / 4.0;
+    if (fabs(tt_eq17a(eps_tt, alpha_tt, 1.0, -0.5)) > 1.0e-12) { return 1; }
+    if (fabs(tt_eq17b(eps_tt, alpha_tt, 1.0, -0.5)) > 1.0e-12) { return 2; }
+
+    // 2. Hysteretic bistable wedge at (chi=1, delta=-1/2, eps=-1/5, alpha=111/100):
+    //    Coexisting stable AP-SS (cos eta = -1) and unstable saddle AP-SS with stable Null state
+    let r1_st: float = 0.3183091889151752;
+    let r2_st: float = 0.1514551657388062;
+    if (fabs(ss_f1(r1_st, r2_st, -0.2, -0.5, 1.0, 1.11, -1.0)) > 1.0e-12) { return 3; }
+    if (fabs(ss_f2(r1_st, r2_st, -0.2, -0.5, 1.0, 1.11, -1.0)) > 1.0e-12) { return 4; }
+
+    let r1_sd: float = 0.2067057942818010;
+    let r2_sd: float = 0.0811326959190482;
+    if (fabs(ss_f1(r1_sd, r2_sd, -0.2, -0.5, 1.0, 1.11, -1.0)) > 1.0e-12) { return 5; }
+    if (fabs(ss_f2(r1_sd, r2_sd, -0.2, -0.5, 1.0, 1.11, -1.0)) > 1.0e-12) { return 6; }
+
+    // 3. TW Hopf threshold at (chi=1, delta=-1/2, eps=1/2): alpha_H ~ 1.4337300123
+    let alpha_h: float = 1.4337300123021626;
+    if (fabs(tw_hopf_eq30(alpha_h, 1.0, -0.5, 0.5)) > 1.0e-11) { return 7; }
+
+    // 4. Stable TW fixed point at (chi=1, delta=-1/2, eps=1/2, alpha=2):
+    //    r1 = 1/2, r2 = sqrt(3)/6, cos(eta) = -sqrt(3)/4
+    let sqrt3: float = 1.7320508075688772;
+    let r1_tw: float = 0.5;
+    let r2_tw: float = sqrt3 / 6.0;
+    let c_tw: float = -sqrt3 / 4.0;
+    if (fabs(ss_f1(r1_tw, r2_tw, 0.5, -0.5, 1.0, 2.0, c_tw)) > 1.0e-12) { return 8; }
+    if (fabs(ss_f2(r1_tw, r2_tw, 0.5, -0.5, 1.0, 2.0, c_tw)) > 1.0e-12) { return 9; }
+
+    println("NRSH_O2_TRICRITICAL_BISTABILITY_OK");
+    return 0;
+}

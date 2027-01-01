@@ -1,0 +1,514 @@
+{
+  "schema": "vexil.proof_witness.v1",
+  "title": "3-Parameter FitzHugh-Nagumo Model: Complete Case C Hopf Criticality, Universal Non-Degenerate Bautin Curve, Case A Global Subcriticality, and Codimension-3 Z2-DZ Point",
+  "module_sha256": "4c9b9a11e1a886e0aea118e1a85a6b3bde05e991a4f8ad2de2cb35dd764a1b87",
+  "source_sha256": "972b8eaa01e461bf2d3145379dcc438fb978c5eb6da58226bf6347e9abef71bd",
+  "axioms": [
+    "ieee754_round_nearest_even",
+    "taylor_remainder_bound"
+  ],
+  "steps": [
+    {
+      "id": "codim3_dz_trace_zero_exact",
+      "rule": "ExactLinearConservation",
+      "name": "codim3_dz_trace_zero_exact",
+      "coeffs": [
+        "1",
+        "-1"
+      ],
+      "qty": [
+        "1",
+        "1"
+      ]
+    },
+    {
+      "id": "bautin_b3_4_l1_zero_exact",
+      "rule": "ExactLinearConservation",
+      "name": "bautin_b3_4_l1_zero_exact",
+      "coeffs": [
+        "8",
+        "-9"
+      ],
+      "qty": [
+        "9",
+        "8"
+      ]
+    },
+    {
+      "id": "bautin_b3_4_l2_five_term_collapse_exact",
+      "rule": "ExactLinearConservation",
+      "name": "bautin_b3_4_l2_five_term_collapse_exact",
+      "coeffs": [
+        "60",
+        "1488",
+        "8",
+        "-1488",
+        "12",
+        "-80"
+      ],
+      "qty": [
+        "1728",
+        "243",
+        "1728",
+        "243",
+        "1728",
+        "1728"
+      ]
+    },
+    {
+      "id": "bautin_b3_4_3d_krawczyk",
+      "rule": "KrawczykRootWitness",
+      "n": 3,
+      "X": [
+        [
+          0.5773502591896257,
+          0.5773502791896258
+        ],
+        [
+          1.0606601617798213,
+          1.0606601817798211
+        ],
+        [
+          0.19245007972987527,
+          0.19245009972987526
+        ]
+      ],
+      "m": [
+        0.5773502691896257,
+        1.0606601717798212,
+        0.19245008972987526
+      ],
+      "Y": [
+        [
+          0.0,
+          -0.769800358919501,
+          1.0264004785593346
+        ],
+        [
+          0.0,
+          0.0,
+          0.9428090415820634
+        ],
+        [
+          -1.0,
+          -0.3849001794597505,
+          0.5132002392796673
+        ]
+      ],
+      "f_m_dags": [
+        [
+          {
+            "op": "arg",
+            "i": 0
+          },
+          {
+            "op": "arg",
+            "i": 1
+          },
+          {
+            "op": "arg",
+            "i": 2
+          },
+          {
+            "op": "mul",
+            "a": 0,
+            "b": 0
+          },
+          {
+            "op": "mul",
+            "a": 3,
+            "b": 0
+          },
+          {
+            "op": "const",
+            "v": 0.25
+          },
+          {
+            "op": "mul",
+            "a": 5,
+            "b": 4
+          },
+          {
+            "op": "const",
+            "v": 0.25
+          },
+          {
+            "op": "mul",
+            "a": 7,
+            "b": 0
+          },
+          {
+            "op": "add",
+            "a": 6,
+            "b": 8
+          },
+          {
+            "op": "sub",
+            "a": 9,
+            "b": 2
+          }
+        ],
+        [
+          {
+            "op": "arg",
+            "i": 0
+          },
+          {
+            "op": "arg",
+            "i": 1
+          },
+          {
+            "op": "arg",
+            "i": 2
+          },
+          {
+            "op": "mul",
+            "a": 1,
+            "b": 1
+          },
+          {
+            "op": "mul",
+            "a": 0,
+            "b": 0
+          },
+          {
+            "op": "const",
+            "v": 1.0
+          },
+          {
+            "op": "sub",
+            "a": 5,
+            "b": 4
+          },
+          {
+            "op": "mul",
+            "a": 3,
+            "b": 6
+          },
+          {
+            "op": "const",
+            "v": 0.75
+          },
+          {
+            "op": "sub",
+            "a": 7,
+            "b": 8
+          }
+        ],
+        [
+          {
+            "op": "arg",
+            "i": 0
+          },
+          {
+            "op": "arg",
+            "i": 1
+          },
+          {
+            "op": "arg",
+            "i": 2
+          },
+          {
+            "op": "mul",
+            "a": 1,
+            "b": 1
+          },
+          {
+            "op": "const",
+            "v": 0.5
+          },
+          {
+            "op": "mul",
+            "a": 4,
+            "b": 3
+          },
+          {
+            "op": "const",
+            "v": 0.5625
+          },
+          {
+            "op": "sub",
+            "a": 5,
+            "b": 6
+          }
+        ]
+      ]
+    },
+    {
+      "id": "case_c_resting_eq_a1_b3_4_2d_krawczyk",
+      "rule": "KrawczykRootWitness",
+      "n": 2,
+      "X": [
+        [
+          1.378796690129551,
+          1.3787967101295509
+        ],
+        [
+          -0.5050622768394012,
+          -0.5050622568394011
+        ]
+      ],
+      "m": [
+        1.378796700129551,
+        -0.5050622668394011
+      ],
+      "Y": [
+        [
+          -0.14918156707888225,
+          0.14918156707888225
+        ],
+        [
+          0.19890875610517633,
+          0.134424577228157
+        ]
+      ],
+      "f_m_dags": [
+        [
+          {
+            "op": "arg",
+            "i": 0
+          },
+          {
+            "op": "arg",
+            "i": 1
+          },
+          {
+            "op": "mul",
+            "a": 0,
+            "b": 0
+          },
+          {
+            "op": "mul",
+            "a": 2,
+            "b": 0
+          },
+          {
+            "op": "const",
+            "v": 3.0
+          },
+          {
+            "op": "mul",
+            "a": 4,
+            "b": 1
+          },
+          {
+            "op": "sub",
+            "a": 5,
+            "b": 3
+          },
+          {
+            "op": "const",
+            "v": 3.0
+          },
+          {
+            "op": "mul",
+            "a": 7,
+            "b": 0
+          },
+          {
+            "op": "add",
+            "a": 6,
+            "b": 8
+          }
+        ],
+        [
+          {
+            "op": "arg",
+            "i": 0
+          },
+          {
+            "op": "arg",
+            "i": 1
+          },
+          {
+            "op": "const",
+            "v": 4.0
+          },
+          {
+            "op": "mul",
+            "a": 2,
+            "b": 0
+          },
+          {
+            "op": "const",
+            "v": 3.0
+          },
+          {
+            "op": "mul",
+            "a": 4,
+            "b": 1
+          },
+          {
+            "op": "add",
+            "a": 3,
+            "b": 5
+          },
+          {
+            "op": "const",
+            "v": 4.0
+          },
+          {
+            "op": "sub",
+            "a": 6,
+            "b": 7
+          }
+        ]
+      ]
+    },
+    {
+      "id": "case_a_e23_hopf_c3_2_1d_krawczyk",
+      "rule": "KrawczykRootWitness",
+      "n": 1,
+      "X": [
+        [
+          1.1869317612168802,
+          1.18693178121688
+        ]
+      ],
+      "m": [
+        1.18693177121688
+      ],
+      "Y": [
+        [
+          0.036369648372665396
+        ]
+      ],
+      "f_m_dags": [
+        [
+          {
+            "op": "arg",
+            "i": 0
+          },
+          {
+            "op": "mul",
+            "a": 0,
+            "b": 0
+          },
+          {
+            "op": "const",
+            "v": 4.0
+          },
+          {
+            "op": "mul",
+            "a": 2,
+            "b": 1
+          },
+          {
+            "op": "const",
+            "v": 18.0
+          },
+          {
+            "op": "mul",
+            "a": 4,
+            "b": 0
+          },
+          {
+            "op": "add",
+            "a": 3,
+            "b": 5
+          },
+          {
+            "op": "const",
+            "v": 27.0
+          },
+          {
+            "op": "sub",
+            "a": 6,
+            "b": 7
+          }
+        ]
+      ]
+    },
+    {
+      "id": "lyapunov_P_caseA_origin_b1_2_c1_2",
+      "rule": "ExactIntegerSylvesterPSD",
+      "name": "lyapunov_P_caseA_origin_b1_2_c1_2",
+      "M": [
+        [
+          "11",
+          "3"
+        ],
+        [
+          "3",
+          "2"
+        ]
+      ]
+    },
+    {
+      "id": "lyapunov_Q_caseA_origin_b1_2_c1_2",
+      "rule": "ExactIntegerSylvesterPSD",
+      "name": "lyapunov_Q_caseA_origin_b1_2_c1_2",
+      "M": [
+        [
+          "2",
+          "0"
+        ],
+        [
+          "0",
+          "2"
+        ]
+      ]
+    },
+    {
+      "id": "lyapunov_P_caseC_supercritical_c1",
+      "rule": "ExactIntegerSylvesterPSD",
+      "name": "lyapunov_P_caseC_supercritical_c1",
+      "M": [
+        [
+          "59",
+          "-3"
+        ],
+        [
+          "-3",
+          "63"
+        ]
+      ]
+    },
+    {
+      "id": "lyapunov_Q_caseC_supercritical_c1",
+      "rule": "ExactIntegerSylvesterPSD",
+      "name": "lyapunov_Q_caseC_supercritical_c1",
+      "M": [
+        [
+          "100327577730662",
+          "-953243501627"
+        ],
+        [
+          "-953243501627",
+          "100500000000000"
+        ]
+      ]
+    },
+    {
+      "id": "lyapunov_P_caseC_subcritical_c3_2",
+      "rule": "ExactIntegerSylvesterPSD",
+      "name": "lyapunov_P_caseC_subcritical_c3_2",
+      "M": [
+        [
+          "38",
+          "-2"
+        ],
+        [
+          "-2",
+          "93"
+        ]
+      ]
+    },
+    {
+      "id": "lyapunov_Q_caseC_subcritical_c3_2",
+      "rule": "ExactIntegerSylvesterPSD",
+      "name": "lyapunov_Q_caseC_subcritical_c3_2",
+      "M": [
+        [
+          "600339518370956",
+          "7780538990238"
+        ],
+        [
+          "7780538990238",
+          "594000000000000"
+        ]
+      ]
+    }
+  ],
+  "witness_sha256": "a2e4f6e7b81e8a21118fdec16433a3d0f1803b09a898cfa2d31366f66e14378b"
+}

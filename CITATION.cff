@@ -9,8 +9,8 @@ authors:
 repository-code: "https://github.com/l4rp7/verified-science-proofs"
 url: "https://l4rp7.github.io/"
 license: "MIT"
-version: "0.5.0"
-date-released: "2026-12-31"
+version: "0.6.0"
+date-released: "2027-01-01"
 keywords:
   - formal-verification
   - computer-assisted-proof
@@ -29,5 +29,11 @@ keywords:
   - interval-arithmetic
   - quantum-optics
   - quantum-rabi-model
+  - mechanical-metamaterials
+  - odd-elasticity
+  - computational-neuroscience
+  - fitzhugh-nagumo
+  - active-matter
+  - swift-hohenberg
   - lean4
   - vexil

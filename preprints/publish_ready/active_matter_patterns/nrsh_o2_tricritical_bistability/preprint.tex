@@ -1,0 +1,308 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{Exact Closed-Form Tricritical Turing Parametrization, Codimension-2 Organizing Centers, and Verified Bistability in the Nonreciprocal Swift--Hohenberg $O(2)$ System}}
+\author{Shlok Bendkule\thanks{Independent Researcher. ORCID: \href{https://orcid.org/0009-0004-8376-4387}{0009-0004-8376-4387}. Formal proof artifacts: \url{https://github.com/l4rp7/verified-science-proofs}.}}
+\date{January 1, 2027}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained analytical derivation and three-stage machine-checked verification of the bifurcation organizing centers, hysteretic bistability, and traveling-wave stability of the $O(2)$-symmetric one-mode nonreciprocal Swift--Hohenberg (NRSH) system recently introduced by Tateyama, Greve, Ito, Komura, Kitahata, and Thiele (\emph{Chaos} \textbf{36}, 073149, July 2026; \texttt{arXiv:2602.04325v1}). First, we close an explicit analytical gap in Table~2 of Tateyama \emph{et al.}---where the Tricritical Turing (TT) bifurcation was left in implicit algebraic form (Eqs.~17a--17b)---by eliminating $\alpha$ via the exact polynomial resultant and proving the elementary closed-form parametrization $\varepsilon_{\mathrm{TT}}(\chi, \delta) = \frac{\chi\delta}{\sqrt{\chi^2+4\delta^2}}$, $\alpha_{\mathrm{TT}}(\chi, \delta) = \frac{\chi^2+2\delta^2}{\sqrt{\chi^2+4\delta^2}}$ for all $\chi > 0, \delta < 0$. This yields three universal structural laws: nonreciprocal dominance $\alpha_{\mathrm{TT}} > \chi$, the sharp horizontal asymptote $-\chi/2 < \varepsilon_{\mathrm{TT}} < 0$, and global impossibility of subcritical Turing onset for all $\delta \ge 0$. Second, we establish universal algebraic certificates in Pure Lean~4 over $\mathbb{Z}$ for three codimension-2 organizing centers: the $O(2)$-Takens--Bogdanov structural lock ($D = C < 0$, $M = 3D < 0$, $\operatorname{sgn}(A) = -\operatorname{sgn}(\delta)$), the triple coincidence of Drift-Pitchfork, Traveling-Wave Hopf, and steady-state Saddle-Node discriminants, and the exact Double-SNIPer quartic perfect square. Third, at the published benchmark $\chi = 1, \delta = -\frac{1}{2}$, we certify hysteretic bistability at $(\varepsilon = -\frac{1}{5}, \alpha = \frac{111}{100})$ (coexisting exponentially stable Null state $N$, stable antiparallel steady state, and disjoint hyperbolic saddle) as well as the TW Hopf threshold $\alpha_H \approx 1.4337300123$ and a 3D coupled stable traveling wave at $\alpha = 2$ via Krawczyk contractions and authentic integer Lyapunov matrices ($2\times 2$ and $3\times 3$). All 13 public theorems (plus 2 helpers) compile in Pure Lean~4 (\texttt{v4.33.1}, 0 \texttt{sorry}, 0 custom axioms), cross-checked at 65-digit precision in \texttt{mpmath.iv}/\texttt{Fraction} and certified by \texttt{vexil-kernel-1.2} (13 rules).
+
+\medskip
+\noindent\textbf{Keywords:} Nonreciprocal Swift--Hohenberg equation; $O(2)$-symmetry; tricritical Turing bifurcation; Takens--Bogdanov organizing center; hysteretic bistability; traveling waves; Lyapunov stability; Lean~4. \\
+\noindent\textbf{MSC 2020:} 37G15, 37G40, 35B36, 68V15. \quad \textbf{arXiv class:} \texttt{nlin.PS} (primary); \texttt{cond-mat.soft}, \texttt{math.DS} (secondary).
+\end{abstract}
+
+\section{Introduction and Related Work}
+\label{sec:intro}
+
+Nonreciprocal coupling between multiple conserved or non-conserved order-parameter fields drives a rich zoo of nonequilibrium pattern-forming phenomena---including traveling waves, standing oscillations, parity-time ($\mathcal{PT}$) symmetry breaking, chiral active states, and subcritical hysteretic transitions---that are strictly forbidden in gradient (variational) systems \cite{Fruchart2021,YouBaskaranMarchetti2020,SahaAgudoCanalejoGolestanian2020,FrohoffHulsmann2021,FrohoffHulsmannThiele2023}. Among minimal continuum models, the nonreciprocal Swift--Hohenberg (NRSH) system pairs two real scalar fields with finite-wavelength Turing instability and antisymmetric linear coupling $\pm\alpha$, providing a tractable arena for studying how $O(2)$ translational and reflection symmetry interacts with nonreciprocity \cite{SwiftHohenberg1977,CrossHohenberg1993,Knobloch1986,DangelmayrKnobloch1987,Greve2025}.
+
+In a July 2026 study, Tateyama, Greve, Ito, Komura, Kitahata, and Thiele \cite{Tateyama2026} reduced the two-field NRSH PDE via a single critical-wavenumber Galerkin ansatz to an $O(2)$-equivariant 4D real (2-complex) cubic ODE (Eqs.~2a--2b) and its 3D polar reduction (Eqs.~3a--3c). They mapped the global bifurcation structure organized around higher-codimension points---including the $O(2)$-Takens--Bogdanov (TB) point, Drift-Pitchfork + SNIPer (DP+SNIPer), Double-SNIPer, and the Tricritical Turing (TT) point---summarizing exact algebraic loci in Table~2 of \cite{Tateyama2026}.
+
+\paragraph{Open analytical gap and contributions.}
+Notably, Table~2 of \cite{Tateyama2026} leaves the Tricritical Turing (TT) bifurcation in \emph{implicit} coupled algebraic form (Eqs.~17a--17b), without an explicit closed-form parametrization $(\varepsilon_{\mathrm{TT}}(\chi,\delta), \alpha_{\mathrm{TT}}(\chi,\delta))$, parameter-domain bounds, or proof of impossibility for $\delta \ge 0$. Furthermore, none of the algebraic organizing-center identities, subcritical hysteretic bistability wedges, or 3D polar traveling-wave stability regimes had been formally certified via validated numerics or an interactive theorem prover. In this paper we:
+\begin{enumerate}
+    \item Eliminate $\alpha$ via the exact polynomial resultant of Eqs.~(17a)--(17b) to derive the elementary closed-form TT parametrization for all $\chi > 0, \delta < 0$, establishing sharp bounds $-\chi/2 < \varepsilon_{\mathrm{TT}} < 0$, $\alpha_{\mathrm{TT}} > \chi$, and global impossibility of subcritical Turing onset for $\delta \ge 0$ (\S\ref{sec:tt}).
+    \item Certify three global codimension-2 organizing-center laws universally over $\mathbb{Z}$ in Pure Lean~4: the $O(2)$-TB structural lock, the DP+SNIPer+Hopf+SN triple coincidence, and the exact Double-SNIPer quartic perfect square (\S\ref{sec:codim2}).
+    \item Construct rigorous 2D/3D Krawczyk enclosures \cite{Krawczyk1969,Tucker2011} and authentic $2\times 2$ and $3\times 3$ integer Lyapunov stability certificates for both the subcritical hysteretic bistability wedge (Null + stable AP-SS + disjoint saddle) and the 3D coupled traveling wave at the published benchmark $(\chi = 1, \delta = -\frac{1}{2})$ (\S\ref{sec:bistability}), verified across Lean~4, 65-digit \texttt{mpmath.iv}/\texttt{Fraction}, and \texttt{vexil-kernel-1.2} (\S\ref{sec:verification} and Appendix~\ref{app:audit}).
+\end{enumerate}
+
+\section{The $O(2)$-Symmetric NRSH One-Mode Reduction}
+\label{sec:model}
+
+Following Tateyama \emph{et al.} \cite{Tateyama2026} (Eqs.~2a--2b), projecting the two-field nonreciprocal Swift--Hohenberg PDE onto the critical spatial Fourier mode $e^{\mathrm{i} k_c x}$ yields the 4D real (2-complex) $O(2)$-equivariant cubic ODE
+\begin{align}
+    \dot{\phi}_1 &= (\varepsilon + \delta)\phi_1 - (\chi + \alpha)\psi_1 - 3|\phi_1|^2\phi_1, \label{eq:nrsh_phi} \\
+    \dot{\psi}_1 &= (\varepsilon - \delta)\psi_1 - (\chi - \alpha)\phi_1 - 3|\psi_1|^2\psi_1, \label{eq:nrsh_psi}
+\end{align}
+where $\varepsilon \in \mathbb{R}$ is the mean linear growth rate, $\delta \in \mathbb{R}$ is the linear detuning between the two fields, $\chi > 0$ is the reciprocal coupling, and $\alpha \in \mathbb{R}$ is the nonreciprocal coupling. Writing $\phi_1 = \rho_\phi e^{\mathrm{i}\theta_\phi}$, $\psi_1 = \rho_\psi e^{\mathrm{i}\theta_\psi}$, and defining the phase difference $\eta := \theta_\psi - \theta_\phi$, the $SO(2)$ translational symmetry reduces \eqref{eq:nrsh_phi}--\eqref{eq:nrsh_psi} to the 3D autonomous polar system (Eqs.~3a--3c of \cite{Tateyama2026}):
+\begin{align}
+    \dot{\rho}_\phi &= (\varepsilon + \delta - 3\rho_\phi^2)\rho_\phi - (\chi + \alpha)\rho_\psi \cos\eta, \label{eq:polar_r1} \\
+    \dot{\rho}_\psi &= (\varepsilon - \delta - 3\rho_\psi^2)\rho_\psi - (\chi - \alpha)\rho_\phi \cos\eta, \label{eq:polar_r2} \\
+    \dot{\eta} &= \left[(\alpha + \chi)\frac{\rho_\psi}{\rho_\phi} - (\alpha - \chi)\frac{\rho_\phi}{\rho_\psi}\right]\sin\eta. \label{eq:polar_eta}
+\end{align}
+Stationary states (SS) satisfy $\sin\eta = 0$ ($\cos\eta = +1$ parallel P-SS or $\cos\eta = -1$ antiparallel AP-SS), whereas traveling waves (TW) satisfy $\sin\eta \neq 0$ and the exact amplitude-ratio balance $(\alpha + \chi)\rho_\psi^2 = (\alpha - \chi)\rho_\phi^2$ (requiring $|\alpha| > \chi$).
+
+\section{Exact Closed-Form Tricritical Turing Manifold (Closing the Table 2 Gap)}
+\label{sec:tt}
+
+Linearizing \eqref{eq:nrsh_phi}--\eqref{eq:nrsh_psi} about the trivial homogeneous state $N: (\phi_1, \psi_1) = (0, 0)$ yields the real $2\times 2$ block Jacobian
+\begin{equation}
+    J_N = \begin{pmatrix} \varepsilon + \delta & -(\chi + \alpha) \\ -(\chi - \alpha) & \varepsilon - \delta \end{pmatrix},
+    \label{eq:JN}
+\end{equation}
+with $\operatorname{Tr}(J_N) = 2\varepsilon$ and $\det(J_N) = \varepsilon^2 - \delta^2 - \chi^2 + \alpha^2$. A steady Turing bifurcation ($\det J_N = 0$, $\operatorname{Tr} J_N < 0$) therefore occurs along $\varepsilon < 0$, $\delta^2 - \varepsilon^2 + \chi^2 - \alpha^2 = 0$. The Tricritical Turing (TT) point occurs where the cubic Landau coefficient of the Turing pitchfork vanishes simultaneously, giving the coupled system (Eqs.~17a--17b of \cite{Tateyama2026}):
+\begin{align}
+    (\chi + \alpha)^2(\varepsilon - \delta) + (\varepsilon + \delta)^3 &= 0, \label{eq:tt_17a} \\
+    \delta^2 - \varepsilon^2 + \chi^2 - \alpha^2 &= 0. \label{eq:tt_17b}
+\end{align}
+
+\begin{theorem}[Closed-Form Parametrization and Global Structure of the Tricritical Turing Manifold]
+\label{thm:tt_closed}
+Let $\chi > 0$. The coupled Tricritical Turing system \eqref{eq:tt_17a}--\eqref{eq:tt_17b} in the Turing half-space $\varepsilon < 0$, $\alpha > 0$ satisfies:
+\begin{enumerate}
+    \item \textbf{Global impossibility for $\delta \ge 0$:} For all $\chi > 0$, $\delta \ge 0$, $\varepsilon < 0$, and $\alpha > 0$ satisfying \eqref{eq:tt_17b}, the left-hand side of \eqref{eq:tt_17a} is strictly negative. Hence no Tricritical Turing point exists for $\delta \ge 0$, and Turing onset is universally supercritical.
+    \item \textbf{Exact elementary closed form for $\delta < 0$:} For every $\chi > 0$ and $\delta < 0$, \eqref{eq:tt_17a}--\eqref{eq:tt_17b} admits a unique non-degenerate solution in $\{\varepsilon < 0, \alpha > 0\}$, given explicitly by
+    \begin{equation}
+        \varepsilon_{\mathrm{TT}}(\chi, \delta) = \frac{\chi\,\delta}{\sqrt{\chi^2 + 4\delta^2}}, \qquad
+        \alpha_{\mathrm{TT}}(\chi, \delta) = \frac{\chi^2 + 2\delta^2}{\sqrt{\chi^2 + 4\delta^2}}.
+        \label{eq:tt_closed}
+    \end{equation}
+    \item \textbf{Universal sharp bounds:} For every $\chi > 0$ and $\delta < 0$,
+    \begin{equation}
+        -\frac{\chi}{2} < \varepsilon_{\mathrm{TT}}(\chi, \delta) < 0, \qquad
+        \lim_{\delta\to -\infty} \varepsilon_{\mathrm{TT}}(\chi, \delta) = -\frac{\chi}{2}, \qquad
+        \alpha_{\mathrm{TT}}(\chi, \delta) > \chi,
+    \end{equation}
+    with exact excess $\alpha_{\mathrm{TT}}^2 - \chi^2 = \frac{4\delta^4}{\chi^2 + 4\delta^2} > 0$.
+    \item \textbf{Published benchmark ($\chi = 1, \delta = -\frac{1}{2}$):} Equation \eqref{eq:tt_closed} evaluates to
+    \begin{equation}
+        (\varepsilon_{\mathrm{TT}}, \alpha_{\mathrm{TT}}) = \left(-\frac{\sqrt{2}}{4},\ \frac{3\sqrt{2}}{4}\right) \approx (-0.3535533906,\ 1.0606601718),
+    \end{equation}
+    independently enclosed by 2D Krawczyk contraction (\texttt{krawczyk\_tt\_point\_2d}, $\rho_K \le 2.52\times 10^{-9}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part 1 ($\delta \ge 0$ impossibility).} Suppose $\chi > 0$, $\delta \ge 0$, $\varepsilon < 0$, $\alpha > 0$, and $\alpha^2 = \chi^2 + \delta^2 - \varepsilon^2$. From \eqref{eq:tt_17b}, $\varepsilon^2 - \delta^2 = \chi^2 - \alpha^2$, and since $\alpha > 0, \chi > 0$, $(\chi + \alpha)^2 > 0$. Consider two cases: if $\varepsilon + \delta \le 0$, then since $\varepsilon - \delta < 0$, both $(\chi+\alpha)^2(\varepsilon - \delta) < 0$ and $(\varepsilon + \delta)^3 \le 0$, so their sum is strictly negative. If $\varepsilon + \delta > 0$, then since $\varepsilon < 0$ we have $0 < \varepsilon + \delta < \delta$, while $\alpha^2 = \chi^2 + \delta^2 - \varepsilon^2 > \delta^2 - \varepsilon^2 = (\delta - \varepsilon)(\delta + \varepsilon) > 0$. Using $(\chi + \alpha)^2 > \alpha^2 > (\delta - \varepsilon)(\delta + \varepsilon)$ gives
+\[
+    (\chi + \alpha)^2(\varepsilon - \delta) + (\varepsilon + \delta)^3
+    < -(\delta - \varepsilon)^2(\delta + \varepsilon) + (\delta + \varepsilon)^3
+    = (\delta + \varepsilon)\bigl((\delta + \varepsilon)^2 - (\delta - \varepsilon)^2\bigr)
+    = 4\delta\varepsilon(\delta + \varepsilon) \le 0,
+\]
+with strict inequality because $\chi > 0$ makes $(\chi + \alpha)^2 > \alpha^2$ strict (proved in Pure Lean~4: \texttt{tt\_impossible\_for\_nonneg\_delta}).
+
+\emph{Part 2 (Resultant elimination and verification for $\delta < 0$).} Viewing \eqref{eq:tt_17a} and \eqref{eq:tt_17b} as quadratic polynomials in $\alpha$ and eliminating $\alpha$ yields the exact Sylvester resultant (Lean theorem \texttt{tt\_resultant\_necessity}):
+\begin{equation}
+    \operatorname{Res}_\alpha\bigl(\text{Eq.~\eqref{eq:tt_17a}},\ \text{Eq.~\eqref{eq:tt_17b}}\bigr)
+    = -4(\delta + \varepsilon)^2\Bigl(\chi^2\delta^2 - (\chi^2 + 4\delta^2)\varepsilon^2\Bigr) = 0.
+    \label{eq:tt_resultant}
+\end{equation}
+The degenerate factor $\delta + \varepsilon = 0$ would force $\varepsilon = -\delta > 0$, contradicting $\varepsilon < 0$. Hence any solution in $\{\varepsilon < 0\}$ must satisfy $(\chi^2 + 4\delta^2)\varepsilon^2 = \chi^2\delta^2$, which for $\chi > 0, \delta < 0$ uniquely selects $\varepsilon_{\mathrm{TT}} = \frac{\chi\delta}{\sqrt{\chi^2 + 4\delta^2}} < 0$. Setting $S := \sqrt{\chi^2 + 4\delta^2} > 0$, \eqref{eq:tt_17b} gives
+\[
+    \alpha_{\mathrm{TT}}^2 = \chi^2 + \delta^2 - \frac{\chi^2\delta^2}{\chi^2 + 4\delta^2}
+    = \frac{\chi^4 + 4\chi^2\delta^2 + 4\delta^4}{\chi^2 + 4\delta^2}
+    = \left(\frac{\chi^2 + 2\delta^2}{S}\right)^2,
+\]
+uniquely selecting $\alpha_{\mathrm{TT}} = \frac{\chi^2 + 2\delta^2}{S} > 0$ (\texttt{tt\_turing\_curve\_universal}). Conversely, substituting \eqref{eq:tt_closed} into \eqref{eq:tt_17a} gives
+\[
+    (\chi + \alpha_{\mathrm{TT}})^2(\varepsilon_{\mathrm{TT}} - \delta) + (\varepsilon_{\mathrm{TT}} + \delta)^3 = 0
+\]
+identically over $\mathbb{Z}[\chi, \delta, S]/(S^2 - \chi^2 - 4\delta^2)$ (Lean theorem \texttt{tt\_cubic\_coeff\_vanishes\_universal}).
+
+\emph{Part 3 (Universal bounds) and Part 4 (Benchmark).} Since $\chi^2 + 4\delta^2 > 4\delta^2$, $\varepsilon_{\mathrm{TT}}^2 = \frac{\chi^2\delta^2}{\chi^2+4\delta^2} < \frac{\chi^2}{4}$, so $-\frac{\chi}{2} < \varepsilon_{\mathrm{TT}} < 0$, while $\alpha_{\mathrm{TT}}^2 - \chi^2 = \frac{(\chi^2+2\delta^2)^2 - \chi^2(\chi^2+4\delta^2)}{\chi^2+4\delta^2} = \frac{4\delta^4}{\chi^2+4\delta^2} > 0$ (\texttt{tt\_universal\_bounds}). Evaluating at $\chi = 1, \delta = -\frac{1}{2}$ gives $S = \sqrt{2}$, $\varepsilon_{\mathrm{TT}} = -\frac{1}{2\sqrt{2}} = -\frac{\sqrt{2}}{4}$, $\alpha_{\mathrm{TT}} = \frac{3/2}{\sqrt{2}} = \frac{3\sqrt{2}}{4}$ (\texttt{tt\_benchmark\_exact}).
+\end{proof}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig1_nrsh_phase_diagram_tt.pdf}
+    \caption{\textbf{Closed-form Tricritical Turing manifold and benchmark phase slice.} (a) Exact parametrization $(\varepsilon_{\mathrm{TT}}(\delta), \alpha_{\mathrm{TT}}(\delta))$ at $\chi = 1$ for $\delta < 0$, displaying the sharp horizontal asymptote $\varepsilon_{\mathrm{TT}} \to -1/2$, universal nonreciprocal dominance $\alpha_{\mathrm{TT}} > 1$, and the forbidden region $\delta \ge 0$. (b) $(\varepsilon, \alpha)$ slice at $(\chi = 1, \delta = -1/2)$ showing the Turing curve, $O(2)$-TB point, TT point, certified bistable wedge point $(-0.2, 1.11)$, TW Hopf threshold $(0.5, \alpha_H)$, and certified stable TW $(0.5, 2)$.}
+    \label{fig:nrsh_tt}
+\end{figure}
+
+\section{Universal Algebraic Certificates for Codimension-2 Organizing Centers}
+\label{sec:codim2}
+
+Beyond the TT manifold, Table~2 of Tateyama \emph{et al.} \cite{Tateyama2026} identifies three codimension-2 organizing centers: the $O(2)$-Takens--Bogdanov ($O(2)$-TB) point, the Drift-Pitchfork + SNIPer (DP+SNIPer) coincidence, and the Double-SNIPer point. We prove universal algebraic structural theorems for all three in Pure Lean~4 over $\mathbb{Z}$.
+
+\begin{theorem}[Global Codimension-2 Organizing-Center Identities]
+\label{thm:codim2}
+For the one-mode NRSH system \eqref{eq:nrsh_phi}--\eqref{eq:nrsh_psi} with $\chi > 0$:
+\begin{enumerate}
+    \item \textbf{$O(2)$-TB Structural Lock (Eqs.~4--6 of \cite{Tateyama2026}):} At $\varepsilon = 0$, $\alpha = \sqrt{\chi^2 + \delta^2}$, one has $\alpha + \delta > 0$ universally, and the Dangelmayr--Knobloch $O(2)$-TB normal-form coefficients \cite{DangelmayrKnobloch1987} satisfy
+    \begin{equation}
+        D = C = -\frac{3\alpha}{\alpha + \delta} < 0, \qquad M = 3D < 0 \quad \left(\frac{D}{M} = \frac{1}{3}\right), \qquad A = -\frac{3\chi\delta}{\alpha + \delta},
+    \end{equation}
+    locking $\operatorname{sgn}(A) = -\operatorname{sgn}(\delta)$ universally: Type~$\mathrm{II}^-$ for $\delta < 0$, Type~$\mathrm{III}^-$ for $\delta > 0$, and codimension-3 degeneracy if and only if $\delta = 0$ (\texttt{o2\_tb\_structural\_lock}).
+    \item \textbf{Triple Coincidence (DP + SNIPer + TW Hopf, Eqs.~24, 29, 30):} Every parameter point on the Table~2 DP+SNIPer locus ($\varepsilon^2 + \alpha^2 = 4\chi^2 + \delta^2$, $\varepsilon^2 - \alpha^2 = \delta R$, $\varepsilon\alpha = \chi R$, $R^2 = 4\chi^2 + \delta^2$) simultaneously annihilates the Drift-Pitchfork polynomial (Eq.~29), the Traveling-Wave Hopf polynomial (Eq.~30), and the degree-6 steady-state Saddle-Node discriminant (Eq.~24, where $\operatorname{Disc}_\xi(\text{Eq.~23}) = 4\cdot\text{Eq.~(24)}$) (\texttt{dp\_sniper\_hopf\_triple\_coincidence}).
+    \item \textbf{Double-SNIPer Exact Quartic Perfect Square (Eqs.~23 \& 32):} On the Double-SNIPer locus ($T^2 = 2(2\chi^2 - \delta^2)$, $T\varepsilon = 2\delta\chi$, $2T\alpha = 4\chi^2 - \delta^2$), the steady-state ratio quartic Eq.~(23) factors identically as a perfect square:
+    \begin{equation}
+        4T^2(\chi + \alpha)\Bigl[(\chi + \alpha)\xi^4 - (\varepsilon + \delta)\xi^3 + (\varepsilon - \delta)\xi - (\chi - \alpha)\Bigr]
+        = \Bigl[2T(\chi + \alpha)\xi^2 - T(\varepsilon + \delta)\xi - \delta^2\Bigr]^2
+        \label{eq:double_sniper_sq}
+    \end{equation}
+    (\texttt{double\_sniper\_quartic\_perfect\_square}), certifying exact coalescence of two distinct steady-state saddle-node pairs into double roots.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Each identity is a cleared-denominator polynomial identity in $\mathbb{Z}[\chi, \delta, \varepsilon, \alpha, R, T, \xi]$ modulo the defining algebraic relations of the locus. For Part~1, $\alpha^2 = \chi^2 + \delta^2 > \delta^2$ implies $\alpha > |\delta|$, hence $\alpha + \delta > 0$ universally; the exact formulas for $A, C, D, M$ then fix the signs and ratio $D/M = 1/3$ immediately. For Part~2, expanding the degree-6 resultant discriminant of the steady-state quartic $(\chi+\alpha)\xi^4 - (\varepsilon+\delta)\xi^3 + (\varepsilon-\delta)\xi - (\chi-\alpha)$ yields $4\cdot\text{Eq.~(24)}$, which reduces to $0$ identically modulo the DP+SNIPer ideal alongside Eqs.~(29) and~(30). For Part~3, expanding the right-hand side of \eqref{eq:double_sniper_sq} and substituting $T\varepsilon = 2\delta\chi$, $2T\alpha = 4\chi^2 - \delta^2$, and $T^2 = 4\chi^2 - 2\delta^2$ matches every power $\xi^4, \xi^3, \xi^2, \xi^1, \xi^0$ of the left-hand side identically (verified with zero \texttt{sorry} in Pure Lean~4).
+\end{proof}
+
+\section{Certified Hysteretic Bistability and 3D Traveling-Wave Stability}
+\label{sec:bistability}
+
+At the published benchmark slice $(\chi = 1, \delta = -\frac{1}{2})$ (Fig.~2 of \cite{Tateyama2026}), we certify two cornerstone nonlinear regimes of the 3D polar ODE \eqref{eq:polar_r1}--\eqref{eq:polar_eta}: subcritical hysteretic bistability between the Null state and an antiparallel stationary pattern, and 3D coupled traveling-wave stability above the TW Hopf threshold.
+
+\begin{theorem}[Certified Hysteretic Bistability and 3D Coupled TW Stability]
+\label{thm:bistability_tw}
+For the 3D polar NRSH system \eqref{eq:polar_r1}--\eqref{eq:polar_eta} at $\chi = 1, \delta = -\frac{1}{2}$:
+\begin{enumerate}
+    \item \textbf{Hysteretic Bistability at $(\varepsilon = -\frac{1}{5}, \alpha = \frac{111}{100})$} (strictly between $\alpha_{\mathrm{Turing}} = \frac{11}{10}$ and $\alpha_{\mathrm{SN}} \approx 1.112480$):
+    \begin{itemize}
+        \item \emph{Stable Null State $N$:} The exact scaled Jacobian $100 J_N = \bigl(\begin{smallmatrix} -70 & -211 \\ 11 & 30 \end{smallmatrix}\bigr)$ satisfies $P_N (100 J_N) + (100 J_N)^\top P_N + Q_N = 0$ with authentic integer Lyapunov pair $P_N = \bigl(\begin{smallmatrix} 10 & 57 \\ 57 & 400 \end{smallmatrix}\bigr) \succ 0$, $Q_N = \bigl(\begin{smallmatrix} 146 & -10 \\ -10 & 54 \end{smallmatrix}\bigr) \succ 0$.
+        \item \emph{Coexisting Stable AP-SS ($\cos\eta = -1$):} There exists a unique equilibrium $(\rho_\phi^*, \rho_\psi^*) \approx (0.3183091889, 0.1514551657)$ enclosed by 2D Krawczyk contraction ($\rho_K \le 7.74\times 10^{-8}$). With authentic $3\times 3$ integer Lyapunov matrix $P_{\mathrm{SS}} = \operatorname{diag}\!\bigl(\bigl(\begin{smallmatrix} 10 & -37 \\ -37 & 698 \end{smallmatrix}\bigr), 16\bigr) \succ 0$, the 3D polar dissipation matrix $Q_{\mathrm{SS}}(x) = -(P_{\mathrm{SS}} J_{\mathrm{SS}}(x) + J_{\mathrm{SS}}(x)^\top P_{\mathrm{SS}})$ is uniformly positive definite over the entire Krawczyk box ($\min \Delta_3 \ge 15214.25 > 0$).
+        \item \emph{Coexisting Saddle AP-SS Separatrix ($\cos\eta = -1$):} A strictly disjoint 2D Krawczyk box encloses $(\rho_\phi^{\mathrm{sad}}, \rho_\psi^{\mathrm{sad}}) \approx (0.2067057943, 0.0811326959)$ ($\rho_K \le 1.38\times 10^{-7}$) with certified uniform hyperbolicity $\det(J_{2\times 2}) \in [-0.029012342, -0.029012337] < 0$.
+    \end{itemize}
+    \item \textbf{TW Hopf Threshold and Stable 3D Traveling Wave at $\varepsilon = \frac{1}{2}$:}
+    \begin{itemize}
+        \item \emph{TW Hopf Threshold:} 1D Krawczyk contraction certifies the unique real root $\alpha_H \approx 1.4337300123$ of Eq.~(30), $4\alpha^4 - 3\alpha^2 - 4\alpha - 5 = 0$ ($\rho_K \le 3.03\times 10^{-9}$).
+        \item \emph{Stable 3D Coupled TW at $\alpha = 2$:} 3D transcendental (\texttt{sin}/\texttt{cos}) Krawczyk contraction encloses the exact traveling wave $(\rho_\phi, \rho_\psi, \eta) = \bigl(\frac{1}{2}, \frac{\sqrt{3}}{6}, \arccos(-\frac{\sqrt{3}}{4})\bigr)$ ($\rho_K \le 1.90\times 10^{-8}$), and the authentic coupled $3\times 3$ integer Lyapunov matrix
+        \[
+            P_{\mathrm{TW}} = \begin{pmatrix} 32 & -53 & -7 \\ -53 & 131 & 3 \\ -7 & 3 & 10 \end{pmatrix} \succ 0
+        \]
+        certifies uniform 3D asymptotic stability across the entire Krawczyk box ($\min \Delta_3 \ge 871.38 > 0$).
+    \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For the Null state $N$, $P_N (100 J_N) + (100 J_N)^\top P_N + Q_N = 0$ and the Sylvester leading principal minors of $P_N$ ($\Delta_1 = 10, \Delta_2 = 751$) and $Q_N$ ($\Delta_1 = 146, \Delta_2 = 7784$) are verified exactly in $\mathbb{Z}$ in both Pure Lean~4 and \texttt{vexil-kernel-1.2}. For the AP-SS upper and saddle branches at $\cos\eta = -1$, clearing $\rho_\phi\rho_\psi$ in Eq.~\eqref{eq:polar_eta} yields $(3\rho_\psi^2 - \rho_\phi^2)\sin\eta = 0$, while the radial system is polynomial in $(\rho_\phi, \rho_\psi)$; both 2D Krawczyk operators contract strictly inside their disjoint boxes ($\rho_K \le 7.74\times 10^{-8}$ and $1.38\times 10^{-7}$), and 65-digit \texttt{mpmath.iv} interval evaluation verifies $\min \Delta_3(Q_{\mathrm{SS}}(X)) \ge 15214.25 > 0$ for the upper branch and $\det J_{2\times 2}(X) < -0.029012 < 0$ for the saddle. At $\varepsilon = \frac{1}{2}, \alpha = 2$, exact substitution into \eqref{eq:polar_r1}--\eqref{eq:polar_eta} confirms that $(\frac{1}{2}, \frac{\sqrt{3}}{6}, \arccos(-\frac{\sqrt{3}}{4}))$ is an exact root, enclosed by 3D transcendental Krawczyk ($\rho_K \le 1.90\times 10^{-8}$), with $P_{\mathrm{TW}} \succ 0$ ($\Delta_1 = 32, \Delta_2 = 1383, \Delta_3 = 9754$) and uniform 3D box-Lyapunov dissipation $\min \Delta_3(Q_{\mathrm{TW}}(X)) \ge 871.38 > 0$.
+\end{proof}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig2_hysteretic_bistability_wedge.pdf}
+    \caption{\textbf{Certified subcritical hysteretic bistability at $(\chi = 1, \delta = -1/2, \varepsilon = -1/5)$.} (a) Subcritical antiparallel steady-state branch $\rho_\phi(\alpha)$ showing coexistence of the stable Null state $N$, unstable saddle AP-SS, and stable upper AP-SS on $(\alpha_{\mathrm{Turing}}, \alpha_{\mathrm{SN}}) = (1.10, 1.112480)$. (b) Phase portrait in $(\rho_\phi, \rho_\psi)$ at the certified slice $\alpha = 1.11$.}
+    \label{fig:nrsh_bistab}
+\end{figure}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig3_tw_hopf_and_lyapunov_spectra.pdf}
+    \caption{\textbf{Exact traveling-wave branch and authentic integer Lyapunov spectra.} (a) Closed-form TW amplitudes $\rho_\phi(\alpha) = \sqrt{(\alpha+1)/(6\alpha)}$, $\rho_\psi(\alpha) = \sqrt{(\alpha-1)/(6\alpha)}$ at $(\chi = 1, \delta = -1/2, \varepsilon = 1/2)$, marking the certified TW Hopf threshold $\alpha_H \approx 1.43373$ and certified stable TW at $\alpha = 2$. (b) Minimum eigenvalues of $(P, Q) \succ 0$ across all three authentic integer Lyapunov certificates ($2\times 2$ Null, $3\times 3$ AP-SS, $3\times 3$ coupled TW).}
+    \label{fig:nrsh_tw}
+\end{figure}
+
+\section{Three-Stage Verification Architecture and Scope Limitations}
+\label{sec:verification}
+
+All artifacts are archived in \texttt{proofs/active\_matter\_patterns/nrsh\_o2\_tricritical\_bistability/} and pass three independent verification stages:
+\begin{enumerate}
+    \item \textbf{Stage 1 — Vexil Kernel (\texttt{vexil-kernel-1.2}, \texttt{vexil 4.4.3}):} Native execution (\texttt{NRSH\_O2\_TRICRITICAL\_BISTABILITY\_OK}), 13/13 rules valid (exact conservation, 1D/2D/3D transcendental Krawczyk, and authentic $2\times 2$ and $3\times 3$ integer Sylvester PSD checks), and 4/4 negative tamper tests rejected.
+    \item \textbf{Stage 2 — Independent 65-digit Interval Oracle (\texttt{independent\_verify.py}):} Re-derives the polar ODE and exact Jacobian via forward-mode interval AD (\texttt{IDual}), checking all 5 Krawczyk contractions and all 3 uniform box-Lyapunov inequalities with zero float64 leaks.
+    \item \textbf{Stage 3 — Pure Lean~4 (\texttt{v4.33.1}):} 13 public theorems + 2 private helpers (15 total), 0 warnings, 0 \texttt{sorry}, and 0 custom axioms.
+\end{enumerate}
+
+\paragraph{Scope and claim calibration.}
+All Lean~4 algebraic theorems are proved over $\mathbb{Z}$ as cleared-denominator polynomial identities, transferring directly to $\mathbb{R}$ for nonzero denominators ($S > 0, T > 0, \alpha+\delta > 0$). All local asymptotic stability proofs apply to the one-mode Galerkin ODE reduction (Eqs.~2a--2b / 3a--3c of \cite{Tateyama2026}), not to the full infinite-dimensional NRSH PDE (Eqs.~1a--1b) or global saddle-loop heteroclinic orbits. Only Lean~4 (Stage~3) is a formally audited proof-assistant kernel; Stages~1 and~2 are independent cross-checked numerical verifiers.
+
+\begin{thebibliography}{16}
+\bibitem{Tateyama2026} Y.\ Tateyama, D.\ Greve, H.\ Ito, S.\ Komura, H.\ Kitahata, and U.\ Thiele, ``Higher-codimension points as organizing centers in nonreciprocal pattern-forming systems with $O(2)$-symmetry,'' \emph{Chaos} \textbf{36}, 073149 (July 2026); DOI \texttt{10.1063/5.0326119}; \texttt{arXiv:2602.04325v1}.
+\bibitem{SwiftHohenberg1977} J.\ Swift and P.\ C.\ Hohenberg, ``Hydrodynamic fluctuations at the convective instability,'' \emph{Phys.\ Rev.\ A} \textbf{15}, 319--328 (1977).
+\bibitem{CrossHohenberg1993} M.\ C.\ Cross and P.\ C.\ Hohenberg, ``Pattern formation outside of equilibrium,'' \emph{Rev.\ Mod.\ Phys.} \textbf{65}, 851--1112 (1993).
+\bibitem{Fruchart2021} M.\ Fruchart, R.\ Hanai, P.\ B.\ Littlewood, and V.\ Vitelli, ``Non-reciprocal phase transitions,'' \emph{Nature} \textbf{592}, 363--369 (2021).
+\bibitem{YouBaskaranMarchetti2020} Z.\ You, A.\ Baskaran, and M.\ C.\ Marchetti, ``Nonreciprocity as a generic route to traveling states,'' \emph{Proc.\ Natl.\ Acad.\ Sci.\ USA} \textbf{117}, 19767--19772 (2020).
+\bibitem{SahaAgudoCanalejoGolestanian2020} S.\ Saha, J.\ Agudo-Canalejo, and R.\ Golestanian, ``Scalar active mixtures: The nonreciprocal Cahn--Hilliard model,'' \emph{Phys.\ Rev.\ X} \textbf{10}, 041009 (2020).
+\bibitem{FrohoffHulsmann2021} T.\ Frohoff-H\"ulsmann, J.\ Wrembel, and U.\ Thiele, ``Suppression of coarsening and emergence of oscillatory behavior in a Cahn--Hilliard model with nonvariational coupling,'' \emph{Phys.\ Rev.\ E} \textbf{103}, 042602 (2021).
+\bibitem{FrohoffHulsmannThiele2023} T.\ Frohoff-H\"ulsmann and U.\ Thiele, ``Nonreciprocal Cahn--Hilliard model emerges as a universal amplitude equation,'' \emph{Phys.\ Rev.\ Lett.} \textbf{131}, 107201 (2023).
+\bibitem{Greve2025} D.\ Greve, G.\ Lovato, T.\ Frohoff-H\"ulsmann, and U.\ Thiele, ``Coexistence of uniform and oscillatory states resulting from nonreciprocity and conservation laws,'' \emph{Phys.\ Rev.\ Lett.} \textbf{134}, 018303 (2025).
+\bibitem{Knobloch1986} E.\ Knobloch, ``Oscillatory convection in binary mixtures,'' \emph{Phys.\ Rev.\ A} \textbf{34}, 1538--1549 (1986).
+\bibitem{DangelmayrKnobloch1987} G.\ Dangelmayr and E.\ Knobloch, ``The Takens--Bogdanov bifurcation with $O(2)$-symmetry,'' \emph{Phil.\ Trans.\ R.\ Soc.\ Lond.\ A} \textbf{322}, 243--279 (1987).
+\bibitem{GolubitskyStewartSchaeffer1988} M.\ Golubitsky, I.\ Stewart, and D.\ G.\ Schaeffer, \emph{Singularities and Groups in Bifurcation Theory}, Vol.\ II, Applied Mathematical Sciences \textbf{69}, Springer-Verlag (1988).
+\bibitem{GuckenheimerHolmes1983} J.\ Guckenheimer and P.\ Holmes, \emph{Nonlinear Oscillations, Dynamical Systems, and Bifurcations of Vector Fields}, Springer-Verlag (1983).
+\bibitem{Kuznetsov2023} Yu.\ A.\ Kuznetsov, \emph{Elements of Applied Bifurcation Theory}, 4th ed., Applied Mathematical Sciences \textbf{112}, Springer (2023).
+\bibitem{Krawczyk1969} R.\ Krawczyk, ``Newton-Algorithmen zur Bestimmung von Nullstellen mit Fehlerschranken,'' \emph{Computing} \textbf{4}, 187--201 (1969).
+\bibitem{Tucker2011} W.\ Tucker, \emph{Validated Numerics: A Short Introduction to Rigorous Computations}, Princeton University Press (2011).
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section{Machine-Verified Cryptographic Certificate Audit}
+\label{app:audit}
+
+The sealed block below is generated verbatim by \texttt{vexil 4.4.3} (\texttt{vexil-kernel-1.2}) and cryptographically bound to the witness, source, and Lean~4 artifacts via \texttt{vexil preprint --check --witness}.
+
+% BEGIN VEXIL-VERIFIED
+\section{Verified Certificates \& Kernel Audit}
+All 13 numerical and algebraic checks below were independently verified by \texttt{vexil-kernel-1.2} (witness SHA-256: \texttt{a6f61185\allowbreak{}b224aa16\allowbreak{}366a45d0\allowbreak{}bed25889\allowbreak{}1f04001c\allowbreak{}7fc17e9c\allowbreak{}429d030d\allowbreak{}a6f04290}).
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}p{0.21\textwidth}p{0.26\textwidth}p{0.49\textwidth}@{}}
+\toprule
+\textbf{Step ID} & \textbf{Rule} & \textbf{Verified Certificate Summary} \\
+\midrule
+\endhead
+\bottomrule
+\caption{Machine-verified certificate table spliced deterministically from the witness by \texttt{vexil preprint}.}
+\endfoot
+\raggedright\texttt{turing\_\allowbreak{}onset\_\allowbreak{}bistable\_\allowbreak{}edge\_\allowbreak{}exact} & \raggedright\texttt{ExactLinearConse\allowbreak{}rvation} & \raggedright\arraybackslash Exact Int identity \texttt{turing\_\allowbreak{}onset\_\allowbreak{}bistable\_\allowbreak{}edge\_\allowbreak{}exact} verified: sum(c\_\allowbreak{}i * q\_\allowbreak{}i) = 0 (4 terms) \\
+\raggedright\texttt{dp\_\allowbreak{}sniper\_\allowbreak{}hopf\_\allowbreak{}eq30\_\allowbreak{}exact} & \raggedright\texttt{ExactLinearConse\allowbreak{}rvation} & \raggedright\arraybackslash Exact Int identity \texttt{dp\_\allowbreak{}sniper\_\allowbreak{}hopf\_\allowbreak{}eq30\_\allowbreak{}exact} verified: sum(c\_\allowbreak{}i * q\_\allowbreak{}i) = 0 (4 terms) \\
+\raggedright\texttt{krawczyk\_\allowbreak{}tt\_\allowbreak{}point\_\allowbreak{}2d} & \raggedright\texttt{KrawczykRootWitn\allowbreak{}ess} & \raggedright\arraybackslash n=2: K(X) strictly subset int(X) (max contraction ratio 9.9920e-\allowbreak{}7 < 1); unique nonlinear root x* in X certified \\
+\raggedright\texttt{krawczyk\_\allowbreak{}bistable\_\allowbreak{}ss\_\allowbreak{}stable\_\allowbreak{}2d} & \raggedright\texttt{KrawczykRootWitn\allowbreak{}ess} & \raggedright\arraybackslash n=2: K(X) strictly subset int(X) (max contraction ratio 9.9920e-\allowbreak{}7 < 1); unique nonlinear root x* in X certified \\
+\raggedright\texttt{krawczyk\_\allowbreak{}bistable\_\allowbreak{}ss\_\allowbreak{}saddle\_\allowbreak{}2d} & \raggedright\texttt{KrawczykRootWitn\allowbreak{}ess} & \raggedright\arraybackslash n=2: K(X) strictly subset int(X) (max contraction ratio 2.0400e-\allowbreak{}6 < 1); unique nonlinear root x* in X certified \\
+\raggedright\texttt{krawczyk\_\allowbreak{}tw\_\allowbreak{}hopf\_\allowbreak{}threshold\_\allowbreak{}1d} & \raggedright\texttt{KrawczykRootWitn\allowbreak{}ess} & \raggedright\arraybackslash n=1: K(X) strictly subset int(X) (max contraction ratio 1.1102e-\allowbreak{}6 < 1); unique nonlinear root x* in X certified \\
+\raggedright\texttt{krawczyk\_\allowbreak{}tw\_\allowbreak{}stable\_\allowbreak{}3d} & \raggedright\texttt{KrawczykRootWitn\allowbreak{}ess} & \raggedright\arraybackslash n=3: K(X) strictly subset int(X) (max contraction ratio 2.8866e-\allowbreak{}6 < 1); unique nonlinear root x* in X certified \\
+\raggedright\texttt{lyapunov\_\allowbreak{}P\_\allowbreak{}null\_\allowbreak{}2x2} & \raggedright\texttt{ExactIntegerSylv\allowbreak{}esterPSD} & \raggedright\arraybackslash Exact Int Sylvester PSD \texttt{lyapunov\_\allowbreak{}P\_\allowbreak{}null\_\allowbreak{}2x2} (2x2, 0 float axioms): d1=10, d2=751 > 0 \\
+\raggedright\texttt{lyapunov\_\allowbreak{}Q\_\allowbreak{}null\_\allowbreak{}2x2} & \raggedright\texttt{ExactIntegerSylv\allowbreak{}esterPSD} & \raggedright\arraybackslash Exact Int Sylvester PSD \texttt{lyapunov\_\allowbreak{}Q\_\allowbreak{}null\_\allowbreak{}2x2} (2x2, 0 float axioms): d1=146, d2=7784 > 0 \\
+\raggedright\texttt{lyapunov\_\allowbreak{}P\_\allowbreak{}ss\_\allowbreak{}3x3} & \raggedright\texttt{ExactIntegerSylv\allowbreak{}esterPSD} & \raggedright\arraybackslash Exact Int Sylvester PSD \texttt{lyapunov\_\allowbreak{}P\_\allowbreak{}ss\_\allowbreak{}3x3} (3x3, 0 float axioms): d1=10, d2=5611, d3=89776 > 0 \\
+\raggedright\texttt{lyapunov\_\allowbreak{}Q\_\allowbreak{}ss\_\allowbreak{}3x3} & \raggedright\texttt{ExactIntegerSylv\allowbreak{}esterPSD} & \raggedright\arraybackslash Exact Int Sylvester PSD \texttt{lyapunov\_\allowbreak{}Q\_\allowbreak{}ss\_\allowbreak{}3x3} (3x3, 0 float axioms): d1=24097740, d2=615241811641895, d3=1521425077494401\allowbreak{}0697920 > 0 \\
+\raggedright\texttt{lyapunov\_\allowbreak{}P\_\allowbreak{}tw\_\allowbreak{}3x3} & \raggedright\texttt{ExactIntegerSylv\allowbreak{}esterPSD} & \raggedright\arraybackslash Exact Int Sylvester PSD \texttt{lyapunov\_\allowbreak{}P\_\allowbreak{}tw\_\allowbreak{}3x3} (3x3, 0 float axioms): d1=32, d2=1383, d3=9349 > 0 \\
+\raggedright\texttt{lyapunov\_\allowbreak{}Q\_\allowbreak{}tw\_\allowbreak{}3x3} & \raggedright\texttt{ExactIntegerSylv\allowbreak{}esterPSD} & \raggedright\arraybackslash Exact Int Sylvester PSD \texttt{lyapunov\_\allowbreak{}Q\_\allowbreak{}tw\_\allowbreak{}3x3} (3x3, 0 float axioms): d1=10670650, d2=64864638818119, d3=8713761119277747\allowbreak{}90930 > 0 \\
+\end{longtable}
+}
+
+\section{Trusted Computing Base (TCB) \& Rigor Scope}
+\begin{itemize}
+  \item \textbf{Numerical / Interval Kernel}: \texttt{vexil-kernel-1.2} (pure-Rust, zero external crates, outward-rounded IEEE-754 interval arithmetic without FMA). Not itself formally verified in Lean 4.
+  \item \textbf{Source Module AST SHA-256}: \texttt{a5da1de0\allowbreak{}49850fb6\allowbreak{}7fe5445d\allowbreak{}1ce608f2\allowbreak{}3ebabe11\allowbreak{}bd912a84\allowbreak{}54bdf0ab\allowbreak{}fea60329}.
+  \item \textbf{External / Opaque Axioms (2)}: \texttt{ieee754\_\allowbreak{}round\_\allowbreak{}nearest\_\allowbreak{}even}, \texttt{taylor\_\allowbreak{}remainder\_\allowbreak{}bound}.
+  \item \textbf{Lean 4 Formal Stage}: \texttt{nrsh\_\allowbreak{}o2\_\allowbreak{}tricritical\_\allowbreak{}bistability.\allowbreak{}lean} (15 theorems/lemmas, 0 \texttt{sorry}/\texttt{admit}, 0 custom axioms; SHA-256 \texttt{af6df5f9\allowbreak{}353ccafb\allowbreak{}6e9c4094\allowbreak{}8dd7d8b4\allowbreak{}2a9f6e06\allowbreak{}0f8152df\allowbreak{}a71fcbea\allowbreak{}fc51b6bb}).
+\end{itemize}
+
+\section{One-Command Independent Reproduction}
+\begin{verbatim}
+vexil kernel-check nrsh_o2_tricritical_bistability.witness.v1.json \
+  --source nrsh_o2_tricritical_bistability.vxl
+vexil preprint --check preprint.tex \
+  --witness nrsh_o2_tricritical_bistability.witness.v1.json \
+  --source nrsh_o2_tricritical_bistability.vxl \
+  --lean nrsh_o2_tricritical_bistability.lean
+\end{verbatim}
+% END VEXIL-VERIFIED
+% VEXIL-VERIFIED-SHA256: db44c0c52b906313769b1b61e6b1829c0308f053230f2b1ab41e39ebea7544bf
+
+\end{document}

@@ -1,9 +1,12 @@
-# Preprints (`v0.5.0`)
+# Preprints (`v0.6.0`)
 
-This directory separates raw machine-generated scaffolds from edited human-readable manuscripts across all **9 verified scientific domains** (**36/36** `.tex` and `.md` files pass `vexil preprint --check --witness` with `mode: witness_verified`):
+This directory separates raw machine-generated scaffolds from edited human-readable manuscripts across all **12 verified scientific domains** (**48/48** `.tex` and `.md` files pass `vexil preprint --check --witness` with `mode: witness_verified`):
 
-- **`generated_drafts/`** — Unmodified scaffolds generated directly by `vexil preprint` (`vexil 4.4.2`). Every `.tex` and `.md` file passes `vexil preprint --check --witness` (`18/18 witness_verified`).
-- **`publish_ready/`** — Full mathematical preprints (**9/9 domains**, 7–12 pp each, **27 publication-quality vector PDF figures** computed directly from exact equations, complete `\begin{proof}` chains, 15–24 scholarly references each, and the untouched cryptographic `VEXIL-VERIFIED` audit block placed in **Appendix A**; `18/18 witness_verified`):
+- **`generated_drafts/`** — Unmodified scaffolds generated directly by `vexil preprint` (`vexil 4.4.2`–`4.4.3`). Every `.tex` and `.md` file passes `vexil preprint --check --witness` (`24/24 witness_verified`).
+- **`publish_ready/`** — Full mathematical preprints (**12/12 domains**, 7–12 pp each, **36 publication-quality vector PDF figures** computed directly from exact equations, complete `\begin{proof}` chains, 15–24 scholarly references each, and the untouched cryptographic `VEXIL-VERIFIED` audit block placed in **Appendix A**; `24/24 witness_verified`):
+  - `publish_ready/active_matter_patterns/nrsh_o2_tricritical_bistability/preprint.pdf` (10 pp, 3 vector figures)
+  - `publish_ready/computational_neuroscience/fhn_hopf_bautin_codim3/preprint.pdf` (10 pp, 3 vector figures)
+  - `publish_ready/mechanical_metamaterials/odd_von_mises_cep/preprint.pdf` (11 pp, 3 vector figures)
   - `publish_ready/quantum_optics/anisotropic_qrm_a2_tricritical/preprint.pdf` (10 pp, 3 vector figures)
   - `publish_ready/nonlinear_control/carrasco_conjecture_lure/preprint.pdf` (12 pp, 3 vector figures)
   - `publish_ready/celestial_mechanics/coorbital_1plusN_problem14/preprint.pdf` (10 pp, 3 vector figures)

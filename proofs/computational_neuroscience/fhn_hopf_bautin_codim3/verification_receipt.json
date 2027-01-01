@@ -1,0 +1,55 @@
+{
+  "schema": "vexil.science_verification_receipt.v1",
+  "domain": "computational_neuroscience",
+  "slug": "fhn_hopf_bautin_codim3",
+  "author": "Shlok Bendkule",
+  "orcid": "0009-0004-8376-4387",
+  "primary_source": {
+    "title": "FitzHugh-Nagumo equation: bifurcations, slow-fast system and dynamics near infinity",
+    "authors": "Alexandre A. P. Rodrigues & Nasrin Sadri",
+    "arxiv": "arXiv:2507.01623v4",
+    "date": "2026-05-31"
+  },
+  "evidence_4_axis": {
+    "stage1_vexil_kernel": {
+      "vexil_version": "4.4.3",
+      "kernel": "vexil-kernel-1.2",
+      "valid": true,
+      "rules_checked": 12,
+      "witness_payload_sha256": "a2e4f6e7b81e8a21118fdec16433a3d0f1803b09a898cfa2d31366f66e14378b",
+      "witness_envelope_sha256": "8daff6449af7255948a789e74bd751d9a3eb41362d7fce3334ca956c660e854b",
+      "module_sha256": "4c9b9a11e1a886e0aea118e1a85a6b3bde05e991a4f8ad2de2cb35dd764a1b87",
+      "source_sha256": "972b8eaa01e461bf2d3145379dcc438fb978c5eb6da58226bf6347e9abef71bd",
+      "native_stdout": "FHN_HOPF_BAUTIN_CODIM3_OK"
+    },
+    "stage2_independent_oracle": {
+      "engine": "mpmath.iv (65 dps) + fractions.Fraction + SymPy",
+      "status": "ALL_CHECKS_PASSED",
+      "authentic_lyapunov_pairs": 3,
+      "uniform_box_lyapunov_verified": true
+    },
+    "stage3_lean4": {
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "theorems_verified": 14,
+      "sorry_count": 0,
+      "custom_axioms": []
+    },
+    "stage4_prior_art_and_integrity": {
+      "sources_audited": 12,
+      "prior_cap_or_lean": false,
+      "authentic_steps_only": true,
+      "wave3_critics_passed": 3,
+      "negative_tamper_tests_rejected": 4
+    }
+  },
+  "artifact_sha256": {
+    "fhn_hopf_bautin_codim3.vxl": "972b8eaa01e461bf2d3145379dcc438fb978c5eb6da58226bf6347e9abef71bd",
+    "fhn_hopf_bautin_codim3.witness.v1.json": "f68f2dd207ea9f76f8af45bece9ccb3c4fd3af0033c0eedd270c30413bad4604",
+    "fhn_hopf_bautin_codim3.lean": "529f249040d5e18e35590a286410ec2c7dc776fc6f119e4f81fdbe3797e72d44",
+    "independent_verify.py": "f3c590c866bad40cc9037202a73267a3a80eb3d72729258be8b00edee7c76389",
+    "fhn_hopf_bautin_codim3_paper.md": "0c0592a7866447a88590921af3e510d25acafbd28a689de04d3294a2c0f0fd56",
+    "prior_art_audit.md": "71775687276810b1eea40ad2ba978a23d47139777751d265862aa97ba9d4fd8f",
+    "README.md": "394ab1052642d573dfc3a3226cf023751b5dbcb59a9c4ff90330ba36a371f367"
+  },
+  "receipt_sha256": "e815d081a39a5adb7e0538c723da3cd0dddc232a929807eaa6e32821e8b123e2"
+}

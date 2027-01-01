@@ -1,0 +1,58 @@
+{
+  "schema": "vexil.verification_receipt.v1",
+  "slug": "nrsh_o2_tricritical_bistability",
+  "domain": "active_matter_patterns",
+  "author": "Shlok Bendkule",
+  "orcid": "0009-0004-8376-4387",
+  "primary_source": {
+    "authors": "Y. Tateyama, D. Greve, H. Ito, S. Komura, H. Kitahata, U. Thiele",
+    "title": "Higher-codimension points as organizing centers in nonreciprocal pattern-forming systems with O(2)-symmetry",
+    "journal": "Chaos 36, 073149 (July 2026)",
+    "doi": "10.1063/5.0326119",
+    "arxiv": "arXiv:2602.04325v1"
+  },
+  "stage1_vexil": {
+    "vexil_version": "4.4.3",
+    "kernel": "vexil-kernel-1.2",
+    "valid": true,
+    "rules_checked": 13,
+    "axioms": [
+      "ieee754_round_nearest_even",
+      "taylor_remainder_bound"
+    ],
+    "witness_payload_sha256": "a6f61185b224aa16366a45d0bed258891f04001c7fc17e9c429d030da6f04290",
+    "witness_file_sha256": "4d1bec0edfd0d6af8218b23c9311d7a3852ae9d0679a91efa94da0059d240c3c",
+    "module_sha256": "a5da1de049850fb67fe5445d1ce608f23ebabe11bd912a8454bdf0abfea60329",
+    "source_sha256": "3c62c583c45ea75b2ec305ce3da6a7481d152d6a8916b2dfe7b896c553713e47"
+  },
+  "stage2_independent_oracle": {
+    "precision_dps": 65,
+    "arithmetic": "mpmath.iv + exact Fraction + IDual forward-mode interval AD",
+    "status": "ALL_CHECKS_PASSED",
+    "krawczyk_steps_verified": 5,
+    "uniform_box_lyapunov_pairs_verified": 3
+  },
+  "stage3_lean4": {
+    "lean_version": "4.33.1",
+    "public_theorems_verified": 13,
+    "private_helpers_verified": 2,
+    "sorry_count": 0,
+    "custom_axioms": 0,
+    "warnings": 0
+  },
+  "wave3_blind_audit": {
+    "critic1_scientific_fidelity": "PASS_AFTER_FIXES",
+    "critic2_soundness_tamper": "PASS (4/4 negative tamper tests rejected)",
+    "critic3_vexil_repro": "PASS (vexil preprint --check valid; new P1 interval AD div/pow/ln gap verified)"
+  },
+  "file_sha256": {
+    "nrsh_o2_tricritical_bistability.vxl": "3c62c583c45ea75b2ec305ce3da6a7481d152d6a8916b2dfe7b896c553713e47",
+    "nrsh_o2_tricritical_bistability.witness.v1.json": "4d1bec0edfd0d6af8218b23c9311d7a3852ae9d0679a91efa94da0059d240c3c",
+    "nrsh_o2_tricritical_bistability.lean": "af6df5f9353ccafb6e9c40948dd7d8b42a9f6e060f8152dfa71fcbeafc51b6bb",
+    "nrsh_o2_tricritical_bistability_paper.md": "12bbc8835211a739e94a72730ebcfaf95b6ab5fef95e767319085d9fe4b899dc",
+    "independent_verify.py": "b5ec0d9c31cb3a5cdd3f896ccfe6b35cec658b045a4c74a77310dbc29c747cce",
+    "prior_art_audit.md": "13f3d3984ee966b7a4a4994f02c7591b3a821649f23747e16df4dd531fe813b9",
+    "README.md": "95ac027cd610ba16c5f350569b01a389d5524135829b63348d80fc3acefc122a"
+  },
+  "receipt_sha256": "dd337b389cd8190edf04a00c3f947986e34321feeb6718c8051ec04d61c2c504"
+}

@@ -1,0 +1,56 @@
+{
+  "schema": "vexil.science_verification_receipt.v1",
+  "domain": "mechanical_metamaterials",
+  "slug": "odd_von_mises_cep",
+  "author": "Shlok Bendkule",
+  "orcid": "0009-0004-8376-4387",
+  "primary_source": {
+    "title": "Non-reciprocal buckling makes active filaments polyfunctional",
+    "journal": "PNAS 123(11), e2531723123 (2026)",
+    "doi": "10.1073/pnas.2531723123",
+    "arxiv": "arXiv:2510.14725v1"
+  },
+  "evidence_4_axis": {
+    "stage1_vexil_kernel": {
+      "vexil_version": "4.4.2",
+      "kernel": "vexil-kernel-1.2",
+      "valid": true,
+      "rules_checked": 12,
+      "witness_payload_sha256": "481c6a5f208cc4975c7c27a6e423d22f8910aa78e5e53e089f34b169f32543c2",
+      "witness_envelope_sha256": "19a401fa1e438ab84b759ccfb592fec26b9e55878b468e5954840ae0262c9947",
+      "module_sha256": "0128f3602f033016ca0e80ca7f3db90b832d6f6d0637cf6cc086bffefce26ad2",
+      "source_sha256": "d3089f56a8bf67c1f7c3a5f040af3f696e111c8fabd5e1c1009a1cdb99b4c033",
+      "native_stdout": "ODD_VON_MISES_CEP_OK"
+    },
+    "stage2_independent_oracle": {
+      "engine": "mpmath.iv (65 dps) + fractions.Fraction + SymPy",
+      "status": "ALL_CHECKS_PASSED",
+      "k_star_mid": "160.714173160988048137042742044317465348502138",
+      "authentic_lyapunov_pairs": 3,
+      "uniform_box_lyapunov_verified": true
+    },
+    "stage3_lean4": {
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "theorems_verified": 17,
+      "sorry_count": 0,
+      "custom_axioms": []
+    },
+    "stage4_prior_art_and_integrity": {
+      "sources_audited": 12,
+      "prior_cap_or_lean": false,
+      "authentic_steps_only": true,
+      "wave3_critics_passed": 3,
+      "negative_tamper_tests_rejected": 11
+    }
+  },
+  "artifact_sha256": {
+    "odd_von_mises_cep.vxl": "d3089f56a8bf67c1f7c3a5f040af3f696e111c8fabd5e1c1009a1cdb99b4c033",
+    "odd_von_mises_cep.witness.v1.json": "8ccdca95a49e98c876db033175795e1671c236444c7c9f858613a30b4ef25b50",
+    "odd_von_mises_cep.lean": "362e4fcff055a13d3b999af825b9701b334ce2e3385c23303b95802e935b1b51",
+    "independent_verify.py": "57144c5ddb081cc6122ed2334ac56d02e450c13b8a6d556c3201d1922e099e43",
+    "odd_von_mises_cep_paper.md": "1f31fc3ac0c3dd8492a7c4c286001659409f6397871923da8a0070e3ffb27728",
+    "prior_art_audit.md": "afe9893c4aefb3db688f2b14beb48de090592235446476914545179bab17c702",
+    "README.md": "f308326c6287474ce429d19d6b518b8d73ad070e617f792b10f35c34464f0087"
+  },
+  "receipt_sha256": "7206827fdd82f6d23948cb2a7eacc6bc0ac1b6f7c1f4de81c290095ba7ef2e3d"
+}

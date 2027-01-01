@@ -1,7 +1,7 @@
 {
-  "version": "0.5.0",
+  "version": "0.6.0",
   "title": "Verified Science Proofs: Triple-Oracle Certified Scientific Discoveries",
-  "description": "Repository of triple-oracle machine-verified scientific results combining Vexil (vexil-kernel-1.2) interval-AD witnesses, independent 60\u201365-digit mpmath.iv interval arithmetic and spectral/normal-form certification, and standalone Lean 4 (v4.33.1) kernel proofs across Quantum Optics, Nonlinear Control, Epidemiology, Paleoclimate Dynamics, Quantum Information Theory, Non-Hermitian Photonics, Chemical Reaction Network Theory, Celestial Mechanics, and Power Grids.",
+  "description": "Repository of triple-oracle machine-verified scientific results combining Vexil (vexil-kernel-1.2) interval-AD witnesses, independent 60\u201365-digit mpmath.iv interval arithmetic and spectral/normal-form certification, and standalone Lean 4 (v4.33.1) kernel proofs across Active Matter Patterns, Computational Neuroscience, Mechanical Metamaterials, Quantum Optics, Nonlinear Control, Epidemiology, Paleoclimate Dynamics, Quantum Information Theory, Non-Hermitian Photonics, Chemical Reaction Network Theory, Celestial Mechanics, and Power Grids.",
   "upload_type": "software",
   "license": "MIT",
   "creators": [
@@ -32,7 +32,14 @@
     "interval arithmetic",
     "quantum optics",
     "quantum Rabi model",
-    "tricritical point"
+    "tricritical point",
+    "active matter",
+    "nonreciprocal Swift-Hohenberg",
+    "computational neuroscience",
+    "FitzHugh-Nagumo",
+    "mechanical metamaterials",
+    "odd elasticity",
+    "critical exceptional point"
   ],
   "related_identifiers": [
     {
